@@ -16,6 +16,7 @@ const KV_SHEET = '저장소';
 const RT_KEY_HASH = 'fa070d38d5268d35b833b074142686483939cba2b7ae0f5795da25147e149cf8';
 const IB_SHEET = '인바디';
 const IB_FOLDER = 'PT노트 인바디 사진';
+const FM_FOLDER = 'PT노트 복습지 사진·영상';   // 2026-11-12 선생님이 폰으로 올리는 복습지 사진·영상
 
 function book_() {
   const act = SpreadsheetApp.getActiveSpreadsheet();
@@ -107,11 +108,24 @@ function rtSheet_(name, head) {
 function rtMain_() { return rtSheet_(RT_SHEET, ['회원주소', '이름', '기준', '루틴(JSON)', '기록시각']); }
 function rtLog_() { return rtSheet_(RT_LOG, ['회원주소', '이름', '기록시각', '할일', '루틴(JSON)']); }
 
+function keyHex_(k) {
+  const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(k), Utilities.Charset.UTF_8);
+  return b.map(function (x) { return ('0' + ((x + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+/* 관리자(팀장) 열쇠 = RT_KEY_HASH. 선생님 열쇠 = 창고 저장소 coach:trainers [{id, name, h(지문), off?}] 에 있는 것 (2026-11-12 "선생님 7명 한 사이트") */
+function isAdmin_(k) {   // 팀장 열쇠 또는 coach:trainers 에서 admin 표시된 선생님(2026-11-12 "관리자 한 명 더")
+  if (!k) return false;
+  const hex = keyHex_(k);
+  if (hex === RT_KEY_HASH) return true;
+  const tr = kvAll_()['coach:trainers'];
+  return Array.isArray(tr) && tr.some(function (t) { return t && t.h === hex && t.admin && !t.off; });
+}
 function keyOk_(k) {
   if (!k) return false;
-  const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(k), Utilities.Charset.UTF_8);
-  const hex = b.map(function (x) { return ('0' + ((x + 256) % 256).toString(16)).slice(-2); }).join('');
-  return hex === RT_KEY_HASH;
+  const hex = keyHex_(k);
+  if (hex === RT_KEY_HASH) return true;
+  const tr = kvAll_()['coach:trainers'];
+  return Array.isArray(tr) && tr.some(function (t) { return t && t.h === hex && !t.off; });
 }
 
 function rtGet_(m) {
@@ -252,6 +266,14 @@ function ocr_(b64) {
     try { DriveApp.getFileById(id).setTrashed(true); } catch (e) {}
   }
 }
+function fmFolder_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty('FMF');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder(FM_FOLDER);
+  p.setProperty('FMF', f.getId());
+  return f;
+}
 
 /* ---------------- POST: 인바디 올리기 · 결과지 읽기 (본문 = JSON 글자) */
 function doPost(e) {
@@ -268,15 +290,23 @@ function doPost(e) {
     if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
     const all = kvAll_(), pre = String(b.prefix || ''), o = {};
     Object.keys(all).forEach(function (k) { if (k.indexOf(pre) === 0) o[k] = all[k]; });
-    return json_({ ok: true, kv: o });
+    let who = { admin: true };   // 누가 열었는지 (팀장 / 선생님 id·이름, 관리자 선생님은 admin:true + id·이름)
+    const hex = keyHex_(b.key);
+    if (hex !== RT_KEY_HASH) {
+      const tr = Array.isArray(all['coach:trainers']) ? all['coach:trainers'] : [];
+      const t = tr.filter(function (x) { return x && x.h === hex; })[0] || {};
+      who = { admin: !!(t.admin && !t.off), id: t.id || '', name: t.name || '' };
+    }
+    return json_({ ok: true, kv: o, who: who });
   }
   if (b.a === 'kv_set') {   // {k, v} 또는 {items:{k:v,…}} — v가 null이면 지움
     const items = b.items && typeof b.items === 'object' ? b.items : (function () { const o = {}; o[String(b.k || '')] = b.v === undefined ? null : b.v; return o; })();
     const ks = Object.keys(items);
     if (!ks.length || ks.length > 50) return json_({ ok: false, error: 'items' });
-    const coach = keyOk_(b.key);
+    const coach = keyOk_(b.key), admin = isAdmin_(b.key);
     for (let i = 0; i < ks.length; i++) {
       const k = ks[i];
+      if (k === 'coach:trainers' && !admin) return json_({ ok: false, error: 'admin' });   // 선생님 목록은 팀장만 고침
       if (!/^[a-z0-9:_\-.]{3,120}$/i.test(k)) return json_({ ok: false, error: 'name' });
       if (JSON.stringify(items[k]).length > 40000) return json_({ ok: false, error: 'size' });
       const memberW = k.indexOf('mw:' + m + ':') === 0 && JSON.stringify(items[k]).length <= 4000;
@@ -293,7 +323,7 @@ function doPost(e) {
     }
   }
   if (b.a === 'bn_add' || b.a === 'bn_del') {
-    if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
+    if (!isAdmin_(b.key)) return json_({ ok: false, error: keyOk_(b.key) ? 'admin' : 'key' });   // 전체 공지는 팀장만
     const lock = LockService.getScriptLock();
     lock.waitLock(25000);
     try {
@@ -333,6 +363,23 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
+  }
+  /* 복습지 사진·영상 (2026-11-12 트레이너 "복습지에 내가 직접 사진이나 영상 추가") — 선생님 열쇠. 드라이브 폴더에 저장 + 링크가 있는 사람 보기 허용(회원 노트에서 보이게).
+     목록(어느 복습지에 무엇)은 창고 저장소 pub:m:<회원>:fmedia 에 회원 노트가 따로 저장 */
+  if (b.a === 'media_add') {
+    if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
+    const mime = String(b.mime || '');
+    if (!/^(image|video)\//.test(mime)) return json_({ ok: false, error: 'type' });
+    if (!b.data || String(b.data).length > 48000000) return json_({ ok: false, error: 'size' });
+    const blob = Utilities.newBlob(Utilities.base64Decode(String(b.data)), mime, m + '_' + Date.now() + '_' + String(b.name || 'media').replace(/[^\w.\-가-힣]/g, '').slice(-40));
+    const file = fmFolder_().createFile(blob);
+    try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+    return json_({ ok: true, id: file.getId() });
+  }
+  if (b.a === 'media_del') {
+    if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
+    try { DriveApp.getFileById(String(b.id || '')).setTrashed(true); } catch (err) {}
+    return json_({ ok: true });
   }
   if (b.a !== 'inbody_add') return json_({ ok: false, error: 'action' });
   const d = String(b.d || '');

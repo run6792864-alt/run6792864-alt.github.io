@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2611192315">
+<script src="/assets/site.js?v=2611192315"></script>
 <style>
 .wrap { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
 .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -25,7 +25,19 @@
 .sum b { display: block; font-size: 24px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .sum b.ok { color: var(--good); }
 .sum small { font-size: 12px; color: var(--faint); font-weight: 700; }
-.mlist { display: flex; flex-direction: column; gap: 10px; }
+.mlist { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.mcard { position: relative; z-index: 1; touch-action: pan-y; }
+.mcard.sw { transition: none; } .mcard.back { transition: transform .22s ease; }
+.mdelbg { position: absolute; left: 0; right: 0; z-index: 0; border-radius: 16px; background: #E5484D; color: #fff; display: flex; align-items: center; padding-left: 20px; font-weight: 800; font-size: 15px; gap: 8px; opacity: .55; transition: opacity .15s; }
+.mdelbg.go { opacity: 1; }
+.mdelbg svg { width: 22px; height: 22px; }
+.cfm { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(20, 22, 28, .5); }
+.cfm .box { background: var(--paper, #fff); border-radius: 18px; padding: 20px 18px 16px; width: min(360px, 100%); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.cfm b { display: block; font-size: 17px; margin-bottom: 6px; } .cfm p { margin: 0 0 16px; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+.cfm .row { display: flex; gap: 8px; } .cfm button { flex: 1; font: inherit; font-size: 15px; font-weight: 800; border-radius: 12px; padding: 12px; cursor: pointer; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink); }
+.cfm button.del { background: #E5484D; border-color: #E5484D; color: #fff; }
+.utoast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 72; background: #1E2330; color: #fff; font-size: 13.5px; font-weight: 700; padding: 8px 8px 8px 16px; border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,.2); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); }
+.utoast button { font: inherit; font-size: 13px; font-weight: 800; color: #1E2330; background: #F5D76E; border: 0; border-radius: 99px; padding: 6px 12px; cursor: pointer; flex: none; }
 .mcard { background: var(--paper); border-radius: 16px; padding: 14px; box-shadow: 0 1px 2px rgba(30, 35, 48, .06); display: flex; flex-direction: column; gap: 12px; }
 .mtop { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
 .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 900; flex: none; }
@@ -61,6 +73,54 @@
 .sbox input::-webkit-search-cancel-button { display: none; }
 .sbox button { border: 0; background: #EAE8E5; color: var(--sub); width: 24px; height: 24px; border-radius: 50%; font-size: 12px; cursor: pointer; flex: none; }
 .fchips { display: flex; gap: 6px; }
+.tchips { overflow-x: auto; scrollbar-width: none; margin-bottom: 6px; padding-bottom: 2px; } .tchips::-webkit-scrollbar { display: none; }
+.tchips button { white-space: nowrap; flex: none; }
+.tasg { display: inline-flex; align-items: center; gap: 4px; } .tasg select { font: inherit; font-size: 12.5px; font-weight: 800; color: var(--ink); border: 1.5px solid var(--rule); border-radius: 8px; padding: 2px 4px; background: var(--paper); }
+.xtag { font-size: 11.5px; font-weight: 800; color: var(--primary); border: 1.5px solid var(--rule); border-radius: 99px; padding: 1px 8px; }
+.bar-r { display: flex; align-items: center; gap: 10px; }
+.tmenu { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 99px; padding: 6px 12px 6px 9px; cursor: pointer; max-width: 150px; }
+.tmenu svg { width: 18px; height: 18px; flex: none; } .tmenu b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tmenu.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tdraw { position: fixed; inset: 0; z-index: 60; }
+.tdbg { position: absolute; inset: 0; background: rgba(20, 22, 28, .45); animation: tdf .2s ease; }
+.tdpanel { position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 86vw); background: var(--paper, #fff); box-shadow: -8px 0 28px rgba(0,0,0,.18); display: flex; flex-direction: column; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; animation: tdi .25s ease; }
+@keyframes tdi { from { transform: translateX(100%); } } @keyframes tdf { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tdpanel, .tdbg { animation: none; } }
+.tdh { display: flex; align-items: center; justify-content: space-between; } .tdh b { font-size: 18px; }
+.tdh button { font: inherit; font-size: 18px; border: 0; background: none; cursor: pointer; padding: 6px 8px; color: var(--sub); }
+.tds { margin: 4px 0 14px; font-size: 12.5px; color: var(--sub); }
+#tdList { display: flex; flex-direction: column; gap: 8px; }
+.tdi { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; padding: 11px 12px; cursor: pointer; }
+.tdi[aria-current="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
+.tdi .tav { width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; flex: none; }
+.tdi.all .tav { background: #C9A24A; } .tdi.off { opacity: .55; }
+.tdi .tt { flex: 1; min-width: 0; } .tdi .tt b { display: block; font-size: 15.5px; } .tdi .tt small { font-size: 12px; color: var(--sub); }
+.tdi .tn { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; } .tdi .tn small { font-size: 12px; font-weight: 700; color: var(--sub); margin-left: 1px; }
+.tdi .ok { color: var(--good); font-weight: 800; } .tdi .no { color: var(--bad); font-weight: 800; }
+.tdmg { margin-top: 16px; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--sub); background: none; border: 1.5px dashed var(--rule); border-radius: 12px; padding: 11px; cursor: pointer; }
+.trbox { display: flex; flex-direction: column; gap: 10px; }
+.trl { display: flex; flex-direction: column; gap: 8px; }
+.tri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; border: 1.5px solid var(--rule); border-radius: 12px; padding: 10px 12px; }
+.tri.off { opacity: .55; }
+.tri .tav { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; flex: none; }
+.tri .tt { flex: 1; min-width: 0; } .tri .tt b { display: block; font-size: 15px; } .tri .tt small { font-size: 12px; color: var(--sub); }
+.tri .tb { display: none; gap: 4px; flex-wrap: wrap; flex-basis: 100%; padding-left: 44px; }
+/* 선생님 줄 토글 (2026-11-13 팀장 "선생님 관리 토글") — 줄을 누르면 버튼이 펼쳐짐, 한 번에 한 명 */
+.tri[data-tid] { cursor: pointer; }
+.tri.open { border-color: var(--primary); background: var(--tint, #F7F7F9); }
+.tri.open .tb { display: flex; }
+.tri .tchev { flex: none; width: 30px; height: 30px; border: 0; border-radius: 9px; background: #EEF0F4; color: var(--sub); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.tri .tchev svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.tri.open .tchev svg { transform: rotate(180deg); }
+.tri .tb button { font: inherit; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 99px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--sub); cursor: pointer; }
+.tri .tb button.sure { background: var(--bad); border-color: var(--bad); color: #fff; }
+.trf { display: flex; gap: 8px; } .trf input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 10px 12px; border: 1.5px solid var(--rule); border-radius: 12px; }
+.trf button { font: inherit; font-size: 14px; font-weight: 800; color: #fff; background: var(--primary); border: 0; border-radius: 12px; padding: 0 16px; cursor: pointer; }
+.trlink { border: 2px dashed var(--primary); border-radius: 12px; padding: 12px; font-size: 13.5px; }
+.trlink b { display: block; margin-bottom: 4px; } .trlink p { margin: 0 0 8px; color: var(--sub); font-size: 12.5px; }
+.trlink code { display: block; word-break: break-all; background: var(--muted, #f3f3f3); padding: 8px; border-radius: 8px; font-size: 12px; margin-bottom: 8px; }
+.trlink button { font: inherit; font-size: 13.5px; font-weight: 800; color: #fff; background: var(--primary); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+.lockmsg { text-align: center; padding: 24px 16px; } .lockmsg b { display: block; font-size: 16px; margin-bottom: 6px; } .lockmsg p { margin: 0; color: var(--sub); font-size: 13.5px; }
 .fchips button { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--sub); cursor: pointer; }
 .fchips button b { font-variant-numeric: tabular-nums; margin-left: 2px; }
 .fchips button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -97,6 +157,13 @@
 .rkmore { font: inherit; font-size: 13px; font-weight: 700; color: var(--primary); background: var(--tint); border: 0; border-radius: 10px; padding: 9px; cursor: pointer; }
 .rkhide { display: none !important; }
 .rank.all .rkhide { display: grid !important; }
+.nmbox { margin-bottom: 12px; }
+.mcare { color: #B4541A !important; font-weight: 700; font-size: 12.5px !important; margin-top: 2px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nmdone { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--gold-bg, #FFF3D1); display: flex; flex-direction: column; gap: 6px; }
+.nmdone b { font-size: 15px; } .nmdone p { margin: 0; font-size: 13px; color: var(--sub); }
+.nmdone code { font-size: 13px; word-break: break-all; background: #fff; border-radius: 8px; padding: 8px 10px; border: 1px solid var(--rule); }
+.nmdone .row { display: flex; gap: 8px; } .nmdone .row > * { flex: 1; text-align: center; font: inherit; font-size: 14px; font-weight: 800; border-radius: 10px; padding: 10px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+.nmdone .row .fill { background: var(--primary); color: #fff; border-color: var(--primary); }
 .bnnew { width: 100%; font: inherit; font-size: 15px; font-weight: 800; color: #fff; background: var(--primary); border: 0; border-radius: 12px; padding: 12px; cursor: pointer; }
 .bnf { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
 .bnf label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 800; color: var(--sub); }
@@ -156,10 +223,47 @@ section.folded .fsum:not(:empty) { display: inline; }
 .pane-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--faint); padding: 24px; }
 .pane-empty b { display: block; font-size: 18px; color: var(--sub); margin-bottom: 6px; }
 .pane-empty svg { width: 64px; height: 64px; color: #D4D2CD; margin-bottom: 10px; }
+
+/* 회원 목록 = 앱 아이콘 타일 (2026-11-14 팀장 "동욱쌤처럼 간편하게") — 누르면 노트, 꾹 누르면 그 자리에서 정보·담당·바로가기·삭제가 펼쳐짐 */
+.mlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 4px; background: var(--paper); border-radius: 20px; padding: 16px 8px; box-shadow: 0 1px 2px rgba(30, 35, 48, .06); }
+.mlist > .panel, .mlist > .mdelbg { grid-column: 1 / -1; }
+.mlist > .panel { box-shadow: none; }
+.mcard { background: transparent; box-shadow: none; padding: 0; border-radius: 16px; gap: 0; align-items: stretch; }
+.mcard[hidden] { display: none; }
+.mcard .mtop { flex-direction: column; gap: 6px; text-align: center; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.mcard .av { position: relative; width: 62px; height: 62px; border-radius: 18px; font-size: 25px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .45); transition: transform .15s ease; }
+.mcard .av.M { background: linear-gradient(160deg, #3A3A42, #141416); }
+.mcard .av.F { background: linear-gradient(160deg, #EE8A4A, #B94A0E); }
+.mcard .av i { font-style: normal; }
+.mcard .av.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px #4FCB7C, 0 6px 14px -6px rgba(0, 0, 0, .45); }
+.mcard[data-care] .av.off, .mcard[data-care] .av.wait, .mcard[data-care] .av.rest { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px #E3B341, 0 6px 14px -6px rgba(0, 0, 0, .45); }
+.mcard .dot { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--paper); background: #C3C8D2; }
+.mcard .av.on .dot { background: #2ECC71; box-shadow: 0 0 6px rgba(46, 204, 113, .7); }
+.mcard .av.off .dot { background: #E5484D; }
+.mcard .mnm { font-size: 15px; font-weight: 800; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcard .mst { font-size: 12px; font-weight: 800; margin-top: -3px; font-variant-numeric: tabular-nums; color: #A3A9B5; }
+.mcard .mst.on { color: var(--good); } .mcard .mst.off { color: var(--bad); }
+.mcard .mtop:active .av { transform: scale(.93); }
+.mcard.lp .av { transform: scale(.9); }
+.mcard .mdet { display: none; }
+.mcard.open { grid-column: 1 / -1; background: var(--page, #F4F4F5); padding: 12px; border-radius: 16px; gap: 12px; }
+.mcard.open .mtop { flex-direction: row; text-align: left; gap: 12px; }
+.mcard.open .mtop .mst { margin: 0 0 0 auto; }
+.mcard.open .mdet { display: flex; flex-direction: column; gap: 10px; }
+.mhd { display: flex; align-items: center; gap: 10px; } .mhd > div { flex: 1; min-width: 0; }
+.mhd h3 { margin: 0; font-size: 16px; } .mhd p { margin: 2px 0 0; font-size: 12.5px; color: var(--faint); }
+.mdbtn { display: flex; gap: 8px; } .mdbtn button { flex: 1; font: inherit; font-size: 13.5px; font-weight: 800; padding: 9px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--sub); cursor: pointer; }
+.mdbtn .mdel { color: #E5484D; border-color: #F3C2C3; }
+body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><img src="/assets/logo.png" alt="GYMTOS"><span>선생님 페이지</span></div></header>
+<header class="bar"><div class="bar-in"><img src="/assets/logo.png" alt="GYMTOS"><div class="bar-r"><span>선생님 페이지</span>
+  <button type="button" class="tmenu" id="tmenu" hidden aria-label="선생님별로 보기" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b id="tmenuLab">전체</b></button></div></div></header>
+<div class="tdraw" id="tdraw" hidden><div class="tdbg" id="tdbg"></div>
+  <nav class="tdpanel" role="dialog" aria-modal="true" aria-label="선생님별로 보기"><div class="tdh"><b>선생님별로 보기</b><button type="button" id="tdClose" aria-label="닫기">✕</button></div>
+  <p class="tds">누르면 그 선생님 회원만 보여요 · 오늘 한눈에·출석왕도 같이 바뀌어요</p><div id="tdList"></div>
+  <button type="button" class="tdmg" id="tdMg">⚙ 선생님 관리 (추가 · 링크 · 개인 사이트)</button></nav></div>
 <main class="wrap">
   <div class="hero"><div class="hero-main"><div class="hero-l">
     <div class="eyebrow">MY MEMBERS <b>· 담당 회원 PT 노트</b></div>
@@ -167,7 +271,7 @@ section.folded .fsum:not(:empty) { display: inline; }
     <div class="en" id="sub">GYMTOS 도당점</div>
   </div></div></div>
 
-  <a class="guidecard" href="guide.html">
+  <a class="guidecard" id="guideCard" href="guide.html">
     <span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
     <span class="sc-t"><b>PT 안내서 열기</b><small>워크인 · OT 상담 때 넘겨 보여주는 화면</small></span>
     <span class="sc-go" aria-hidden="true">›</span>
@@ -182,12 +286,22 @@ section.folded .fsum:not(:empty) { display: inline; }
     </div>
   </section>
 
+  <section id="trSec" data-fold="trainers" hidden>
+    <div class="head"><h2>선생님 관리</h2><p>나(관리자)만 보여요 · 다른 선생님을 추가하면 자기 열쇠 링크로 들어와요</p></div>
+    <div class="panel trbox">
+      <div class="trl" id="trList"></div>
+      <form class="trf" id="trForm"><input id="trName" maxlength="12" placeholder="새 선생님 이름 (예: 김민수)" autocomplete="off" aria-label="새 선생님 이름"><button type="submit" class="fill" id="trAdd">＋ 추가</button></form>
+      <p class="bnmsg" id="trMsg" role="status"></p>
+      <div class="trlink" id="trLink" hidden></div>
+    </div>
+  </section>
+
   <section id="rankSec" data-fold="rank">
     <div class="head"><h2>이번 달 출석왕</h2><p id="rankSub">출석 불러오는 중…</p></div>
     <div class="panel rank" id="rank"></div>
   </section>
 
-  <section data-fold="bn">
+  <section data-fold="bn" id="bnSec">
     <div class="head"><h2>전체 공지</h2><p>쓰면 모든 회원님 노트에 바로 떠요</p></div>
     <div class="panel">
       <button type="button" class="bnnew" id="bnOpen">📣 새 전체 공지 쓰기</button>
@@ -204,11 +318,27 @@ section.folded .fsum:not(:empty) { display: inline; }
   </section>
 
   <section data-fold="list">
-    <div class="head"><h2>회원 목록</h2><p>이름을 누르면 그 회원님 PT 노트로</p></div>
+    <div class="head"><h2>회원 목록</h2><p>누르면 바로 노트 · 꾹 누르면 정보·담당·삭제</p></div>
+    <div class="panel nmbox">
+      <button type="button" class="bnnew" id="nmOpen">＋ 새 회원 노트 만들기</button>
+      <form class="bnf" id="nmForm" hidden>
+        <label>회원 이름<input id="nmName" maxlength="20" placeholder="예: 김지수" autocomplete="off" required></label>
+        <label>성별<select id="nmSex"><option value="F">여성 (브론즈 골드)</option><option value="M">남성 (블랙 골드)</option></select></label>
+        <label id="nmTWrap" hidden>담당 선생님<select id="nmT"></select></label>
+        <label>PT 시작한 달<input id="nmStart" type="month"></label>
+        <label>목표 <small>없어도 돼요 · 노트 첫 화면에 나와요</small><input id="nmGoal" maxlength="40" placeholder="예: 다이어트 · 체지방 감량" autocomplete="off"></label>
+        <label>불편하거나 아픈 곳 <small>없어도 돼요 · 회원님 '목표' 탭과 이 목록에 나와요</small><textarea id="nmCare" rows="2" maxlength="300" placeholder="예: 오른쪽 무릎 계단 내려갈 때 통증, 허리 디스크 이력"></textarea></label>
+        <label id="nmKeyWrap" hidden>선생님 열쇠 <small>처음 한 번만</small><input id="nmK" type="password" autocomplete="off"></label>
+        <p class="bnmsg" id="nmMsg" role="status"></p>
+        <div class="row"><button type="button" id="nmCancel">취소</button><button type="submit" class="fill" id="nmSend">노트 만들기</button></div>
+      </form>
+      <div class="nmdone" id="nmDone" hidden></div>
+    </div>
     <div class="sbar" id="sbar">
       <label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <input type="search" id="q" placeholder="회원 이름 검색 (초성도 돼요 · ㅊㅈㅎ)" autocomplete="off" aria-label="회원 이름 검색">
         <button type="button" id="qclear" aria-label="검색어 지우기" hidden>✕</button></label>
+      <div class="fchips tchips" id="tchips" role="group" aria-label="선생님으로 거르기" hidden></div>
       <div class="fchips" role="group" aria-label="출석으로 거르기">
         <button type="button" data-f="all" aria-pressed="true">전체 <b id="cAll">0</b></button>
         <button type="button" data-f="on" aria-pressed="false">출석 <b id="cOn">0</b></button>
@@ -240,10 +370,11 @@ section.folded .fsum:not(:empty) { display: inline; }
 (function () {
   "use strict";
   var SITE = window.SITE || {}, BRN = (SITE.brand || "GYMTOS") + " " + (SITE.branch || "도당점");
-  if (SITE.trainer) document.getElementById("trn").textContent = SITE.trainer + " 트레이너";
+  if (SITE.trainer) document.getElementById("trn").textContent = SITE.trainer + " " + (SITE.role || "트레이너");
   document.title = "PT 노트 선생님 · " + BRN;
   var API = SITE.att_api || "";
-  var LIST = window.COACH_MEMBERS || [];
+  var LIST = (window.COACH_MEMBERS || []).slice();
+  var ROSTER_M = {};   /* 폰에서 만든 회원(창고 coach:roster) — 주소 → 노트 정보 */
   var DK = ["일", "월", "화", "수", "목", "금", "토"];
   try { sessionStorage.setItem("ptcoach", location.pathname); localStorage.setItem("ptcoach", location.pathname); sessionStorage.removeItem("ptdemo"); } catch (e) {}
   /* 루틴 고치기 열쇠 (2026-11-10): 주소 끝 #key=… 로 한 번 열면 이 휴대폰에 저장 → 회원 루틴 탭에서 바로 저장됨 */
@@ -265,12 +396,24 @@ section.folded .fsum:not(:empty) { display: inline; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var now = new Date(), today = ymd(now);
   document.getElementById("today").textContent = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + DK[now.getDay()] + "요일";
-  document.getElementById("sAll").textContent = LIST.length;
-  document.getElementById("sub").textContent = BRN + " · 담당 회원 " + LIST.length + "명";
+  function setCount(n) {
+    if (n == null) n = LIST.length;
+    document.getElementById("sAll").textContent = n;
+    document.getElementById("sub").textContent = BRN + " · 담당 회원 " + n + "명";
+  }
+  setCount();
 
   function loadMember(slug) {
-    return fetch("/m/" + slug + "/data.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
-      var w = {}; new Function("window", t)(w); return w.MEMBER;
+    return fetch("/m/" + slug + "/data.js", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("nofile");
+      return r.text();
+    }).then(function (t) {
+      var w = {}; new Function("window", t)(w); if (!w.MEMBER) throw new Error("nodata"); return w.MEMBER;
+    }).catch(function () {   /* 폰에서 만든 회원(2026-11-12) — 창고 저장소 pub:m:<주소>:profile */
+      if (ROSTER_M[slug]) return ROSTER_M[slug];
+      return fetch(API + "?m=" + encodeURIComponent(slug), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        var M = j && j.kv && j.kv["pub:m:" + slug + ":profile"]; if (!M) throw new Error("nomember"); return M;
+      });
     });
   }
   function journeyText(M) {
@@ -296,7 +439,7 @@ section.folded .fsum:not(:empty) { display: inline; }
     return false;
   }
   function card(slug, M, days) {
-    var sex = M.sex === "F" ? "F" : "M", base = "/m/" + slug + "/";
+    var sex = M.sex === "F" ? "F" : "M", base = M._base || "/m/" + slug + "/", xa = M._base ? ' target="_blank" rel="noopener"' : '';
     var on = days && days[today] != null, rest = isRestToday(M);
     var st = !days ? '<span class="st wait"><i class="led"></i><b>확인 중</b></span>'
       : on ? '<span class="st on"><i class="led"></i><b>출석</b>' + (days[today] ? '<small>' + esc(days[today]) + '</small>' : '') + '</span>'
@@ -309,14 +452,24 @@ section.folded .fsum:not(:empty) { display: inline; }
       info = '<span>이번 달 출석 <b>' + cnt + '회</b></span><span>마지막 <b>' + (last ? (+last.slice(5, 7)) + "/" + (+last.slice(8)) : "없음") + '</b></span>';
     }
     var R = M.routine || {};
-    info += '<span>루틴 <b>' + esc(R.version || "–") + (M._rted ? ' ✎' : '') + '</b></span><span>복습지 <b>' + (M.forms || []).length + '개</b></span>';
+    info += '<span>루틴 <b>' + esc(R.version || "–") + (M._rted ? ' ✎' : '') + '</b></span><span>복습지 <b>' + (M.forms || []).length + '개</b>' + ((M.forms || []).length ? ' · 봄 <b>' + (M._seen || 0) + '</b>' : '') + '</span>';
+    var tid = tidOf(slug, M);
+    if (M._base) info += '<span class="xtag">' + esc(tName(tid)) + ' 선생님 개인 사이트</span>';
+    else if (ME.admin && TRAINERS.length) {
+      info += '<label class="tasg">담당 <select data-asg="' + esc(slug) + '" aria-label="담당 선생님">' + tOpts(tid) + '</select></label>';
+    }
     var jt = journeyText(M);
     var stKey = !days ? "wait" : on ? "on" : rest ? "rest" : "off";
-    return '<div class="mcard ' + sex + '" data-name="' + esc(M.name) + '" data-cho="' + esc(cho(M.name)) + '" data-st="' + stKey + '"><a class="mtop" href="' + base + '#home"><span class="av ' + sex + '">' + esc(M.name.charAt(0)) + '</span>' +
-      '<div><h3>' + esc(M.name) + ' 회원님</h3><p>' + esc(M.goal || "") + (jt ? ' · ' + jt : '') + '</p></div>' + st + '</a>' +
+    var tm = !days ? "확인 중" : on ? (days[today] || "출석") : rest ? "쉬는 날" : "미출석";
+    var given = M.name.length >= 3 ? M.name.slice(1) : M.name;
+    return '<div class="mcard ' + sex + '" data-name="' + esc(M.name) + '" data-cho="' + esc(cho(M.name)) + '" data-st="' + stKey + '" data-t="' + esc(tid) + '" data-slug="' + esc(slug) + '"' + (M._base ? ' data-x="1"' : '') + (M.care ? ' data-care="1"' : '') + '>' +
+      '<a class="mtop" href="' + base + '#home"' + xa + '><span class="av ' + sex + ' ' + stKey + '"><i>' + esc(M.name.charAt(0)) + '</i><em class="dot"></em></span>' +
+      '<b class="mnm">' + esc(given) + '</b><small class="mst ' + stKey + '">' + esc(tm) + '</small></a>' +
+      '<div class="mdet"><div class="mhd"><div><h3>' + esc(M.name) + ' 회원님</h3><p>' + esc(M.goal || "") + (jt ? ' · ' + jt : '') + '</p>' + (M.care ? '<p class="mcare">⚠ ' + esc(String(M.care).replace(/\s*\n\s*/g, " · ")) + '</p>' : '') + '</div>' + st + '</div>' +
       '<div class="mrow2">' + info + '</div>' +
-      '<div class="qlinks"><a class="' + sex + '" href="' + base + '#home">홈</a><a class="' + sex + '" href="' + base + '#goal">출석·목표</a>' +
-      '<a class="' + sex + '" href="' + base + '#routine">루틴</a><a class="' + sex + '" href="' + base + '#forms">복습지</a></div></div>';
+      '<div class="qlinks"><a class="' + sex + '" href="' + base + '#home"' + xa + '>홈</a><a class="' + sex + '" href="' + base + '#goal"' + xa + '>출석·목표</a>' +
+      '<a class="' + sex + '" href="' + base + '#routine"' + xa + '>루틴</a><a class="' + sex + '" href="' + base + '#forms"' + xa + '>복습지</a></div>' +
+      '<div class="mdbtn"><button type="button" data-mclose="1">접기</button>' + (M._base ? '' : '<button type="button" class="mdel" data-mdel="' + esc(slug) + '">삭제</button>') + '</div></div></div>';
   }
   /* 초성 검색: "OO" → "ㅊㅈㅎ" */
   var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
@@ -336,8 +489,9 @@ section.folded .fsum:not(:empty) { display: inline; }
     Array.prototype.forEach.call(document.querySelectorAll(".mcard"), function (el) {
       var name = el.getAttribute("data-name") || "", st = el.getAttribute("data-st");
       var hit = !q || name.indexOf(q) >= 0 || (onlyCho && (el.getAttribute("data-cho") || "").indexOf(q) >= 0);
+      if (hit && TF !== "all" && el.getAttribute("data-t") !== TF) hit = false;
       if (hit) { all++; if (st === "on") on++; if (st === "off") off++; }
-      var show = hit && (FILTER === "all" || st === FILTER);
+      var show = hit && (FILTER === "all" || st === FILTER) && (TF === "all" || el.getAttribute("data-t") === TF);
       el.hidden = !show; if (show) n++;
     });
     document.getElementById("cAll").textContent = all;
@@ -347,10 +501,10 @@ section.folded .fsum:not(:empty) { display: inline; }
   }
   document.getElementById("q").addEventListener("input", applyFilter);
   document.getElementById("qclear").addEventListener("click", function () { var i = document.getElementById("q"); i.value = ""; applyFilter(); i.focus(); });
-  Array.prototype.forEach.call(document.querySelectorAll(".fchips button"), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll(".fchips:not(.tchips) button"), function (b) {
     b.addEventListener("click", function () {
       FILTER = b.getAttribute("data-f");
-      Array.prototype.forEach.call(document.querySelectorAll(".fchips button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      Array.prototype.forEach.call(document.querySelectorAll(".fchips:not(.tchips) button"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
       applyFilter();
     });
   });
@@ -436,7 +590,7 @@ section.folded .fsum:not(:empty) { display: inline; }
       if (x.c !== prev) { rank = i + 1; prev = x.c; }
       var M = x.r.M, sex = M.sex === "F" ? "F" : "M", d = x.c - x.p;
       var dl = d > 0 ? '<small class="up">▲' + d + ' (' + x.p + ')</small>' : d < 0 ? '<small class="dn">▼' + (-d) + ' (' + x.p + ')</small>' : '<small>– (' + x.p + ')</small>';
-      return '<a class="rk ' + sex + (rank <= 3 && x.c ? ' r' + rank : '') + (i >= 5 ? ' rkhide' : '') + '" href="/m/' + x.r.slug + '/#goal">' +
+      return '<a class="rk ' + sex + (rank <= 3 && x.c ? ' r' + rank : '') + (i >= 5 ? ' rkhide' : '') + '" href="' + (x.r.M._base || '/m/' + x.r.slug + '/') + '#goal"' + (x.r.M._base ? ' target="_blank" rel="noopener"' : '') + '>' +
         '<span class="no">' + rank + '</span><span class="av ' + sex + '">' + esc(M.name.charAt(0)) + '</span>' +
         '<span class="nm"><b>' + esc(M.name) + '</b><span class="bar"><i style="width:' + Math.round(x.c / max * 100) + '%"></i></span></span>' +
         '<span class="cnt"><b>' + x.c + '회</b>' + dl + '</span></a>';
@@ -540,44 +694,609 @@ section.folded .fsum:not(:empty) { display: inline; }
   }
   window.ptPublishRoster = publishRoster;
 
+  /* 창고에 한꺼번에 너무 많이 물으면(회원 15명+) Apps Script가 일부를 거절함 → 한 번에 4개씩, 실패하면 1.5초 뒤 한 번 더 (2026-11-12) */
+  var QN = 0, QW = [];
+  function qget(url) {
+    return new Promise(function (ok, no) { QW.push({ url: url, ok: ok, no: no, n: 0 }); qrun(); });
+  }
+  function qrun() {
+    while (QN < 4 && QW.length) (function (t) {
+      QN++;
+      fetch(t.url, { cache: "no-store" }).then(function (x) { if (!x.ok) throw 0; return x.json(); })
+        .then(function (j) { QN--; t.ok(j); qrun(); })
+        .catch(function () { QN--; if (t.n++ < 1) setTimeout(function () { QW.push(t); qrun(); }, 1500); else t.no(); qrun(); });
+    })(QW.shift());
+  }
+  /* 2026-11-19 빨리 열기: 내 회원(이 사이트)부터 바로 그리고, 연결된 다른 선생님 개인 사이트 회원은 다 불러온 뒤 아래에 덧붙임(예전엔 그걸 다 기다렸다 한꺼번에 그려서 느렸음).
+     출석은 지난번 받은 것(DAYS)을 먼저 보여 주고 새로 오면 바꿈 — 다시 그려도 '불러오는 중'으로 깜빡이지 않게. */
+  var RGEN = 0, RLAST = 0, EXT_ROWS = [];
   function render() {
-    var box = document.getElementById("list");
+    var box = document.getElementById("list"), gen = ++RGEN; RLAST = Date.now();
     Promise.all(LIST.map(function (slug) {
       return loadMember(slug).then(function (M) { return { slug: slug, M: M }; }).catch(function () { return null; });
-    })).then(function (rows) {
-      rows = rows.filter(Boolean);
-      publishRoster(rows);
-      box.innerHTML = rows.map(function (r) { return card(r.slug, r.M, null); }).join("");
-      fsum("list", rows.length + "명");
+    })).then(function (own) {
+      if (gen !== RGEN) return;
+      draw(own.filter(Boolean).concat(EXT_ROWS), true);
+      extAll().then(function (ex) {
+        if (gen !== RGEN) return;
+        var had = EXT_ROWS.map(function (r) { return r.slug; }).join(), now = ex.map(function (r) { return r.slug; }).join();
+        EXT_ROWS = ex;
+        if (had === now) { ex.forEach(function (r) { var o = ROWS.filter(function (x) { return x.slug === r.slug && x.ext; })[0]; if (o) o.M = r.M; }); return; }
+        draw(own.filter(Boolean).concat(ex), true);
+      });
+    });
+  }
+  function draw(all, reset) {
+    var box = document.getElementById("list");
+    {
+      var rows = all.filter(function (r) { return (ME.admin || tidOf(r.slug, r.M) === ME.id) && (r.ext || HIDDEN.indexOf(r.slug) < 0); });
+      ROWS = rows; setCount(rows.length); tChips(); if (ME.admin) trDraw();
+      if (reset) publishRoster(rows.filter(function (r) { return !r.ext; }));   /* 공개 회원 목록(팀장님 페이지 연결) — 열 때·만들 때·되돌릴 때 */
+      if (!rows.length) box.innerHTML = ME.admin ? "" : '<div class="panel lockmsg"><b>아직 담당 회원이 없어요</b><p>위 "＋ 새 회원 노트 만들기"로 시작하거나, 팀장님께 담당을 넘겨 달라고 하세요</p></div>';
+      else box.innerHTML = rows.map(function (r) { if (DAYS[r.slug]) r.days = DAYS[r.slug]; return card(r.slug, r.M, DAYS[r.slug] || null); }).join("");
+      fsum("list", rows.length + "명"); sumDraw(); if (TRAINERS.length && ME.admin) tdDraw();
       if (isPad() && !paneSlug) { var last = ""; try { last = sessionStorage.getItem("ptpane") || ""; } catch (e) {} if (last) paneOpen(last); }
       paneMark();
       applyFilter();
       var done = 0, onN = 0, restN = 0;
       rows.forEach(function (r, i) {
-        fetch(API + "?m=" + encodeURIComponent(r.slug), { cache: "no-store" }).then(function (x) { return x.json(); })
+        qget((r.M._api || API) + "?m=" + encodeURIComponent(r.slug))
           .then(function (j) {
             /* 선생님이 폰에서 고친 루틴(창고)이 있으면 그걸로 — 쉬는 날·버전도 그대로 맞춤 */
             if (j && j.ok && j.routine && j.routine.routine && j.routine.base === rtBase(r.M.routine)) { r.M.routine = j.routine.routine; r.M._rted = 1; }
+            /* 불편하거나 아픈 곳 (2026-11-12) — 폰에서 고친 것(창고 pub:m:<주소>:care)이 있으면 그걸로 */
+            if (j && j.ok && j.kv && typeof j.kv["pub:m:" + r.slug + ":care"] === "string") r.M.care = j.kv["pub:m:" + r.slug + ":care"];
+            var inf = j && j.ok && j.kv && j.kv["pub:m:" + r.slug + ":info"];   /* 폰에서 고친 목표·시작한 달 */
+            var sn = j && j.ok && j.kv && j.kv["mw:" + r.slug + ":seen"];   /* 복습지 본 표시 (2026-11-18) — 회원님이 열어 본 복습지 수 */
+            if (sn && typeof sn === "object") r.M._seen = (r.M.forms || []).filter(function (f) { return sn[f.id]; }).length;
+            if (inf && typeof inf === "object") { if (inf.goal) r.M.goal = inf.goal; if (inf.start) { var jj = {}; for (var q in (r.M.journey || {})) jj[q] = r.M.journey[q]; jj.start = inf.start; r.M.journey = jj; } }
             return j && j.ok ? j.days : {};
           }).catch(function () { return {}; })
           .then(function (days) {
+            if (days && typeof days === "object" && Object.keys(days).length) { DAYS[r.slug] = days; daysSave(); } else if (DAYS[r.slug]) days = DAYS[r.slug];
             r.days = days;
-            var el = box.children[i]; if (el) el.outerHTML = card(r.slug, r.M, days);
+            var el = box.querySelector('.mcard[data-slug="' + r.slug + '"]:not([data-x])'); if (el) el.outerHTML = card(r.slug, r.M, days);
             paneMark();
             applyFilter();
-            if (days[today] != null) onN++; else if (isRestToday(r.M)) restN++;
-            done++;
-            document.getElementById("sOn").textContent = onN;
-            document.getElementById("sWait").textContent = done === rows.length ? (rows.length - onN - restN) : "…";
-            if (done === rows.length) fsum("today", "출석 " + onN + " · 미출석 " + (rows.length - onN - restN));
-            if (done === rows.length) renderRank(rows);
+            sumDraw(); if (TRAINERS.length && ME.admin) tdDraw();
           });
       });
+    }
+  }
+  /* ---------- 새 회원 노트 만들기 (2026-11-12 트레이너 "이름만 넣으면 페이지 자동으로")
+     창고 저장소에 pub:m:<주소>:profile(노트 정보) + coach:roster(회원 목록, 선생님만 읽기) 저장 → 사이트 404.html이 /m/<주소>/ 를 노트로 그려 줌.
+     Claude가 나중에 data.js를 만들면(복습지·식단 등) 그 파일이 우선. */
+  var RO = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],
+      RV = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],
+      RF = ["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+  function roman(name) {
+    var n = String(name || "").replace(/\s+/g, ""), g = /^[가-힣]{3,4}$/.test(n) ? n.slice(1) : n, out = "";
+    for (var i = 0; i < g.length; i++) {
+      var c = g.charCodeAt(i) - 0xAC00;
+      if (c >= 0 && c < 11172) out += RO[Math.floor(c / 588)] + RV[Math.floor((c % 588) / 28)] + RF[c % 28];
+      else if (/[a-z0-9]/i.test(g[i])) out += g[i].toLowerCase();
+    }
+    return (out || "m").slice(0, 14);
+  }
+  function rand6() { var a = "abcdefghijklmnopqrstuvwxyz0123456789", o = "", r = new Uint8Array(6); (window.crypto || window.msCrypto).getRandomValues(r); for (var i = 0; i < 6; i++) o += a[r[i] % 36]; return o; }
+  function kvPost(body, key) {
+    body.m = "coach"; body.key = key;
+    function once() { return fetch(API, { method: "POST", body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+    return once().catch(function () { return new Promise(function (ok) { setTimeout(ok, 2500); }).then(once); });
+  }
+  function rosterLoad() {
+    var k = bnKey(); if (!k || !API) return Promise.resolve([]);
+    return kvPost({ a: "kv_get", prefix: "coach:roster" }, k).then(function (j) {
+      return j && j.ok && j.kv && Array.isArray(j.kv["coach:roster"]) ? j.kv["coach:roster"] : [];
+    }).catch(function () { return []; });
+  }
+  function rosterMerge(list) {
+    list.forEach(function (r) { if (r && r.slug) { if (LIST.indexOf(r.slug) < 0) LIST.push(r.slug); if (r.t) ROSTER_T[r.slug] = r.t; } });
+  }
+  var nmForm = document.getElementById("nmForm"), nmOpen = document.getElementById("nmOpen"), nmDone = document.getElementById("nmDone");
+  nmOpen.addEventListener("click", function () {
+    nmForm.hidden = false; nmOpen.hidden = true; nmDone.hidden = true; document.getElementById("nmMsg").textContent = "";
+    var st = document.getElementById("nmStart"); if (!st.value) st.value = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+    document.getElementById("nmKeyWrap").hidden = !!bnKey();
+    var tw = document.getElementById("nmTWrap"); tw.hidden = !(ME.admin && TRAINERS.length);
+    if (!tw.hidden) document.getElementById("nmT").innerHTML = tOpts(TF !== "all" ? TF : ME.sub ? ME.id : "admin");
+    document.getElementById("nmName").focus();
+  });
+  document.getElementById("nmCancel").addEventListener("click", function () { nmForm.hidden = true; nmOpen.hidden = false; });
+  nmForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("nmMsg"), btn = document.getElementById("nmSend");
+    var name = document.getElementById("nmName").value.trim(), sex = document.getElementById("nmSex").value;
+    var st = document.getElementById("nmStart").value, goal = document.getElementById("nmGoal").value.trim();
+    var key = document.getElementById("nmK").value.trim() || bnKey();
+    if (!name) { msg.textContent = "회원 이름을 넣어 주세요"; return; }
+    if (!key) { document.getElementById("nmKeyWrap").hidden = false; msg.textContent = "선생님 열쇠를 넣어 주세요"; return; }
+    if (!API) { msg.textContent = "출석 창고 주소가 없어서 만들 수 없어요"; return; }
+    var slug = roman(name) + "-" + rand6();
+    var d = (now.getFullYear()) + ". " + (now.getMonth() + 1) + ". " + now.getDate();
+    var M = {
+      name: name, sex: sex, since: st ? st.replace("-", ". ").replace(/\. 0/, ". ") : "", goal: goal || "나만의 운동 노트",
+      journey: st ? { start: st + "-15" } : undefined,
+      notices: [{ date: d, title: "PT 노트가 열렸어요", body: name.slice(-2) + " 회원님만의 운동 노트예요! 루틴·자세 복습지·식단이 여기에 차곡차곡 올라와요. 운동하러 오면 '오늘 출석'도 꼭 눌러 주세요." }],
+      next_class: null, forms: [], routine: null, diet: null, created: ymd(now)
+    };
+    var care = document.getElementById("nmCare").value.trim(); if (care) M.care = care;
+    var tid = ME.admin ? (document.getElementById("nmT").value || "admin") : ME.id, tnm = tName(tid);
+    M.tid = tid; M.trainer = tnm;
+    if (!M.journey) delete M.journey;
+    btn.disabled = true; msg.textContent = "만드는 중…";
+    rosterLoad().then(function (ro) {
+      if (ro.some(function (r) { return r.name === name; }) && !confirm(name + " 회원님 노트가 이미 있어요. 하나 더 만들까요?")) throw { quiet: 1 };
+      ro.push({ slug: slug, name: name, sex: sex, created: ymd(now), t: tid });
+      var items = {}; items["pub:m:" + slug + ":profile"] = M; items["coach:roster"] = ro;
+      return kvPost({ a: "kv_set", items: items }, key);
+    }).then(function (j) {
+      btn.disabled = false;
+      if (!j || !j.ok) {
+        if (j && j.error === "key") { try { localStorage.removeItem("ptkey"); } catch (x) {} document.getElementById("nmKeyWrap").hidden = false; msg.textContent = "선생님 열쇠가 맞지 않아요. 다시 넣어 주세요"; }
+        else msg.textContent = "저장이 안 됐어요 (" + ((j && j.error) || "연결") + ") — 잠시 뒤 다시 눌러 주세요";
+        return;
+      }
+      try { localStorage.setItem("ptkey", key); } catch (x) {}
+      ROSTER_M[slug] = M; ROSTER_T[slug] = tid; rosterMerge([{ slug: slug }]);
+      var url = location.origin + "/m/" + slug + "/";
+      nmForm.reset(); nmForm.hidden = true; nmOpen.hidden = false; nmDone.hidden = false;
+      nmDone.innerHTML = '<b>' + esc(name) + ' 회원님 노트가 생겼어요</b><p>회원님께 이 링크를 보내 주세요</p><code>' + esc(url) + '</code>' +
+        '<div class="row"><button type="button" id="nmCopy">링크 복사</button><a class="fill" href="/m/' + slug + '/">노트 열기</a></div>';
+      document.getElementById("nmCopy").addEventListener("click", function () {
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = "복사됐어요 ✓"; })
+          .catch(function () { prompt("링크를 길게 눌러 복사하세요", url); });
+      });
+      render();
+    }).catch(function (err) { btn.disabled = false; msg.textContent = err && err.quiet ? "" : "저장이 안 됐어요 — 인터넷 연결을 확인해 주세요"; });
+  });
+
+  /* ================= 선생님 여러 명 · 한 사이트 (2026-11-12 트레이너 "선생님 7명, 관리자 모드로 한 페이지에서")
+     열쇠로 누구인지 앎: 팀장 열쇠(창고 RT_KEY_HASH) = 전체 보기·고치기·선생님 추가 / 선생님 열쇠(창고 coach:trainers의 지문 h) = 자기 회원만.
+     담당: coach:assign {회원주소: 선생님id} > 노트 profile.tid > coach:roster의 t > 팀장. 없는 선생님 id면 팀장. */
+  var ME = { admin: true, id: "admin", name: SITE.trainer || "" }, TRAINERS = [], ASSIGN = {}, ROSTER_T = {}, TF = "all", ROWS = [];
+  function tName(id) {
+    if (!id || id === "admin") return SITE.trainer || "팀장";
+    for (var i = 0; i < TRAINERS.length; i++) if (TRAINERS[i].id === id) return TRAINERS[i].name;
+    return SITE.trainer || "팀장";
+  }
+  function tidOf(slug, M) {
+    if (M && M._tid) return M._tid;
+    var t = ASSIGN[slug] || (M && M.tid) || ROSTER_T[slug] || "admin";
+    if (t === "admin") return t;
+    for (var i = 0; i < TRAINERS.length; i++) if (TRAINERS[i].id === t) return t;
+    return "admin";
+  }
+  function tOpts(sel) {
+    return ['<option value="admin"' + (sel === "admin" ? " selected" : "") + '>' + esc(tName("admin")) + ' (팀장)</option>'].concat(TRAINERS.map(function (t) {
+      return '<option value="' + esc(t.id) + '"' + (sel === t.id ? " selected" : "") + '>' + esc(t.name) + (t.off ? " (꺼짐)" : "") + '</option>';
+    })).join("");
+  }
+  function coachLoad() {   /* 창고 coach:* 한 번에 — 회원 목록(roster)·선생님·담당 + 누구인지(who) */
+    var k = bnKey(); if (!k || !API) return Promise.resolve({ roster: [] });
+    return kvPost({ a: "kv_get", prefix: "coach:" }, k).then(function (j) {
+      if (j && j.ok) try { var js = JSON.stringify(j); BOOT_SAME = js === localStorage.getItem(BOOT_LS); localStorage.setItem(BOOT_LS, js); } catch (e) {}
+      return coachApply(j);
+    }).catch(function () { return { roster: [] }; });
+  }
+  /* 빨리 열기 (2026-11-19 팀장 "폰으로 보면 랙이 너무 심해"): 지난번 받은 coach:* 를 폰에 기억해 두고 열자마자 그걸로 목록을 그림 → 창고 답이 오면 다시 맞춤 */
+  var BOOT_SAME = false, BOOT_LS = "ptcoach:boot", DAYS_LS = "ptcoach:days", DAYS = {};
+  try { DAYS = JSON.parse(localStorage.getItem(DAYS_LS) || "{}") || {}; } catch (e) { DAYS = {}; }
+  function daysSave() { clearTimeout(daysSave.t); daysSave.t = setTimeout(function () { try { localStorage.setItem(DAYS_LS, JSON.stringify(DAYS)); } catch (e) {} }, 800); }
+  function coachCached() { var j = null; try { j = JSON.parse(localStorage.getItem(BOOT_LS) || "null"); } catch (e) {} return j && j.ok ? coachApply(j) : null; }
+  function coachApply(j) {
+    {
+      if (j && !j.ok && j.error === "key") return { bad: 1, roster: [] };
+      var kv = j && j.ok && j.kv || {};
+      TRAINERS = Array.isArray(kv["coach:trainers"]) ? kv["coach:trainers"] : [];
+      ASSIGN = kv["coach:assign"] && typeof kv["coach:assign"] === "object" ? kv["coach:assign"] : {};
+      HIDDEN = Array.isArray(kv["coach:hidden"]) ? kv["coach:hidden"] : [];
+      if (j && j.who && j.who.admin === false) ME = { admin: false, id: j.who.id || "none", name: j.who.name || "" };
+      else if (j && j.who && j.who.admin && j.who.id) ME = { admin: true, id: j.who.id, name: j.who.name || "", sub: 1 };   /* 관리자 선생님 */
+      return { roster: Array.isArray(kv["coach:roster"]) ? kv["coach:roster"] : [] };
+    }
+  }
+  function applyMe(bad) {
+    document.getElementById("trSec").hidden = !ME.admin || !bnKey() || bad;
+    document.getElementById("bnSec").hidden = !ME.admin;
+    document.getElementById("guideCard").hidden = !ME.admin;
+    var nm = ME.sub ? ME.name : ME.admin ? SITE.trainer : ME.name;
+    var meT = TRAINERS.filter(function (x) { return x.id === ME.id; })[0], role = meT && meT.role || (ME.admin && !ME.sub && SITE.role) || "트레이너";   /* 직함 (2026-11-12 조승일 "점장") */
+    if (nm) document.getElementById("trn").textContent = nm + " " + role;
+    document.title = "PT 노트 " + (ME.admin ? "선생님" : ME.name + " 선생님") + " · " + BRN;
+    if (ME.admin) trDraw();
+  }
+  function tChips() {
+    var box = document.getElementById("tchips");
+    if (!ME.admin || !TRAINERS.length) { box.hidden = true; TF = "all"; document.getElementById("tmenu").hidden = true; return; }
+    var cnt = { all: ROWS.length };
+    ROWS.forEach(function (r) { var t = tidOf(r.slug, r.M); cnt[t] = (cnt[t] || 0) + 1; });
+    var ids = ["all", "admin"].concat(TRAINERS.map(function (t) { return t.id; }));
+    if (!tChips.done) { tChips.done = 1; try { TF = sessionStorage.getItem("ptcoach:tf") || TF; } catch (e) {} }
+    if (ids.indexOf(TF) < 0) TF = "all";
+    box.innerHTML = ids.map(function (id) {
+      return '<button type="button" data-tf="' + esc(id) + '" aria-pressed="' + (TF === id) + '">' + esc(id === "all" ? "모든 선생님" : tName(id)) + ' <b>' + (cnt[id] || 0) + '</b></button>';
+    }).join("");
+    box.hidden = false;
+    var mb = document.getElementById("tmenu"); mb.hidden = false; mb.classList.toggle("on", TF !== "all");
+    document.getElementById("tmenuLab").textContent = TF === "all" ? "전체" : tName(TF);
+  }
+  /* ---- ☰ 선생님별로 보기 (2026-11-12 팀장 "선생님들 내가 편하게 볼 수 있게 카테고리로, 세 줄 아이콘으로")
+     고르면 회원 목록·오늘 한눈에·출석왕이 그 선생님 회원만으로 바뀜(TF). 이 폰에 기억(sessionStorage ptcoach:tf) */
+  function tStat(id) {
+    var rs = ROWS.filter(function (r) { return id === "all" || tidOf(r.slug, r.M) === id; }), on = 0, rest = 0, done = 0;
+    rs.forEach(function (r) { if (!r.days) return; done++; if (r.days[today] != null) on++; else if (isRestToday(r.M)) rest++; });
+    return { rows: rs, n: rs.length, on: on, off: rs.length - on - rest, done: done === rs.length };
+  }
+  function sumDraw() {
+    var st = tStat(TF);
+    document.getElementById("sAll").textContent = st.n;
+    document.getElementById("sOn").textContent = st.on;
+    document.getElementById("sWait").textContent = st.done ? st.off : "…";
+    document.getElementById("sub").textContent = BRN + " · " + (TF === "all" ? "담당 회원 " : tName(TF) + " 선생님 회원 ") + st.n + "명";
+    if (st.done) { fsum("today", "출석 " + st.on + " · 미출석 " + st.off); renderRank(st.rows); }
+  }
+  function setTF(id) {
+    TF = id || "all";
+    try { sessionStorage.setItem("ptcoach:tf", TF); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#tchips button"), function (o) { o.setAttribute("aria-pressed", String(o.getAttribute("data-tf") === TF)); });
+    var mb = document.getElementById("tmenu"); mb.classList.toggle("on", TF !== "all");
+    document.getElementById("tmenuLab").textContent = TF === "all" ? "전체" : tName(TF);
+    applyFilter(); sumDraw(); tdDraw();
+  }
+  function tdDraw() {
+    var box = document.getElementById("tdList"); if (!box) return;
+    var ids = ["all", "admin"].concat(TRAINERS.map(function (t) { return t.id; }));
+    box.innerHTML = ids.map(function (id) {
+      var st = tStat(id), t = TRAINERS.filter(function (x) { return x.id === id; })[0], nm = id === "all" ? "모든 선생님" : tName(id);
+      var sub = id === "all" ? "선생님 " + (TRAINERS.length + 1) + "명 전체" : id === "admin" ? "팀장" : [t && t.role ? t.role : "", t && t.admin ? "관리자" : "", t && t.ext ? "개인 사이트 연결" : "", t && t.off ? "꺼짐" : ""].filter(Boolean).join(" · ");
+      return '<button type="button" class="tdi' + (id === "all" ? " all" : "") + (t && t.off ? " off" : "") + '" data-tf="' + esc(id) + '" aria-current="' + (TF === id) + '">' +
+        '<span class="tav">' + (id === "all" ? "全" : esc(nm.charAt(0))) + '</span><span class="tt"><b>' + esc(nm) + '</b><small>' +
+        (st.n ? '오늘 출석 <span class="ok">' + st.on + '</span> · 미출석 <span class="no">' + (st.done ? st.off : "…") + '</span>' : '아직 회원 없음') + (sub ? ' · ' + esc(sub) : '') + '</small></span>' +
+        '<span class="tn">' + st.n + '<small>명</small></span></button>';
+    }).join("");
+  }
+  function tdOpen() { tdDraw(); document.getElementById("tdraw").hidden = false; document.body.style.overflow = "hidden"; }
+  function tdClose() { document.getElementById("tdraw").hidden = true; document.body.style.overflow = ""; }
+  document.getElementById("tmenu").addEventListener("click", tdOpen);
+  document.getElementById("tdClose").addEventListener("click", tdClose);
+  document.getElementById("tdbg").addEventListener("click", tdClose);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.getElementById("tdraw").hidden) tdClose(); });
+  document.getElementById("tdList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tf]"); if (!b) return;
+    setTF(b.getAttribute("data-tf")); tdClose();
+    var sec = document.querySelector('section[data-fold="list"]'); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("tdMg").addEventListener("click", function () {
+    tdClose(); var sec = document.getElementById("trSec");
+    if (sec.classList.contains("folded")) { var h = sec.querySelector(".head h2"); if (h) h.click(); }
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("tchips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tf]"); if (!b) return;
+    TF = b.getAttribute("data-tf");
+    setTF(b.getAttribute("data-tf"));
+  });
+  /* 회원 카드의 담당 바꾸기 (팀장만) → coach:assign + 회원 노트에 보이는 담당 이름 pub:m:<주소>:trainer */
+  document.getElementById("list").addEventListener("change", function (e) {
+    var sel = e.target.closest && e.target.closest("select[data-asg]"); if (!sel) return;
+    var slug = sel.getAttribute("data-asg"), t = sel.value, old = tidOf(slug, null);
+    var a = {}; for (var q in ASSIGN) a[q] = ASSIGN[q]; a[slug] = t;
+    var items = { "coach:assign": a }; items["pub:m:" + slug + ":trainer"] = tName(t);
+    sel.disabled = true;
+    kvPost({ a: "kv_set", items: items }, bnKey()).then(function (j) {
+      sel.disabled = false;
+      if (!j || !j.ok) { sel.value = old; bnToast(j && j.error === "admin" ? "팀장님 열쇠로만 바꿀 수 있어요" : "못 바꿨어요 — 다시 해 주세요"); return; }
+      ASSIGN = a;
+      var c = sel.closest(".mcard"); if (c) c.setAttribute("data-t", t);
+      tChips(); applyFilter(); trDraw();
+      bnToast(tName(t) + " 선생님 담당으로 바꿨어요");
+    }).catch(function () { sel.disabled = false; sel.value = old; bnToast("못 바꿨어요 — 인터넷 연결을 확인해 주세요"); });
+  });
+  /* ---- 선생님 관리 (팀장만): 추가 = 이 폰에서 열쇠를 만들고 지문(SHA-256)만 창고에 저장 → 링크는 한 번만 보여 줌 */
+  function newKey() { var a = "abcdefghijklmnopqrstuvwxyz0123456789", o = "", r = new Uint8Array(16); crypto.getRandomValues(r); for (var i = 0; i < 16; i++) o += a[r[i] % 36]; return o; }
+  function sha256(t) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
     });
   }
-  render();
+  function trSave(list) {
+    return kvPost({ a: "kv_set", items: { "coach:trainers": list } }, bnKey()).then(function (j) {
+      if (!j || !j.ok) throw { msg: j && j.error === "admin" ? "팀장님 열쇠로만 선생님을 관리할 수 있어요" : j && j.error === "key" ? "열쇠가 맞지 않아요" : "저장이 안 됐어요 — 다시 눌러 주세요" };
+      TRAINERS = list; trDraw(); tChips(); reCards();
+    });
+  }
+  /* ---- 선생님 개인 사이트 연결 (2026-11-12 팀장 "그 선생님 거 그대로 건들지 말고 그대로 쓸 수 있게 한 다음 내 거 연동")
+     선생님이 따로 가진 PT 노트 사이트(같은 키트)의 members.js·data.js·출석 창고를 읽어서 이 목록에 같이 보여 줌(보기만).
+     그 사이트 파일은 Worker 안에서 읽음 — 남의 사이트 코드가 이 페이지(열쇠가 든 localStorage)에 닿지 않게. */
+  /* 그 사이트 스크립트는 sandbox iframe(다른 출처 취급 — 이 페이지 localStorage·열쇠에 못 닿음)에서 실행하고 결과만 글자(JSON)로 받음.
+     2026-11-12 처음엔 Web Worker였는데 아이폰 사파리에서 동욱쌤 회원이 안 보여서 iframe으로 바꿈 */
+  var XF = '<!doctype html><meta charset="utf-8"><script>(function(){var d=__D__,t="?t="+Date.now(),o={api:"",members:[]};' +
+    'function ld(u){return new Promise(function(ok){var s=document.createElement("script");s.src=u;s.onload=s.onerror=function(){ok()};document.head.appendChild(s);});}' +
+    'ld(d.site+"/assets/site.js?v=2611192315"+t).then(function(){o.api=(window.SITE||{}).att_api||"";return ld(d.site+"/"+d.coach+"/members.js"+t);}).then(function(){' +
+    'var L=(window.COACH_MEMBERS||[]).filter(function(x){return /^[a-z0-9-]{3,40}$/.test(x)}),i=0;' +
+    'function nx(){if(i>=L.length){parent.postMessage(JSON.stringify({xpt:d.id,o:o}),"*");return;}var sl=L[i++];window.MEMBER=null;' +
+    'ld(d.site+"/m/"+sl+"/data.js"+t).then(function(){if(window.MEMBER){try{o.members.push({slug:sl,M:JSON.parse(JSON.stringify(window.MEMBER))});}catch(e){}}nx();});}nx();});})();<\/script>';
+  function extLoad(t) {
+    return new Promise(function (ok) {
+      var f = document.createElement("iframe"), done = false;
+      f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+      f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+      function fin(rows) { if (done) return; done = true; window.removeEventListener("message", on); clearTimeout(tm); f.remove(); ok(rows); }
+      var tm = setTimeout(function () { fin([]); }, 30000);
+      function on(e) {
+        if (e.source !== f.contentWindow || typeof e.data !== "string") return;
+        var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (!m || m.xpt !== t.id) return;
+        var d = m.o || {}; if (!d.api) { fin([]); return; }
+        got(d);
+      }
+      window.addEventListener("message", on);
+      f.srcdoc = XF.replace("__D__", JSON.stringify({ site: t.ext.site, coach: t.ext.coach, id: t.id }).replace(/</g, "\\u003c"));
+      document.body.appendChild(f);
+      function got(d) {
+        var ok = fin;
+        function row(slug, M) { M._base = t.ext.site + "/m/" + slug + "/"; M._api = d.api; M._tid = t.id; if (!M.name) M.name = slug; return { slug: slug, M: M, ext: 1 }; }
+        var rows = (d.members || []).map(function (m) { return row(m.slug, m.M || {}); }), have = rows.map(function (r) { return r.slug; });
+        /* 그 사이트에서 폰으로 만든 회원: 그 사이트 창고의 공개 목록 pub:m:roster-list:members (그 사이트 선생님 페이지가 저장) → 회원마다 pub:m:<주소>:member|profile */
+        var gj = function (m) { return fetch(d.api + "?m=" + encodeURIComponent(m), { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }); };
+        gj("roster-list").then(function (j) {
+          var L = j && j.kv && j.kv["pub:m:roster-list:members"];
+          L = Array.isArray(L) ? L.filter(function (x) { return x && /^[a-z0-9-]{3,40}$/.test(x.slug || "") && have.indexOf(x.slug) < 0; }) : [];
+          return Promise.all(L.map(function (x) {
+            return gj(x.slug).then(function (k) {
+              var M = k && k.kv && (k.kv["pub:m:" + x.slug + ":member"] || k.kv["pub:m:" + x.slug + ":profile"]);
+              M = M && typeof M === "object" ? M : { name: x.name, sex: x.sex, goal: x.goal || "", journey: x.start ? { start: x.start } : null, routine: null, forms: [] };
+              return row(x.slug, M);
+            });
+          }));
+        }).then(function (more) { ok(rows.concat(more)); }).catch(function () { ok(rows); });
+      }
+    });
+  }
+  function extAll() {
+    var ts = TRAINERS.filter(function (t) { return t.ext && t.ext.site && !t.off && (ME.admin || t.id === ME.id); });
+    return Promise.all(ts.map(extLoad)).then(function (a) { return [].concat.apply([], a); });
+  }
+  function extParse(u) {   /* 선생님 페이지 주소 https://<아이디>.github.io/coach-xxxxxx/… → {site, coach} */
+    var m = String(u || "").trim().match(/^https:\/\/([a-z0-9-]+\.github\.io)\/(coach-[a-z0-9]+)\/?/i);
+    return m ? { site: "https://" + m[1].toLowerCase(), coach: m[2] } : null;
+  }
+  /* ---- 회원 카드 오른쪽으로 밀어서 삭제 (2026-11-12 팀장 "오른쪽으로 슬라이드하면 삭제, 바로 삭제 말고 한 번 더 물어보게")
+     폰에서 만든 회원 = 창고 coach:roster에서 빼고 노트 정보(pub:m:<주소>:profile) 지움 → 그 링크는 "노트를 찾을 수 없어요".
+     Claude가 만든 정식 노트(members.js) = 파일은 그대로 두고 선생님 페이지 목록에서만 뺌(coach:hidden) — 파일 삭제는 Claude에게.
+     연결된 다른 선생님 사이트 회원은 밀리지 않음. 지운 뒤 8초 동안 "되돌리기". 출석 기록은 시트에 그대로 남음. */
+  var HIDDEN = [];
+  (function () {
+    var list = document.getElementById("list"), st = null, bg = null, eat = false, TH = 96;
+    function reset(c) {
+      c.classList.remove("sw"); c.classList.add("back"); c.style.transform = "";
+      setTimeout(function () { c.classList.remove("back"); if (bg) { bg.remove(); bg = null; } }, 230);
+    }
+    list.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var c = e.target.closest(".mcard"); if (!c || !c.classList.contains("open") || c.getAttribute("data-x") || e.target.closest("select,button,input,label")) return;
+      st = { c: c, x: e.clientX, y: e.clientY, dx: 0, on: false, id: e.pointerId };
+    });
+    list.addEventListener("pointermove", function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { st = null; return; }
+        if (!(dx > 14 && dx > Math.abs(dy) * 1.5)) return;
+        st.on = true; st.c.classList.add("sw");
+        try { st.c.setPointerCapture(e.pointerId); } catch (x) {}
+        bg = document.createElement("div"); bg.className = "mdelbg";
+        bg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>삭제';
+        bg.style.top = st.c.offsetTop + "px"; bg.style.height = st.c.offsetHeight + "px";
+        list.insertBefore(bg, st.c);
+      }
+      e.preventDefault();
+      st.dx = Math.max(0, Math.min(dx, st.c.offsetWidth * 0.75));
+      st.c.style.transform = "translateX(" + st.dx + "px)";
+      bg.classList.toggle("go", st.dx >= TH);
+    });
+    function end(e) {
+      if (!st || (e && e.pointerId !== st.id)) return;
+      var s0 = st; st = null; if (!s0.on) return;
+      eat = true; setTimeout(function () { eat = false; }, 350);
+      reset(s0.c);
+      if (s0.dx >= TH) mAsk(s0.c.getAttribute("data-slug"));
+    }
+    list.addEventListener("pointerup", end); list.addEventListener("pointercancel", end);
+    list.addEventListener("click", function (e) { if (eat) { e.preventDefault(); e.stopPropagation(); } }, true);
+  })();
+
+  /* 꾹 누르기 (2026-11-14): 회원 타일을 0.5초 누르면 그 자리에서 정보가 펼쳐짐(다른 건 접힘). 누르기만 하면 노트로 */
+  (function () {
+    var list = document.getElementById("list"), lp = null, eatLP = false;
+    function clear() { if (lp) { clearTimeout(lp.t); lp.c.classList.remove("lp"); lp = null; } }
+    list.addEventListener("pointerdown", function (e) {
+      var a = e.target.closest(".mtop"); if (!a) return;
+      var c = a.closest(".mcard"); if (c.classList.contains("open")) return;
+      clear();
+      lp = { c: c, x: e.clientX, y: e.clientY, t: setTimeout(function () {
+        var cc = lp && lp.c; clear(); if (!cc) return;
+        eatLP = true; setTimeout(function () { eatLP = false; }, 600);
+        Array.prototype.forEach.call(list.querySelectorAll(".mcard.open"), function (o) { if (o !== cc) o.classList.remove("open"); });
+        cc.classList.add("open"); if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) {}
+        cc.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, 500) };
+      c.classList.add("lp");
+    });
+    list.addEventListener("pointermove", function (e) { if (lp && (Math.abs(e.clientX - lp.x) > 10 || Math.abs(e.clientY - lp.y) > 10)) clear(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (k) { list.addEventListener(k, function () { if (lp) clear(); }); });
+    list.addEventListener("contextmenu", function (e) { if (e.target.closest(".mtop")) e.preventDefault(); });
+    list.addEventListener("click", function (e) {
+      if (eatLP && e.target.closest(".mtop")) { e.preventDefault(); e.stopPropagation(); return; }
+      var x = e.target.closest("[data-mclose]"); if (x) { x.closest(".mcard").classList.remove("open"); return; }
+      var d = e.target.closest("[data-mdel]"); if (d) mAsk(d.getAttribute("data-mdel"));
+    }, true);
+  })();
+  function mRow(slug) { for (var i = 0; i < ROWS.length; i++) if (ROWS[i].slug === slug && !ROWS[i].ext) return ROWS[i]; return null; }
+  function mAsk(slug) {
+    var r = mRow(slug); if (!r) return;
+    var file = (window.COACH_MEMBERS || []).indexOf(slug) >= 0;
+    var o = document.createElement("div"); o.className = "cfm"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = '<div class="box"><b>' + esc(r.M.name) + ' 회원님을 삭제할까요?</b><p>' +
+      (file ? 'Claude가 만든 정식 노트라 이 목록에서만 빠져요. 회원님 노트 링크는 그대로 열려요. 노트 파일까지 지우려면 Claude에게 말해 주세요.'
+            : '회원님 노트가 지워져서 그 링크로 들어가면 "노트를 찾을 수 없어요"가 떠요. 출석 기록은 시트에 남아요.') +
+      '<br>지운 뒤 8초 안에는 되돌릴 수 있어요.</p><div class="row"><button type="button" data-k="no">취소</button><button type="button" class="del" data-k="yes">삭제</button></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('[data-k="no"]').focus();
+    o.addEventListener("click", function (e) {
+      var k = e.target.closest("button") ? e.target.closest("button").getAttribute("data-k") : (e.target === o ? "no" : "");
+      if (k === "no") o.remove();
+      if (k === "yes") { o.remove(); mDel(slug, file, r); }
+    });
+  }
+  function mSave(items) { return kvPost({ a: "kv_set", items: items }, bnKey()).then(function (j) { if (!j || !j.ok) throw j || {}; return j; }); }
+  function mDel(slug, file, r) {
+    var undo;
+    var p = file ? (function () {
+      var h = HIDDEN.concat([slug]); undo = { "coach:hidden": HIDDEN.slice() };
+      return mSave({ "coach:hidden": h }).then(function () { HIDDEN = h; });
+    })() : rosterLoad().then(function (ro) {
+      var prof = ROSTER_M[slug] || r.M, items = { "coach:roster": ro.filter(function (x) { return x.slug !== slug; }) };
+      items["pub:m:" + slug + ":profile"] = null;
+      undo = { "coach:roster": ro }; undo["pub:m:" + slug + ":profile"] = prof;
+      return mSave(items);
+    });
+    p.then(function () {
+      LIST = LIST.filter(function (x) { return x !== slug; });
+      ROWS = ROWS.filter(function (x) { return x !== r; });
+      var c = document.querySelector('.mcard[data-slug="' + slug + '"]:not([data-x])'); if (c) c.remove();
+      setCount(ROWS.length); tChips(); sumDraw(); if (ME.admin) trDraw(); applyFilter();
+      publishRoster(ROWS.filter(function (x) { return !x.ext; }));   /* 공개 회원 목록 — 지울 때 */
+      uToast(r.M.name + " 회원님을 삭제했어요", function () {
+        mSave(undo).then(function () {
+          if (file) HIDDEN = undo["coach:hidden"]; else ROSTER_M[slug] = undo["pub:m:" + slug + ":profile"];
+          if (LIST.indexOf(slug) < 0) LIST.push(slug);
+          bnToast("되돌렸어요"); render();
+        }).catch(function () { bnToast("되돌리지 못했어요 — 다시 해 주세요"); });
+      });
+    }).catch(function (j) {
+      bnToast(j && j.error === "key" ? "열쇠가 맞지 않아서 못 지웠어요" : "삭제하지 못했어요 — 인터넷 연결을 확인해 주세요");
+    });
+  }
+  function uToast(msg, onUndo) {
+    var old = document.querySelector(".utoast"); if (old) old.remove();
+    var t = document.createElement("div"); t.className = "utoast"; t.setAttribute("role", "status");
+    t.innerHTML = '<span>' + esc(msg) + '</span><button type="button">되돌리기</button>';
+    document.body.appendChild(t);
+    var tm = setTimeout(function () { t.remove(); }, 8000);
+    t.querySelector("button").addEventListener("click", function () { clearTimeout(tm); t.remove(); onUndo(); });
+  }
+  function reCards() {   /* 선생님이 바뀌면 카드의 담당 칸 다시 그림 */
+    if (!ROWS.length) return;
+    document.getElementById("list").innerHTML = ROWS.map(function (r) { return card(r.slug, r.M, r.days || null); }).join("");
+    paneMark(); applyFilter();
+  }
+  function trShowLink(t, key) {
+    var url = location.origin + location.pathname + "#key=" + key, box = document.getElementById("trLink");
+    box.hidden = false;
+    box.innerHTML = '<b>' + esc(t.name) + ' 선생님 링크</b><p>이 링크는 지금만 보여요. 복사해서 ' + esc(t.name) + ' 선생님께만 보내 주세요 (회원님께 보내면 안 돼요). 선생님 폰에서 한 번 열면 저장돼요.</p><code>' + esc(url) + '</code><button type="button" id="trCopy">링크 복사</button>';
+    document.getElementById("trCopy").addEventListener("click", function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = "복사됐어요 ✓"; })
+        .catch(function () { prompt("링크를 길게 눌러 복사하세요", url); });
+    });
+    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  var TR_OPEN = "";
+  function trDraw() {
+    var box = document.getElementById("trList"); if (!box) return;
+    var cnt = {}; ROWS.forEach(function (r) { var t = tidOf(r.slug, r.M); cnt[t] = (cnt[t] || 0) + 1; });
+    var head = '<div class="tri"><span class="tav">' + esc((SITE.trainer || "팀").charAt(0)) + '</span><div class="tt"><b>' + esc(SITE.trainer || "팀장") + ' <small>· 관리자</small></b><small>담당 회원 ' + (cnt.admin || 0) + '명 · 모든 회원 보기·고치기</small></div></div>';
+    box.innerHTML = head + TRAINERS.map(function (t) {
+      return '<div class="tri' + (t.off ? " off" : "") + (TR_OPEN === t.id ? " open" : "") + '" data-tid="' + esc(t.id) + '"><span class="tav">' + esc(t.name.charAt(0)) + '</span><div class="tt"><b>' + esc(t.name) + (t.role ? ' <small>· ' + esc(t.role) + '</small>' : '') + '</b><small>' + (t.admin ? '관리자 · ' : '') + '담당 회원 ' + (cnt[t.id] || 0) + '명' + (t.ext ? ' · 개인 사이트 ' + esc(t.ext.site.replace("https://", "")) + ' 연결' : '') + (t.off ? ' · 꺼짐(못 들어와요)' : '') + '</small></div>' +
+        '<button type="button" class="tchev" aria-label="' + esc(t.name) + ' 선생님 관리 버튼 ' + (TR_OPEN === t.id ? '접기' : '펼치기') + '" aria-expanded="' + (TR_OPEN === t.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+        '<div class="tb"><button type="button" data-act="adm">' + (t.admin ? "관리자 ✓" : "관리자로") + '</button><button type="button" data-act="ext">' + (t.ext ? "개인 사이트 ✓" : "개인 사이트") + '</button><button type="button" data-act="key">새 링크</button><button type="button" data-act="off">' + (t.off ? "켜기" : "끄기") + '</button><button type="button" data-act="del">삭제</button></div></div>';
+    }).join("");
+    fsum("trainers", "선생님 " + (TRAINERS.length + 1) + "명");
+  }
+  document.getElementById("trForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = document.getElementById("trName"), name = inp.value.trim(), msg = document.getElementById("trMsg"), btn = document.getElementById("trAdd");
+    if (!name) { msg.textContent = "선생님 이름을 넣어 주세요"; return; }
+    if (!window.crypto || !crypto.subtle) { msg.textContent = "이 브라우저에선 열쇠를 못 만들어요 — 사파리·크롬으로 열어 주세요"; return; }
+    if (TRAINERS.some(function (t) { return t.name === name; }) && !confirm(name + " 선생님이 이미 있어요. 한 명 더 만들까요?")) return;
+    var key = newKey(), t = { id: "t" + rand6(), name: name, at: ymd(now) };
+    btn.disabled = true; msg.textContent = "만드는 중…";
+    sha256(key).then(function (h) { t.h = h; return trSave(TRAINERS.concat([t])); })
+      .then(function () { inp.value = ""; msg.textContent = ""; trShowLink(t, key); })
+      .catch(function (err) { msg.textContent = err && err.msg || "저장이 안 됐어요 — 인터넷 연결을 확인해 주세요"; })
+      .then(function () { btn.disabled = false; });
+  });
+  var trTimer = null;
+  document.getElementById("trList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) {   /* 줄(이름·⌄)을 누르면 그 선생님 버튼만 펼치기/접기 */
+      var row = e.target.closest(".tri[data-tid]"); if (!row) return;
+      var tid = row.getAttribute("data-tid");
+      TR_OPEN = TR_OPEN === tid ? "" : tid;
+      Array.prototype.forEach.call(this.querySelectorAll(".tri[data-tid]"), function (r) {
+        var on = r.getAttribute("data-tid") === TR_OPEN, c = r.querySelector(".tchev");
+        r.classList.toggle("open", on);
+        if (c) { c.setAttribute("aria-expanded", String(on)); c.setAttribute("aria-label", c.getAttribute("aria-label").replace(/(펼치기|접기)$/, on ? "접기" : "펼치기")); }
+      });
+      return;
+    }
+    if (b.disabled) return;
+    var id = b.closest(".tri").getAttribute("data-tid"), act = b.getAttribute("data-act"), msg = document.getElementById("trMsg");
+    var t = TRAINERS.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    if (act === "ext") {
+      var u = prompt(t.name + " 선생님 개인 PT 노트 사이트의 선생님 페이지 주소를 넣어 주세요 (예: https://아이디.github.io/coach-abc123/)\n#key= 뒤는 빼고 넣어요. 비우면 연결을 끊어요.", t.ext ? t.ext.site + "/" + t.ext.coach + "/" : "");
+      if (u === null) return;
+      var ex = u.trim() ? extParse(u) : null;
+      if (u.trim() && !ex) { msg.textContent = "주소 모양이 달라요 — https://아이디.github.io/coach-…/ 처럼 넣어 주세요"; return; }
+      b.disabled = true;
+      trSave(TRAINERS.map(function (x) { if (x.id !== id) return x; var y = {}; for (var q in x) y[q] = x[q]; if (ex) y.ext = ex; else delete y.ext; return y; }))
+        .then(function () { bnToast(ex ? t.name + " 선생님 개인 사이트를 연결했어요 · 회원 불러오는 중" : "개인 사이트 연결을 끊었어요"); render(); })
+        .catch(function (err) { msg.textContent = err && err.msg || "저장이 안 됐어요"; trDraw(); });
+      return;
+    }
+    if ((act === "del" || act === "key" || act === "adm") && !b.classList.contains("sure")) {
+      b.classList.add("sure"); b.textContent = act === "del" ? "한 번 더 (담당 회원은 팀장에게)" : act === "adm" ? (t.admin ? "한 번 더 (관리자 빼기)" : "한 번 더 (모든 회원·선생님 관리)") : "한 번 더 (예전 링크는 막혀요)";
+      clearTimeout(trTimer); trTimer = setTimeout(function () { trDraw(); }, 3000);
+      return;
+    }
+    b.disabled = true; msg.textContent = "";
+    var key = act === "key" ? newKey() : "";
+    (act === "key" ? sha256(key) : Promise.resolve("")).then(function (h) {
+      var list = act === "del" ? TRAINERS.filter(function (x) { return x.id !== id; }) : TRAINERS.map(function (x) {
+        if (x.id !== id) return x;
+        var y = {}; for (var q in x) y[q] = x[q];
+        if (act === "key") y.h = h; else if (act === "adm") { if (y.admin) delete y.admin; else y.admin = 1; } else if (y.off) delete y.off; else y.off = 1;
+        return y;
+      });
+      return trSave(list);
+    }).then(function () {
+      if (act === "key") trShowLink(t, key);
+      else if (act === "adm") bnToast(t.admin ? t.name + " 선생님을 관리자에서 뺐어요" : t.name + " 선생님이 관리자가 됐어요 · 원래 링크 그대로 쓰면 돼요");
+      else bnToast(act === "del" ? t.name + " 선생님을 지웠어요 · 담당 회원은 팀장님 목록으로" : t.off ? t.name + " 선생님을 다시 켰어요" : t.name + " 선생님 링크를 껐어요");
+      if (act === "del") document.getElementById("trLink").hidden = true;
+    }).catch(function (err) { msg.textContent = err && err.msg || "저장이 안 됐어요 — 다시 눌러 주세요"; trDraw(); });
+  });
+
+  var C0 = coachCached();
+  if (C0 && !C0.bad) { rosterMerge(C0.roster); applyMe(); render(); }
+  coachLoad().then(function (c) {
+    rosterMerge(c.roster);
+    applyMe(c.bad);
+    if (c.bad) {
+      LIST = [];
+      document.getElementById("list").innerHTML = '<div class="panel lockmsg"><b>열쇠가 맞지 않아요</b><p>팀장님께 새 링크를 받아서 이 폰에서 한 번 열어 주세요</p></div>';
+      setCount(0); fsum("list", "열쇠 확인 필요");
+      document.getElementById("sOn").textContent = document.getElementById("sWait").textContent = "–";
+      return;
+    }
+    if (C0 && !C0.bad && BOOT_SAME) return;   /* 지난번과 같으면 이미 그린 걸 그대로 */
+    render();
+  });
   document.getElementById("refresh").addEventListener("click", render);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - RLAST > 60000) render(); });   /* 앱으로 돌아올 때 1분 안이면 다시 안 불러옴 */
 })();
 </script>
 </body>

@@ -259,3 +259,10 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 
 ## 커밋
 작성자: 선생님 GitHub 계정(처음 세팅 때 정한 이름·이메일로)
+
+## 팀장님 기능 합침 (2026-11-19, 팀장님 기준 커밋 7ea5aa9 · 합치기 기준 = 키트 원본)
+- assets/app.js·style.css·exicons.js·coach-vpcbuw/index.html 은 3-way 합치기, memo.js·404.html·assets/theme/·새 아이콘·icon-m|f-*.png·_tools(bump_ver·make_member_icon·make_sheep_skin) 추가. 색은 전부 블랙+골드/핑크로 바꿈(_tools 밖 스크립트 lead2mine 표: #1C1C1E→#1A1A1A, #C9A227→#C9A24A, #D35C14→#C2185B, #4A2A17→#7A0E3A 등).
+- 회원 index.html 껍데기에 홈 화면 앱 메타·manifest.webmanifest·페이지 넘김 효과 추가(data.js 그대로).
+- 창고 코드(_tools/attendance_apps_script.gs)에 media_add·media_del 추가(내 RT_KEY_HASH 유지) → Apps Script 새 버전 배포 필요.
+- 합치기 전 상태 = 브랜치 before-upgrade (태그 push는 막혀서 브랜치로).
+- 앞으로 assets 고친 뒤엔 `python3 _tools/bump_ver.py` (캐시 끊기 ?v=).
