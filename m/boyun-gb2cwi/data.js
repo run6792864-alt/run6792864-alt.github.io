@@ -8,6 +8,12 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026-11-25",
+      "title": "11/25 자세 복습지 4개가 올라왔어요",
+      "body": "오늘 수업: 펙덱 플라이 15~20kg · 뉴텍 체스트 프레스 2.5kg · 인클라인 프레스 머신 10kg · 숄더 프레스 머신 5kg. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
       "date": "2026-11-17",
       "title": "11/17 자세 복습지 4개가 올라왔어요",
       "body": "오늘 수업: 힙 어브덕션 20→30kg 12회×4 · 핵 스쿼트 0kg 12회×4 · 라잉 레그컬 10~15kg 12회×4 · 레그 익스텐션 10kg 12회×6. 복습지에서 자세를 다시 확인해 보세요!",
@@ -21,6 +27,278 @@ window.MEMBER = {
   ],
   "next_class": null,
   "forms": [
+    {
+      "id": "1125-pec-deck",
+      "dir": "media/form-1125-pec-deck/",
+      "date": "2026.11.25 (수)",
+      "no_video": true,
+      "exercise": "펙덱 플라이",
+      "exercise_en": "Pec Deck Fly",
+      "part": "가슴",
+      "targets": [
+        "대흉근(가슴 안쪽)"
+      ],
+      "benefit": "가슴 안쪽을 모아 가슴 라인을 또렷하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 팔로 크게 안아 가슴을 모은다!",
+      "good_points": [
+        {
+          "title": "20kg까지 도전했어요",
+          "desc": "2세트에 20kg으로 10개를 해냈어요."
+        },
+        {
+          "title": "15kg으로 15개씩!",
+          "desc": "무게를 내리고 횟수를 늘려 끝까지 채웠어요."
+        },
+        {
+          "title": "끝까지 모았어요",
+          "desc": "손잡이를 가슴 앞까지 모아 가슴 안쪽을 조였어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근(가슴 안쪽)",
+          "where": "가슴 안쪽"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근",
+      "feel_good": "가슴 가운데가 모이며 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 아프거나 등이 등받이에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 등받이에 붙이고 손잡이를 어깨 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "모으기",
+          "desc": "팔로 크게 안듯이 손잡이를 가슴 앞으로 모아요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 벌려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "팔꿈치를 살짝 굽힌 채 모으기",
+        "천천히 버티며 벌리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "등을 떼고 앞으로 숙이기",
+        "너무 뒤로 많이 벌리기"
+      ]
+    },
+    {
+      "id": "1125-lying-chest-press",
+      "dir": "media/form-1125-lying-chest-press/",
+      "date": "2026.11.25 (수)",
+      "no_video": true,
+      "exercise": "뉴텍 체스트 프레스 머신",
+      "exercise_en": "Lying Chest Press (Machine)",
+      "part": "가슴",
+      "targets": [
+        "대흉근(가슴)"
+      ],
+      "benefit": "누워서 안정적으로 밀어 가슴과 팔 뒤쪽 힘을 키워줘요.",
+      "key_point": "등과 어깨는 벤치에 붙이고, 가슴으로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "2.5kg으로 43개를 해냈어요."
+        },
+        {
+          "title": "가슴으로 밀었어요",
+          "desc": "팔이 아니라 가슴 힘으로 밀어 올렸어요."
+        },
+        {
+          "title": "어깨를 붙였어요",
+          "desc": "어깨가 들리지 않게 벤치에 붙이고 했어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근(가슴)",
+          "where": "가슴"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근 · 상완삼두근",
+      "feel_good": "가슴 가운데가 꽉 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 찌릿하거나 허리가 뜨는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "벤치에 누워 등과 어깨를 붙이고 손잡이를 가슴 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "가슴에 힘을 주며 손잡이를 위로 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등과 어깨를 벤치에 붙이기",
+        "가슴으로 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨가 들리기",
+        "허리를 띄우기",
+        "팔꿈치를 끝까지 꽝 펴기"
+      ]
+    },
+    {
+      "id": "1125-incline-press",
+      "dir": "media/form-1125-incline-press/",
+      "date": "2026.11.25 (수)",
+      "no_video": true,
+      "exercise": "인클라인 프레스 머신",
+      "exercise_en": "Incline Press (Machine)",
+      "part": "가슴",
+      "targets": [
+        "대흉근 상부(윗가슴)"
+      ],
+      "benefit": "비스듬히 위로 밀어 윗가슴을 채워 가슴 라인을 또렷하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 윗가슴으로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "3세트 모두 12개!",
+          "desc": "10kg으로 36개를 끝까지 채웠어요."
+        },
+        {
+          "title": "끝까지 밀었어요",
+          "desc": "손잡이를 위로 끝까지 밀어 윗가슴을 썼어요."
+        },
+        {
+          "title": "가슴 운동 이어가기",
+          "desc": "팩덱·체스트 프레스 뒤에도 힘을 지켰어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근 상부 · 전면 삼각근",
+          "where": "윗가슴"
+        }
+      ],
+      "secondary_muscles": "상완삼두근",
+      "feel_good": "쇄골 아래 윗가슴이 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 아프거나 등이 등받이에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 등받이에 붙이고 손잡이를 가슴 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "윗가슴에 힘을 주며 손잡이를 위로 밀어요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "윗가슴으로 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "등을 떼고 밀기",
+        "팔꿈치를 끝까지 꽝 펴기"
+      ]
+    },
+    {
+      "id": "1125-shoulder-press",
+      "dir": "media/form-1125-shoulder-press/",
+      "date": "2026.11.25 (수)",
+      "no_video": true,
+      "exercise": "숄더 프레스 머신",
+      "exercise_en": "Shoulder Press (Machine)",
+      "part": "어깨",
+      "targets": [
+        "삼각근(어깨 앞·옆)"
+      ],
+      "benefit": "앉아서 손잡이를 머리 위로 밀어 어깨를 둥글고 탄탄하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 손잡이를 머리 위로 곧게 민다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "5kg으로 60개를 끝까지 채웠어요."
+        },
+        {
+          "title": "곧게 밀어 올렸어요",
+          "desc": "팔을 귀 옆으로 곧게 밀었어요."
+        },
+        {
+          "title": "상체 운동 마무리",
+          "desc": "가슴 3종목 뒤에 어깨까지 끝냈어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "어깨 앞·옆"
+        }
+      ],
+      "secondary_muscles": "상완삼두근 · 상부 승모근",
+      "feel_good": "어깨 앞과 옆이 뜨겁게 차오르는 느낌",
+      "feel_stop": "어깨 안쪽이 찌릿하거나 허리가 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이에 등을 붙이고 손잡이를 귀 옆 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "손잡이를 머리 위로 곧게 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "어깨 힘으로 버티며 귀 옆까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "손목을 곧게 세우기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 꺾어 밀기",
+        "어깨를 으쓱 올리기",
+        "너무 아래까지 툭 내리기"
+      ]
+    },
     {
       "id": "1117-hip-abduction",
       "dir": "media/form-1117-hip-abduction/",
