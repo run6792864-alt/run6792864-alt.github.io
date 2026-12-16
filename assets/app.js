@@ -912,8 +912,11 @@
       '<b class="hi-t">' + (n ? esc(n.title) : '아직 공지가 없어요') + '</b></a>';
     if (f) {
       var key = iconOf({ name: f.exercise }), ic = key !== "dumbbell" && window.EXI && EXI.has(key) ? img(key, "hi-ex", true) : '<img class="hi-ph" src="' + esc(f.dir) + 'poster.jpg" alt="" loading="lazy">';
-      h += '<a class="hw col hi" href="#form-' + esc(f.id) + '"><span class="hi-top"><span class="hi-ic" aria-hidden="true">' + ic + '</span>' + (formNew(f) ? '<i class="hi-new">NEW</i>' : '<i class="hi-go">›</i>') + '</span>' +
-        '<small>최근 자세 복습지 · ' + M.forms.length + '개</small><b class="hi-t">' + esc(f.exercise) + '</b></a>';
+      /* 2026-12-17 트레이너 "한 수업당 3~4종목인데 왜 1종목만" → 가장 최근 수업(같은 날짜) 종목을 다 세서 보여줌 */
+      var same = M.forms.filter(function (x) { return x.date === f.date; }), more = same.length - 1;
+      var dd = /(\d{4})\D(\d{1,2})\D(\d{1,2})/.exec(f.date || ""), dl = dd ? +dd[2] + "월 " + +dd[3] + "일" : "";
+      h += '<a class="hw col hi" href="' + (more > 0 ? '#forms' : '#form-' + esc(f.id)) + '"><span class="hi-top"><span class="hi-ic" aria-hidden="true">' + ic + '</span>' + (formNew(f) ? '<i class="hi-new">NEW</i>' : '<i class="hi-go">›</i>') + '</span>' +
+        '<small>최근 수업' + (dl ? ' · ' + dl : '') + ' · ' + same.length + '종목</small><b class="hi-t">' + esc(f.exercise) + (more > 0 ? ' 외 ' + more + '종목' : '') + '</b></a>';
     } else {
       h += '<a class="hw col hi" href="#forms"><span class="hi-top"><span class="hi-ic bellc" aria-hidden="true">' + img("dumbbell", "hi-ex", true) + '</span><i class="hi-go">›</i></span><small>최근 자세 복습지</small><b class="hi-t">수업에서 배운 자세가 여기에 쌓여요</b></a>';
     }
