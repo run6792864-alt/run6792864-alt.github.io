@@ -444,6 +444,23 @@
       barIn.insertBefore(cb, barIn.children[1] || null);
     }
   } catch (e) {}
+  /* 2026-12-17 트레이너 "복습지 볼 때 회원들 링크처럼 똑같이 보이게" — 선생님 폰은 기본이 '회원 화면'(선생님 전용 버튼·봤어요 표시 숨김).
+     위 막대 "✎ 선생님" 버튼으로 고치기 화면, "회원 화면" 버튼으로 다시 돌아감 (localStorage ptasmember: "0" = 선생님 화면).
+     출석 상자 보기 전용·회원 기록 안 올리기 같은 보호는 COACH_MODE 그대로라 유지됨 */
+  var AS_MEMBER = false;
+  if (COACH_MODE && !DEMO) {
+    try { AS_MEMBER = localStorage.getItem("ptasmember") !== "0"; } catch (e) { AS_MEMBER = true; }
+    if (AS_MEMBER) document.documentElement.classList.add("asmember");
+    var barIn2 = document.querySelector(".bar-in");
+    if (barIn2) {
+      var vb = document.createElement("button");
+      vb.type = "button"; vb.className = "viewtog"; vb.textContent = AS_MEMBER ? "✎ 선생님" : "회원 화면";
+      vb.title = AS_MEMBER ? "고치기 버튼이 있는 선생님 화면으로" : "회원님이 보는 화면 그대로";
+      vb.addEventListener("click", function () { try { localStorage.setItem("ptasmember", AS_MEMBER ? "0" : "1"); } catch (e) {} location.reload(); });
+      var br = barIn2.querySelector(".bar-r");
+      barIn2.insertBefore(vb, br || null);
+    }
+  }
   var tabsIn = document.querySelector(".tabs-in");
   if (tabsIn) {
     tabsIn.innerHTML = TABS.map(function (t) {
@@ -1010,12 +1027,12 @@
   }
   function seenWhen(t) { var d = new Date(t * 1000); return (d.getMonth() + 1) + "/" + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function seenChip(f) {
-    if (!COACH_MODE || DEMO) return "";
+    if (!COACH_MODE || DEMO || AS_MEMBER) return "";
     var o = SEEN[f.id];
     return o ? '<span class="fseen on">✓ 봤어요 ' + seenWhen(o[0]).split(" ")[0] + '</span>' : '<span class="fseen">아직 안 봤어요</span>';
   }
   function seenLine(f) {
-    if (!COACH_MODE || DEMO) return "";
+    if (!COACH_MODE || DEMO || AS_MEMBER) return "";
     var o = SEEN[f.id];
     return '<div class="fseen-line' + (o ? ' on' : '') + '">' + (o ? '👀 회원님이 <b>' + seenWhen(o[0]) + '</b>에 처음 봤어요' + ((o[2] || 1) > 1 ? ' · ' + o[2] + '번 봄 (마지막 ' + seenWhen(o[1]) + ')' : '') : '회원님이 아직 이 복습지를 안 열어 봤어요') + '</div>';
   }
@@ -3407,7 +3424,7 @@
      열쇠는 선생님 페이지 주소 끝 #key=… 로 한 번 열면 그 휴대폰에 저장(localStorage ptkey). */
   var RT_EN = {"고블릿 스쿼트":"Goblet Squat","이너타이":"Inner Thigh","아웃타이 머신":"Outer Thigh","레그프레스":"Leg Press","시티드 페이스풀":"Seated Face Pull","랫풀다운":"Lat Pulldown","뉴텍 시티드 로우 머신":"Seated Row","펙덱 플라이":"Pec Deck Fly","체스트 프레스 머신":"Chest Press","인클라인 덤벨 프레스":"Incline DB Press","케이블 푸쉬다운":"Cable Pushdown","플레이트 아웃타이":"Outer Thigh · Plate","힙쓰러스트 머신":"Hip Thrust","레그프레스 (발 높게)":"Leg Press · High","사이드 레터럴 레이즈 머신":"Standing Machine","숄더 프레스 머신":"Shoulder Press","사이드 레터럴 레이즈":"Lateral Raise","리버스 펙덱":"Reverse Pec Deck","케이블 시티드 로우":"Cable Seated Row","덤벨 컬":"Dumbbell Curl","오버헤드 익스텐션":"Overhead Ext.","벤치프레스":"Bench Press","체스트 프레스":"Chest Press","인클라인 프레스 머신":"Incline Machine Press","레그 익스텐션":"Leg Extension","스미스 스쿼트":"Smith Squat","라잉 레그컬":"Lying Leg Curl","스트레이트 암 풀다운":"Straight Arm Pulldown","원암 덤벨 로우":"One Arm DB Row","케이블 풀오버":"Cable Pullover","덤벨 슈러그":"DB Shrug","스미스 인클라인 프레스":"Smith Incline Press","덤벨 RDL":"Dumbbell RDL","힙 익스텐션":"Hip Extension","케이블 힙 킥백":"Cable Kickback","플랫 덤벨프레스":"Flat DB Press","핵스쿼트":"Hack Squat","해머 컬":"Hammer Curl","해머스트렝스 로우로우":"Low Row","언더그립 시티드 로우":"Underhand Seated Row","덤벨 숄더 프레스":"DB Shoulder Press","사이드 레터럴 레이즈 (덤벨)":"Lateral Raise","언더그립 랫풀다운":"Underhand Pulldown","뉴텍 체스트 프레스 머신":"Lying Chest Press","시티드 로우":"Seated Row","숄더 프레스":"Shoulder Press","플랭크":"Plank","스미스 슈러그":"Smith Shrug","스미스 숄더 프레스":"Smith Shoulder Press","인클라인 덤벨 컬":"Incline DB Curl","덤벨 오버헤드 익스텐션":"DB Overhead Ext","스미스 벤치프레스":"Smith Bench Press","랙 밴드 푸쉬업":"Rack Band Push-up","어시스트 친업":"Assisted Chin-up","리버스 펙덱 플라이":"Reverse Pec Deck Fly","케이블 체스트 프레스":"Cable Chest Press","뉴텍 엠토처 시티드 로우":"Seated Row Machine","핵프레스":"Hack Press","스파이더 컬":"Spider Curl","클로즈그립 랫풀다운":"Close-grip Pulldown","티바로우 머신":"T-bar Row Machine","페이스풀":"Face Pull","와이드 풀다운":"Wide Pulldown","프론트 로우 머신":"Front Row Machine","프리처 컬 머신":"Preacher Curl Machine"};
   var RT_PART_EN = {"하체":"Legs","등":"Back","가슴":"Chest","엉덩이":"Glute","어깨":"Shoulder","등 · 팔":"Back & Arms","가슴 · 팔":"Chest & Arms","로테이션":"Free Pick","휴식":"Rest","힙 A":"Glute A","가슴·어깨":"Chest · Shoulder","힙 B":"Glute B","힙 C":"Glute C","어깨·팔":"Shoulder · Arm","가슴·등":"Chest · Back","하체 B":"Legs B","등 A":"Back A","하체 A":"Legs A","등 B":"Back B","어깨 · 팔":"Shoulder & Arms","유산소":"Cardio","등·팔":"Back · Arms","팔":"Arm","가슴·삼두":"Chest · Triceps"};
-  var CAN_EDIT = COACH_MODE && !DEMO;
+  var CAN_EDIT = COACH_MODE && !DEMO && !AS_MEMBER;
   if (CAN_EDIT) document.documentElement.classList.add("can-edit");
   var RT_EDIT = null;   /* 고치는 중이면 { saved: 고치기 전 루틴, dirty: 고친 횟수 } */
   var RT_STALE = null;  /* data.js 루틴이 새로 올라와서 꺼진 '폰에서 고친 루틴' */
@@ -4682,7 +4699,7 @@
   }
   window.addEventListener("hashchange", function () { setTimeout(ovDiag, 900); });
   [1500, 4000, 8000].forEach(function (t) { setTimeout(ovDiag, t); });
-  if (COACH_MODE && !DEMO) {
+  if (COACH_MODE && !DEMO && !AS_MEMBER) {
     var vm = (SCRIPT && SCRIPT.src.match(/[?&]v=(\w+)/) || [])[1] || "?";
     var vt = document.createElement("div"); vt.style.cssText = "text-align:center;font-size:10px;color:#B4B4BE;padding:4px 0 110px;white-space:pre-line"; vt.textContent = "PT노트 버전 " + vm;
     document.body.appendChild(vt);
