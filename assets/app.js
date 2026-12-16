@@ -3319,7 +3319,7 @@
     return mealSection() + renderDiet0();
   }
   /* ---- 내 식단 사진 (2026-12-17 트레이너 "식단 사진 찍어서 나한테 보일 수 있게") — 창고 meal_add / meals / meal_del / meal_cmt */
-  var MEALS = null, MEAL_ERR = "", MEAL_OFF = false;
+  var MEALS = null, MEAL_ERR = "", MEAL_OFF = true;   /* 2026-12-17 트레이너 "식단 안 해도 돼" → 꺼 둠 (다시 쓰려면 false) */
   var MEAL_K = ["아침", "점심", "저녁", "간식"];
   function mealSection() {
     if (DEMO || !ATT_API || MEAL_OFF) return "";
