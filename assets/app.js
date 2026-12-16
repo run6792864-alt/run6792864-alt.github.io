@@ -3315,8 +3315,120 @@
   }
   function renderDiet() {
     var D = M.diet;
-    if (CAN_EDIT) return dietBar() + renderDiet0();
-    return renderDiet0();
+    if (CAN_EDIT) return dietBar() + mealSection() + renderDiet0();
+    return mealSection() + renderDiet0();
+  }
+  /* ---- 내 식단 사진 (2026-12-17 트레이너 "식단 사진 찍어서 나한테 보일 수 있게") — 창고 meal_add / meals / meal_del / meal_cmt */
+  var MEALS = null, MEAL_ERR = "", MEAL_OFF = false;
+  var MEAL_K = ["아침", "점심", "저녁", "간식"];
+  function mealSection() {
+    if (DEMO || !ATT_API || MEAL_OFF) return "";
+    return '<section id="meals">' + head("", "내 식단 사진", "먹은 걸 찍어 올리면 선생님이 봐요") +
+      '<button type="button" class="ml-add" id="mlAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' +
+      '<span><b>오늘 식단 사진 올리기</b><small>아침 · 점심 · 저녁 · 간식 한 장씩</small></span></button>' +
+      '<div id="mlList" class="ml-list">' + mealListHtml() + '</div></section>';
+  }
+  function mealListHtml() {
+    if (MEAL_ERR) return '<p class="ml-empty">' + esc(MEAL_ERR) + '</p>';
+    if (!MEALS) return '<p class="ml-empty">불러오는 중…</p>';
+    if (!MEALS.length) return '<p class="ml-empty">아직 올린 사진이 없어요. 오늘 첫 끼부터 찍어 볼까요?</p>';
+    var by = {}, order = [];
+    MEALS.forEach(function (x) { if (!by[x.d]) { by[x.d] = []; order.push(x.d); } by[x.d].push(x); });
+    order.sort().reverse();
+    return order.slice(0, 14).map(function (d) {
+      var p = d.split("-"), wd = "일월화수목금토".charAt(new Date(+p[0], +p[1] - 1, +p[2]).getDay());
+      var L = by[d].slice().sort(function (a, b) { return MEAL_K.indexOf(a.meal) - MEAL_K.indexOf(b.meal); });
+      return '<div class="ml-day"><h4>' + (+p[1]) + '월 ' + (+p[2]) + '일 (' + wd + ')<small>' + L.length + '장</small></h4><div class="ml-grid">' +
+        L.map(function (x) {
+          return '<button type="button" class="ml-t" data-ml="' + esc(x.id) + '"><img src="' + esc(fmImg(x.img, 480)) + '" alt="' + esc(x.meal || "식단") + ' 사진" loading="lazy" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id=' + esc(encodeURIComponent(x.img)) + '&sz=w480\'">' +
+            '<span class="ml-k">' + esc(x.meal || "식단") + '</span>' + (x.c ? '<span class="ml-c" aria-label="선생님 한마디 있음">💬</span>' : '') + '</button>';
+        }).join("") + '</div></div>';
+    }).join("");
+  }
+  function mealDraw() { var el = document.getElementById("mlList"); if (el) el.innerHTML = mealListHtml(); }
+  function mealLoad() {
+    if (!ATT_API || DEMO) return;
+    fetch(ATT_API + "?m=" + encodeURIComponent(SLUG) + "&a=meals", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.meals) { MEALS = j.meals; MEAL_ERR = ""; }
+      else { MEALS = []; MEAL_ERR = "식단 사진 기능이 곧 열려요 (선생님이 준비 중이에요)";
+        if (j && j.error === "action" && !(COACH_MODE && !AS_MEMBER)) { MEAL_OFF = true; var sec = document.getElementById("meals"); if (sec) sec.parentNode.removeChild(sec); return; } }   /* 창고가 옛 버전이면 회원 화면에선 칸을 숨김 */
+      mealDraw();
+    }).catch(function () { MEAL_ERR = "인터넷 연결을 확인해 주세요"; mealDraw(); });
+  }
+  function mlModal(inner) {
+    var bg = document.createElement("div"); bg.className = "ml-bg";
+    bg.innerHTML = '<div class="ml-box" role="dialog" aria-modal="true"><button type="button" class="ml-x" aria-label="닫기">×</button>' + inner + '</div>';
+    document.body.appendChild(bg);
+    function close() { if (bg.parentNode) bg.parentNode.removeChild(bg); }
+    bg.addEventListener("click", function (e) { if (e.target === bg || e.target.closest(".ml-x")) close(); });
+    return { el: bg, close: close };
+  }
+  function mealUpload() {
+    var h = new Date().getHours(), def = h < 10 ? "아침" : h < 15 ? "점심" : h < 21 ? "저녁" : "간식";
+    var md = mlModal('<h3>식단 사진 올리기</h3>' +
+      '<label class="ml-pick"><input type="file" accept="image/*" id="mlFile"><span id="mlPrev">📷 사진 찍기 · 고르기</span></label>' +
+      '<div class="ml-chips">' + MEAL_K.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === def) + '">' + k + '</button>'; }).join("") + '</div>' +
+      '<label class="ml-f">날짜 <input type="date" id="mlDate" value="' + ymd(new Date()) + '"></label>' +
+      '<label class="ml-f">한 줄 메모 <small>(선택)</small><input type="text" id="mlMemo" maxlength="100" placeholder="예: 닭가슴살 샐러드, 현미밥 반 공기"></label>' +
+      '<button type="button" class="btn fill ml-go" id="mlGo" disabled>올리기</button><p class="ml-msg" id="mlMsg"></p>');
+    var el = md.el, file = null, meal = def;
+    el.querySelector("#mlFile").addEventListener("change", function (e) {
+      file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var u = URL.createObjectURL(file);
+      el.querySelector("#mlPrev").innerHTML = '<img src="' + u + '" alt="">';
+      el.querySelector("#mlGo").disabled = false;
+    });
+    el.querySelector(".ml-chips").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-k]"); if (!b) return; meal = b.getAttribute("data-k");
+      Array.prototype.forEach.call(el.querySelectorAll(".ml-chips button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    });
+    el.querySelector("#mlGo").addEventListener("click", function () {
+      var go = this, msg = el.querySelector("#mlMsg"); if (!file) return;
+      go.disabled = true; msg.textContent = "올리는 중…";
+      ibShrink(file, 1280).then(function (b64) {
+        return fetch(ATT_API, { method: "POST", body: JSON.stringify({ a: "meal_add", m: SLUG, n: M._real || M.name, d: el.querySelector("#mlDate").value || ymd(new Date()), meal: meal, memo: el.querySelector("#mlMemo").value.trim(), img: b64 }) });
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { MEALS = j.meals; MEAL_ERR = ""; mealDraw(); md.close(); }
+        else { go.disabled = false; msg.textContent = j && j.error === "action" ? "아직 준비 중이에요. 선생님께 알려 주세요" : "다시 한 번 눌러 주세요"; }
+      }).catch(function () { go.disabled = false; msg.textContent = "인터넷 연결을 확인하고 다시 눌러 주세요"; });
+    });
+  }
+  function mealView(id) {
+    var x = (MEALS || []).filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    var coach = COACH_MODE && !DEMO && !AS_MEMBER;
+    var md = mlModal('<div class="ml-big"><img src="' + esc(fmImg(x.img, 1200)) + '" alt="" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id=' + esc(encodeURIComponent(x.img)) + '&sz=w1200\'"></div>' +
+      '<div class="ml-meta"><b>' + esc(x.meal || "식단") + '</b> · ' + esc(x.d.slice(5).replace("-", "/")) + (x.memo ? '<p>' + esc(x.memo) + '</p>' : '') + '</div>' +
+      (x.c ? '<div class="ml-cmt"><small>' + esc(TRN) + ' 트레이너 한마디</small>' + esc(x.c) + '</div>' : '') +
+      (coach ? '<label class="ml-f">선생님 한마디<input type="text" id="mlC" maxlength="120" value="' + esc(x.c || "") + '" placeholder="예: 단백질 좋아요! 밥은 반만"></label>' +
+        (rtKey() ? '' : '<label class="ml-f">선생님 열쇠 <small>처음 한 번만</small><input type="password" id="mlKey" autocomplete="off"></label>') +
+        '<button type="button" class="btn fill" id="mlCgo">한마디 저장</button>' : '') +
+      '<button type="button" class="ml-del" id="mlDel">이 사진 지우기</button><p class="ml-msg" id="mlMsg"></p>');
+    var el = md.el, msg = el.querySelector("#mlMsg");
+    var cg = el.querySelector("#mlCgo");
+    if (cg) cg.addEventListener("click", function () {
+      var key = (el.querySelector("#mlKey") || {}).value || rtKey();
+      if (!key) { msg.textContent = "선생님 열쇠가 필요해요"; return; }
+      cg.disabled = true; msg.textContent = "저장 중…";
+      fetch(ATT_API, { method: "POST", body: JSON.stringify({ a: "meal_cmt", m: SLUG, key: key, id: id, c: el.querySelector("#mlC").value.trim() }) }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { try { localStorage.setItem("ptkey", key); } catch (e) {} MEALS = j.meals; mealDraw(); md.close(); }
+        else { cg.disabled = false; msg.textContent = j && j.error === "key" ? "열쇠가 맞지 않아요" : "다시 눌러 주세요"; }
+      }).catch(function () { cg.disabled = false; msg.textContent = "인터넷 연결을 확인해 주세요"; });
+    });
+    var del = el.querySelector("#mlDel"), armed = false;
+    del.addEventListener("click", function () {
+      if (!armed) { armed = true; del.textContent = "한 번 더 누르면 지워져요"; return; }
+      del.disabled = true;
+      fetch(ATT_API + "?m=" + encodeURIComponent(SLUG) + "&a=meal_del&id=" + encodeURIComponent(id), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { MEALS = j.meals; mealDraw(); md.close(); } else { del.disabled = false; msg.textContent = "다시 눌러 주세요"; }
+      }).catch(function () { del.disabled = false; msg.textContent = "인터넷 연결을 확인해 주세요"; });
+    });
+  }
+  function setupMeals() {
+    if (!document.getElementById("meals")) return;
+    if (MEALS === null) mealLoad();
+    var a = document.getElementById("mlAdd"); if (a) a.addEventListener("click", mealUpload);
+    var l = document.getElementById("mlList"); if (l) l.addEventListener("click", function (e) { var t = e.target.closest("[data-ml]"); if (t) mealView(t.getAttribute("data-ml")); });
   }
   function renderDiet0() {
     var D = M.diet;
@@ -4286,7 +4398,22 @@
     e.preventDefault(); INST_EVT = e;
     var b = document.getElementById("instGo"); if (b) b.hidden = false;
   });
-  window.addEventListener("appinstalled", function () { INST_EVT = null; try { localStorage.setItem(INST_X, "1"); } catch (e) {} });
+  window.addEventListener("appinstalled", function () { INST_EVT = null; try { localStorage.setItem(INST_X, "9999999999999"); } catch (e) {} });
+  /* 2026-12-17 트레이너 "홈화면 추가 버튼" — 위 막대에 늘 보이는 "📲 앱 설치" (홈 화면 앱으로 열었으면 안 보임). 안드로이드 크롬은 바로 설치 창, 나머지는 #app 안내 */
+  (function () {
+    var E = instEnv();
+    if (E.standalone || !E.mobile || DEMO || (COACH_MODE && !AS_MEMBER) || window.self !== window.top) return;
+    var r = document.querySelector(".bar-r"); if (!r) return;
+    var a = document.createElement("a"); a.className = "appbtn"; a.href = "#app";
+    a.innerHTML = '<span aria-hidden="true">📲</span>앱 설치';
+    a.addEventListener("click", function (e) {
+      if (!INST_EVT) return;
+      e.preventDefault(); INST_EVT.prompt();
+      (INST_EVT.userChoice || Promise.resolve({})).then(function (c) { if (c && c.outcome === "accepted") { a.remove(); attToast("PT노트 앱이 설치됐어요!"); } });
+      INST_EVT = null;
+    });
+    r.insertBefore(a, r.firstChild);
+  })();
   function instEnv() {
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -4405,10 +4532,10 @@
   }
   function instHomeCard() {   /* 홈: 아직 앱으로 안 쓰는 회원 폰에만 (닫으면 안 뜸) */
     var E = instEnv();
-    if (E.standalone || !E.mobile || DEMO || COACH_MODE) return "";
-    try { if (localStorage.getItem(INST_X)) return ""; } catch (e) {}
+    if (E.standalone || !E.mobile || DEMO || (COACH_MODE && !AS_MEMBER)) return "";   /* 2026-12-17 선생님 폰 '회원 화면'에서도 보이게 */
+    try { var ix = +localStorage.getItem(INST_X) || 0; if (ix && Date.now() - ix < 7 * 86400000) return ""; } catch (e) {}   /* × 누르면 7일 뒤 다시 */
     return '<div class="ins-card"><a href="#app"><img src="' + instIcon() + '" alt=""><span><b>홈 화면에 PT노트 앱 만들기</b><em>아이콘 하나로 바로 열려요 · 1분</em></span><i aria-hidden="true">›</i></a>' +
-      '<button type="button" class="ins-x" aria-label="닫기" onclick="try{localStorage.setItem(\'' + INST_X + '\',\'1\')}catch(e){};this.parentNode.remove()">×</button></div>';
+      '<button type="button" class="ins-x" aria-label="닫기" onclick="try{localStorage.setItem(\'' + INST_X + '\',String(Date.now()))}catch(e){};this.parentNode.remove()">×</button></div>';
   }
   function instLink() {   /* 나 탭 */
     if (instEnv().standalone || DEMO) return "";
@@ -4614,7 +4741,7 @@
     }
     else if (hsh === "routine") { html = renderRoutine(); tab = "routine"; }
     else if (hsh.indexOf("routine-") === 0 && (DAY_KO[hsh.slice(8)] || isRotKey(hsh.slice(8)))) { html = renderRoutine(hsh.slice(8)); tab = "routine"; scrollDay = true; }
-    else if (hsh === "diet") { html = renderDiet(); tab = "diet"; }
+    else if (hsh === "diet") { html = renderDiet(); tab = "diet"; after = setupMeals; }
     else if (hsh === "notice") { html = renderNotice(); tab = "notice"; }
     else if (hsh === "goal" || hsh === "journey") { html = renderGoal(); tab = "goal"; }
     else if (hsh === "goal-badges" || hsh === "badges") { html = renderGoal(); tab = "goal"; jumpTo = "badges"; }

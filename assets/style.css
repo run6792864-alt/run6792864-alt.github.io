@@ -2434,3 +2434,34 @@ html[data-skin="bunny"] { --barbg: rgba(255, 246, 248, .97); --glass: rgba(255, 
 html:not(.asmember) .viewtog { background: var(--primary); color: #fff; }
 .asmember .infoedit, .asmember .care-ed, .asmember .bgx-reset, .asmember .fseen, .asmember .fseen-line, .asmember .fxnew, .asmember .fmadd, .asmember .fmd-del { display: none !important; }
 .asmember .memob { display: none !important; }
+/* 2026-12-17 내 식단 사진 */
+#meals .ml-add { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed var(--primary); background: var(--tint, #FFF5F8); color: var(--ink, #1A1A1A); cursor: pointer; }
+#meals .ml-add svg { width: 30px; height: 30px; flex: none; color: var(--primary); }
+#meals .ml-add b { display: block; font-size: 15px; } #meals .ml-add small { color: #888; font-size: 12px; }
+.ml-list { margin-top: 12px; } .ml-empty { color: #888; font-size: 13px; text-align: center; padding: 14px 0; }
+.ml-day h4 { margin: 14px 2px 8px; font-size: 14px; display: flex; gap: 6px; align-items: baseline; } .ml-day h4 small { color: #999; font-weight: 500; }
+.ml-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ml-t { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #eee; cursor: pointer; }
+.ml-t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ml-k { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(0,0,0,.55); padding: 2px 7px; border-radius: 99px; }
+.ml-c { position: absolute; right: 5px; top: 5px; font-size: 14px; background: #fff; border-radius: 99px; padding: 1px 4px; }
+.ml-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; display: flex; align-items: flex-end; justify-content: center; }
+.ml-box { position: relative; background: #fff; width: 100%; max-width: 480px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.ml-box h3 { margin: 0 0 4px; font-size: 18px; }
+.ml-x { position: absolute; right: 12px; top: 10px; border: 0; background: #f2f2f2; width: 32px; height: 32px; border-radius: 99px; font-size: 20px; cursor: pointer; }
+.ml-pick { display: block; border: 1.5px dashed #ccc; border-radius: 14px; min-height: 140px; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; color: #777; font-weight: 700; }
+.ml-pick input { display: none; } .ml-pick img { width: 100%; max-height: 300px; object-fit: contain; display: block; }
+.ml-chips { display: flex; gap: 6px; } .ml-chips button { flex: 1; font: inherit; font-weight: 700; padding: 9px 0; border-radius: 99px; border: 1.5px solid #ddd; background: #fff; cursor: pointer; }
+.ml-chips button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ml-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; } .ml-f small { color: #999; font-weight: 500; }
+.ml-f input { font: inherit; font-size: 15px; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 12px; }
+.ml-go { margin-top: 4px; } .ml-msg { min-height: 1em; font-size: 13px; color: #C2185B; margin: 0; text-align: center; }
+.ml-big img { width: 100%; border-radius: 14px; display: block; max-height: 60vh; object-fit: contain; background: #f4f4f4; }
+.ml-meta { font-size: 14px; } .ml-meta p { margin: 4px 0 0; color: #555; }
+.ml-cmt { background: #FFF8E6; border: 1px solid #F0DDA8; border-radius: 12px; padding: 10px 12px; font-size: 14px; } .ml-cmt small { display: block; color: #9A7A2A; font-weight: 800; font-size: 11px; margin-bottom: 2px; }
+.ml-del { border: 0; background: none; color: #999; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
+/* 2026-12-17 위 막대 앱 설치 버튼 */
+.appbtn { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--primary); text-decoration: none; padding: 6px 11px; border-radius: 99px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15); animation: appPulse 2.4s ease-in-out 3; }
+@keyframes appPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .appbtn { animation: none; } }
+@media (max-width: 360px) { .appbtn { padding: 5px 8px; font-size: 11.5px; } }

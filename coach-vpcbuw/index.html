@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=2612170804">
-<script src="/assets/site.js?v=2612170804"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2612170828">
+<script src="/assets/site.js?v=2612170828"></script>
 <style>
 .wrap { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
 .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -255,6 +255,11 @@ section.folded .fsum:not(:empty) { display: inline; }
 .mdbtn { display: flex; gap: 8px; } .mdbtn button { flex: 1; font: inherit; font-size: 13.5px; font-weight: 800; padding: 9px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--sub); cursor: pointer; }
 .mdbtn .mdel { color: #E5484D; border-color: #F3C2C3; }
 body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
+.mlg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mlt { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #eee; text-decoration: none; }
+.mlt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mlt span { position: absolute; left: 5px; bottom: 20px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 99px; max-width: 92%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mlt em { position: absolute; left: 5px; bottom: 4px; font-size: 10px; font-style: normal; color: #fff; text-shadow: 0 1px 2px #000; }
 </style>
 </head>
 <body>
@@ -299,6 +304,11 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
   <section id="rankSec" data-fold="rank">
     <div class="head"><h2>이번 달 출석왕</h2><p id="rankSub">출석 불러오는 중…</p></div>
     <div class="panel rank" id="rank"></div>
+  </section>
+
+  <section data-fold="meals" id="mlSec">
+    <div class="head"><h2>회원 식단 사진</h2><p>회원님이 올린 최근 7일 식단 · 누르면 그 회원 식단 탭</p></div>
+    <div class="panel"><div class="mlc" id="mlC"><p class="bnempty">불러오는 중…</p></div></div>
   </section>
 
   <section data-fold="bn" id="bnSec">
@@ -601,6 +611,25 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
     var mb = document.getElementById("rkMore");
     if (mb) mb.addEventListener("click", function () { var on = box.classList.toggle("all"); mb.textContent = on ? "접기" : "전체 순위 보기 (" + list.length + "명)"; });
   }
+
+  /* ---------------- 회원 식단 사진 (2026-12-17): 창고 meals_recent (선생님 열쇠) */
+  function mlCoach() {
+    var box = document.getElementById("mlC"); if (!box) return;
+    var key = ""; try { key = localStorage.getItem("ptkey") || ""; } catch (e) {}
+    if (!API || !key) { box.innerHTML = '<p class="bnempty">선생님 열쇠를 넣은 폰에서 보여요</p>'; fsum("meals", ""); return; }
+    fetch(API, { method: "POST", body: JSON.stringify({ a: "meals_recent", m: "coach", key: key, days: 7 }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) { box.innerHTML = '<p class="bnempty">' + (j && j.error === "action" ? "창고(Apps Script)를 새 버전으로 배포하면 보여요" : "불러오지 못했어요") + '</p>'; return; }
+      var L = j.meals || [];
+      fsum("meals", L.length ? "7일 " + L.length + "장" : "아직 없음");
+      if (!L.length) { box.innerHTML = '<p class="bnempty">최근 7일 동안 올린 식단 사진이 없어요</p>'; return; }
+      var esc2 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      box.innerHTML = '<div class="mlg">' + L.slice(0, 60).map(function (x) {
+        return '<a class="mlt" href="/m/' + esc2(x.m) + '/#diet"><img loading="lazy" alt="" src="https://lh3.googleusercontent.com/d/' + encodeURIComponent(x.img) + '=w300" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.img) + '&sz=w300\'">' +
+          '<span>' + esc2(String(x.n || "").replace(/\s*·.*$/, "")) + ' · ' + esc2(x.meal || "") + '</span><em>' + esc2(x.d.slice(5).replace("-", "/")) + (x.c ? ' 💬' : '') + '</em></a>';
+      }).join("") + '</div>';
+    }).catch(function () { box.innerHTML = '<p class="bnempty">인터넷 연결을 확인해 주세요</p>'; });
+  }
+  mlCoach();
 
   /* ---------------- 전체 공지 (2026-11-11): 창고 "전체공지" 탭 → 모든 회원 노트 공지에 같이 나옴 */
   function bnKey() { try { return localStorage.getItem("ptkey") || ""; } catch (e) { return ""; } }
@@ -1014,7 +1043,7 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
      2026-11-12 처음엔 Web Worker였는데 아이폰 사파리에서 동욱쌤 회원이 안 보여서 iframe으로 바꿈 */
   var XF = '<!doctype html><meta charset="utf-8"><script>(function(){var d=__D__,t="?t="+Date.now(),o={api:"",members:[]};' +
     'function ld(u){return new Promise(function(ok){var s=document.createElement("script");s.src=u;s.onload=s.onerror=function(){ok()};document.head.appendChild(s);});}' +
-    'ld(d.site+"/assets/site.js?v=2612170804"+t).then(function(){o.api=(window.SITE||{}).att_api||"";return ld(d.site+"/"+d.coach+"/members.js"+t);}).then(function(){' +
+    'ld(d.site+"/assets/site.js?v=2612170828"+t).then(function(){o.api=(window.SITE||{}).att_api||"";return ld(d.site+"/"+d.coach+"/members.js"+t);}).then(function(){' +
     'var L=(window.COACH_MEMBERS||[]).filter(function(x){return /^[a-z0-9-]{3,40}$/.test(x)}),i=0;' +
     'function nx(){if(i>=L.length){parent.postMessage(JSON.stringify({xpt:d.id,o:o}),"*");return;}var sl=L[i++];window.MEMBER=null;' +
     'ld(d.site+"/m/"+sl+"/data.js"+t).then(function(){if(window.MEMBER){try{o.members.push({slug:sl,M:JSON.parse(JSON.stringify(window.MEMBER))});}catch(e){}}nx();});}nx();});})();<\/script>';

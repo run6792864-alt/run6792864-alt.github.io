@@ -186,6 +186,39 @@ function kvSet_(k, val) {   // val === null 이면 지움
   if (row > 0) s.getRange(row, 1, 1, 3).setValues([line]); else s.appendRow(line);
 }
 
+
+/* ---------------- 식단 사진 (2026-12-17 트레이너 "회원들이 식단 사진 찍어서 나한테 보이게")
+   회원이 올림(열쇠 없음, 자기 주소로만) · 선생님 한마디/전체 보기는 선생님 열쇠. 사진은 드라이브 "PT노트 식단 사진" 폴더(링크 보기 허용) */
+const ML_SHEET = '식단사진', ML_FOLDER = 'PT노트 식단 사진';
+function mlSheet_() {
+  const ss = book_();
+  let s = ss.getSheetByName(ML_SHEET);
+  if (!s) { s = ss.insertSheet(ML_SHEET); s.appendRow(['회원주소', '이름', '날짜', '끼니', '메모', '사진ID', '기록ID', '기록시각', '선생님 한마디']); s.setFrozenRows(1); }
+  return s;
+}
+function mlFolder_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty('MLF');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder(ML_FOLDER);
+  p.setProperty('MLF', f.getId());
+  return f;
+}
+function mlRows_(m, days) {   // m = null 이면 모든 회원
+  const v = mlSheet_().getDataRange().getValues(), out = [];
+  const since = txt_(new Date(Date.now() - (days || 60) * 86400000), 'yyyy-MM-dd');
+  for (let i = 1; i < v.length; i++) {
+    if (m && v[i][0] !== m) continue;
+    const d = txt_(v[i][2], 'yyyy-MM-dd');
+    if (d < since) continue;
+    out.push({ m: v[i][0], n: String(v[i][1]), d: d, meal: String(v[i][3]), memo: String(v[i][4]), img: String(v[i][5]), id: String(v[i][6]),
+               t: txt_(v[i][7], 'yyyy-MM-dd HH:mm'), c: String(v[i][8] || ''), row: i + 1 });
+  }
+  out.sort(function (a, b) { return a.t < b.t ? 1 : a.t > b.t ? -1 : 0; });
+  return out;
+}
+function mlList_(m) { return mlRows_(m, 60).slice(0, 120).map(function (r) { delete r.row; delete r.m; delete r.n; return r; }); }
+
 /* ---------------- GET: 출석 + 인바디 보기·사진·삭제 */
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -193,6 +226,16 @@ function doGet(e) {
   if (!memberOk_(m)) return json_({ ok: false, error: 'member' });
 
   if (p.a === 'inbody') return json_({ ok: true, inbody: ibList_(m) });
+  if (p.a === 'meals') return json_({ ok: true, meals: mlList_(m) });
+  if (p.a === 'meal_del') {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const r = mlRows_(m, 400).filter(function (x) { return x.id === String(p.id || ''); })[0];
+      if (r) { try { DriveApp.getFileById(r.img).setTrashed(true); } catch (err) {} mlSheet_().deleteRow(r.row); }
+      return json_({ ok: true, meals: mlList_(m) });
+    } finally { lock.releaseLock(); }
+  }
   if (p.a === 'bn') return json_({ ok: true, bnotices: bnList_() });
   if (p.a === 'inbody_img') {
     const r = ibRow_(ibSheet_(), m, String(p.id || ''));
@@ -366,6 +409,33 @@ function doPost(e) {
   }
   /* 복습지 사진·영상 (2026-11-12 트레이너 "복습지에 내가 직접 사진이나 영상 추가") — 선생님 열쇠. 드라이브 폴더에 저장 + 링크가 있는 사람 보기 허용(회원 노트에서 보이게).
      목록(어느 복습지에 무엇)은 창고 저장소 pub:m:<회원>:fmedia 에 회원 노트가 따로 저장 */
+  if (b.a === 'meal_add') {   // 회원 폰에서 식단 사진 올리기
+    const d = String(b.d || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return json_({ ok: false, error: 'date' });
+    if (!b.img || String(b.img).length > 6000000) return json_({ ok: false, error: 'img' });
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      const blob = Utilities.newBlob(Utilities.base64Decode(String(b.img)), 'image/jpeg', m + '_' + d + '_' + Date.now() + '.jpg');
+      const file = mlFolder_().createFile(blob);
+      try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
+      const id = Utilities.getUuid().replace(/-/g, '').slice(0, 10);
+      mlSheet_().appendRow([m, String(b.n || '').slice(0, 40), "'" + d, String(b.meal || '').slice(0, 10), String(b.memo || '').slice(0, 200), file.getId(), id, new Date(), '']);
+      SpreadsheetApp.flush();
+      return json_({ ok: true, meals: mlList_(m) });
+    } finally { lock.releaseLock(); }
+  }
+  if (b.a === 'meal_cmt') {   // 선생님 한마디
+    if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
+    const r = mlRows_(m, 400).filter(function (x) { return x.id === String(b.id || ''); })[0];
+    if (!r) return json_({ ok: false, error: 'id' });
+    mlSheet_().getRange(r.row, 9).setValue(String(b.c || '').slice(0, 200));
+    return json_({ ok: true, meals: mlList_(m) });
+  }
+  if (b.a === 'meals_recent') {   // 선생님 페이지: 모든 회원 최근 식단 사진
+    if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
+    return json_({ ok: true, meals: mlRows_(null, Number(b.days) || 7).slice(0, 200).map(function (r) { delete r.row; return r; }) });
+  }
   if (b.a === 'media_add') {
     if (!keyOk_(b.key)) return json_({ ok: false, error: 'key' });
     const mime = String(b.mime || '');
