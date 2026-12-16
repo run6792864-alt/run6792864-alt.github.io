@@ -743,7 +743,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-04-2196.mp4",
+            "poster": "media/rt/2026-12-04-2196.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "미들 로우 머신",
@@ -767,7 +770,10 @@ window.MEMBER = {
                 25
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-04-2202.mp4",
+            "poster": "media/rt/2026-12-04-2202.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "랫풀다운 머신",
@@ -790,7 +796,10 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-04-2199.mp4",
+            "poster": "media/rt/2026-12-04-2199.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "티바로우",
@@ -813,7 +822,10 @@ window.MEMBER = {
                 12,
                 2.5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-04-2207.mp4",
+            "poster": "media/rt/2026-12-04-2207.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "원암 덤벨 로우",
@@ -990,7 +1002,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-01-1929.mp4",
+            "poster": "media/rt/2026-12-01-1929.jpg",
+            "vdate": "12/1 수업"
           },
           {
             "name": "케이블 푸쉬다운",
@@ -1013,7 +1028,10 @@ window.MEMBER = {
                 12,
                 2.3
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-04-2212.mp4",
+            "poster": "media/rt/2026-12-04-2212.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "뉴텍 체스트 프레스 머신",
@@ -1036,7 +1054,10 @@ window.MEMBER = {
                 15,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-01-1926.mp4",
+            "poster": "media/rt/2026-12-01-1926.jpg",
+            "vdate": "12/1 수업"
           }
         ]
       },
@@ -1064,7 +1085,10 @@ window.MEMBER = {
                 2
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-01-1932.mp4",
+            "poster": "media/rt/2026-12-01-1932.jpg",
+            "vdate": "12/1 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 머신",
@@ -1087,7 +1111,10 @@ window.MEMBER = {
                 15,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-01-1936.mp4",
+            "poster": "media/rt/2026-12-01-1936.jpg",
+            "vdate": "12/1 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 (덤벨)",
@@ -1102,7 +1129,10 @@ window.MEMBER = {
                 "15+15",
                 2
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-01-1934.mp4",
+            "poster": "media/rt/2026-12-01-1934.jpg",
+            "vdate": "12/1 수업"
           }
         ]
       },

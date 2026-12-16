@@ -340,7 +340,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2618.mp4",
+            "poster": "media/rt/2026-12-09-2618.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "레그프레스",
@@ -364,7 +367,10 @@ window.MEMBER = {
                 50
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2627.mp4",
+            "poster": "media/rt/2026-12-09-2627.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "바벨 스쿼트",
@@ -383,7 +389,10 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2634.mp4",
+            "poster": "media/rt/2026-12-09-2634.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -407,7 +416,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-04-2186.mp4",
+            "poster": "media/rt/2026-12-04-2186.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "뉴텍 시티드 로우 머신",
@@ -431,7 +443,10 @@ window.MEMBER = {
                 25
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-04-2180.mp4",
+            "poster": "media/rt/2026-12-04-2180.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "로우로우",
@@ -532,7 +547,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2618.mp4",
+            "poster": "media/rt/2026-12-09-2618.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "바벨 스쿼트",
@@ -552,7 +570,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2634.mp4",
+            "poster": "media/rt/2026-12-09-2634.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "레그프레스",
@@ -575,7 +596,10 @@ window.MEMBER = {
                 12,
                 50
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2627.mp4",
+            "poster": "media/rt/2026-12-09-2627.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -607,7 +631,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-07-2356.mp4",
+            "poster": "media/rt/2026-12-07-2356.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "뉴텍 체스트 프레스 머신",
@@ -631,7 +658,10 @@ window.MEMBER = {
                 5
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2362.mp4",
+            "poster": "media/rt/2026-12-07-2362.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },
@@ -663,7 +693,8 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "form": "1214-reverse-pec-deck-fly"
           },
           {
             "name": "케이블 프론트 레이즈",
@@ -686,7 +717,10 @@ window.MEMBER = {
                 20,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2365.mp4",
+            "poster": "media/rt/2026-12-07-2365.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 (덤벨)",
@@ -713,7 +747,10 @@ window.MEMBER = {
                 "10+10",
                 3
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2377.mp4",
+            "poster": "media/rt/2026-12-07-2377.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },

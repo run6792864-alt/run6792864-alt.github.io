@@ -273,7 +273,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-10-2718.mp4",
+            "poster": "media/rt/2026-12-10-2718.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -297,7 +300,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2723.mp4",
+            "poster": "media/rt/2026-12-10-2723.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "런지",
@@ -312,7 +318,10 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2726.mp4",
+            "poster": "media/rt/2026-12-10-2726.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -331,7 +340,10 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2729.mp4",
+            "poster": "media/rt/2026-12-10-2729.jpg",
+            "vdate": "12/10 수업"
           }
         ]
       },
@@ -442,7 +454,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-10-2718.mp4",
+            "poster": "media/rt/2026-12-10-2718.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -466,7 +481,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2723.mp4",
+            "poster": "media/rt/2026-12-10-2723.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "런지",
@@ -481,7 +499,10 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2726.mp4",
+            "poster": "media/rt/2026-12-10-2726.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -500,7 +521,10 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2729.mp4",
+            "poster": "media/rt/2026-12-10-2729.jpg",
+            "vdate": "12/10 수업"
           }
         ]
       },
@@ -532,7 +556,10 @@ window.MEMBER = {
                 5
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-08-2489.mp4",
+            "poster": "media/rt/2026-12-08-2489.jpg",
+            "vdate": "12/8 수업"
           },
           {
             "name": "뉴텍 시티드 로우 머신",
@@ -556,7 +583,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-08-2484.mp4",
+            "poster": "media/rt/2026-12-08-2484.jpg",
+            "vdate": "12/8 수업"
           },
           {
             "name": "로우로우",
@@ -579,7 +609,10 @@ window.MEMBER = {
                 15,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-08-2498.mp4",
+            "poster": "media/rt/2026-12-08-2498.jpg",
+            "vdate": "12/8 수업"
           }
         ]
       },

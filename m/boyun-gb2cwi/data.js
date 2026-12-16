@@ -1169,7 +1169,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-04-2133.mp4",
+            "poster": "media/rt/2026-12-04-2133.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "힙쓰러스트",
@@ -1189,7 +1192,10 @@ window.MEMBER = {
                 12.5
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-11-2811.mp4",
+            "poster": "media/rt/2026-12-11-2811.jpg",
+            "vdate": "12/11 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -1212,7 +1218,10 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-11-2814.mp4",
+            "poster": "media/rt/2026-12-11-2814.jpg",
+            "vdate": "12/11 수업"
           },
           {
             "name": "스탠딩 레그컬",
@@ -1235,7 +1244,10 @@ window.MEMBER = {
                 15,
                 15
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-11-2816.mp4",
+            "poster": "media/rt/2026-12-11-2816.jpg",
+            "vdate": "12/11 수업"
           },
           {
             "name": "스텝박스 스쿼트 + 스텝업",
@@ -1302,7 +1314,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2569.mp4",
+            "poster": "media/rt/2026-12-09-2569.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "로우 머신",
@@ -1363,7 +1378,10 @@ window.MEMBER = {
                 15,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2556.mp4",
+            "poster": "media/rt/2026-12-09-2556.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -1395,7 +1413,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-04-2133.mp4",
+            "poster": "media/rt/2026-12-04-2133.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -1419,7 +1440,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-11-2814.mp4",
+            "poster": "media/rt/2026-12-11-2814.jpg",
+            "vdate": "12/11 수업"
           },
           {
             "name": "스텝박스 스쿼트 + 스텝업",
@@ -1461,7 +1485,10 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-04-2148.mp4",
+            "poster": "media/rt/2026-12-04-2148.jpg",
+            "vdate": "12/4 수업"
           },
           {
             "name": "힙쓰러스트",
@@ -1480,7 +1507,10 @@ window.MEMBER = {
                 15,
                 12.5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-11-2811.mp4",
+            "poster": "media/rt/2026-12-11-2811.jpg",
+            "vdate": "12/11 수업"
           }
         ]
       },
@@ -1602,7 +1632,8 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "form": "1214-reverse-pec-deck-fly"
           },
           {
             "name": "원판 오버헤드 프레스",

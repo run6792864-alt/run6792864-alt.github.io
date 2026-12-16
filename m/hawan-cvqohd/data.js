@@ -410,7 +410,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-11-30-1619.mp4",
+            "poster": "media/rt/2026-11-30-1619.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "바벨 스쿼트",
@@ -434,7 +437,10 @@ window.MEMBER = {
                 40
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-11-30-1622.mp4",
+            "poster": "media/rt/2026-11-30-1622.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "런지",
@@ -449,7 +455,10 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ]
+            ],
+            "video": "media/rt/2026-11-30-1637.mp4",
+            "poster": "media/rt/2026-11-30-1637.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -468,7 +477,10 @@ window.MEMBER = {
                 12,
                 25
               ]
-            ]
+            ],
+            "video": "media/rt/2026-11-30-1640.mp4",
+            "poster": "media/rt/2026-11-30-1640.jpg",
+            "vdate": "11/30 수업"
           }
         ]
       },
@@ -578,7 +590,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-11-30-1619.mp4",
+            "poster": "media/rt/2026-11-30-1619.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "바벨 스쿼트",
@@ -602,7 +617,10 @@ window.MEMBER = {
                 40
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-11-30-1622.mp4",
+            "poster": "media/rt/2026-11-30-1622.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "런지",
@@ -617,7 +635,10 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ]
+            ],
+            "video": "media/rt/2026-11-30-1637.mp4",
+            "poster": "media/rt/2026-11-30-1637.jpg",
+            "vdate": "11/30 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -636,7 +657,10 @@ window.MEMBER = {
                 12,
                 25
               ]
-            ]
+            ],
+            "video": "media/rt/2026-11-30-1640.mp4",
+            "poster": "media/rt/2026-11-30-1640.jpg",
+            "vdate": "11/30 수업"
           }
         ]
       },
@@ -730,7 +754,10 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07b-2404.mp4",
+            "poster": "media/rt/2026-12-07b-2404.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },
@@ -796,7 +823,10 @@ window.MEMBER = {
                 15,
                 6.8
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07b-2390.mp4",
+            "poster": "media/rt/2026-12-07b-2390.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "벤치 덤벨 리어 델트 플라이",
@@ -815,7 +845,10 @@ window.MEMBER = {
                 "20+20",
                 4
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07b-2398.mp4",
+            "poster": "media/rt/2026-12-07b-2398.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "업라이트 로우 + 사이드 레터럴 레이즈",
@@ -834,7 +867,10 @@ window.MEMBER = {
                 "20+20",
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07b-2409.mp4",
+            "poster": "media/rt/2026-12-07b-2409.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },

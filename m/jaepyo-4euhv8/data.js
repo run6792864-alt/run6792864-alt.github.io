@@ -448,7 +448,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-10-2769.mp4",
+            "poster": "media/rt/2026-12-10-2769.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "벤치프레스",
@@ -472,7 +475,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2777.mp4",
+            "poster": "media/rt/2026-12-10-2777.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "인클라인 프레스 머신",
@@ -495,7 +501,10 @@ window.MEMBER = {
                 12,
                 30
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2780.mp4",
+            "poster": "media/rt/2026-12-10-2780.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "덤벨 프레스",
@@ -518,7 +527,10 @@ window.MEMBER = {
                 5,
                 12
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-03-2240.mp4",
+            "poster": "media/rt/2026-12-03-2240.jpg",
+            "vdate": "12/3 수업"
           }
         ]
       },
@@ -657,7 +669,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-10-2769.mp4",
+            "poster": "media/rt/2026-12-10-2769.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "인클라인 프레스 머신",
@@ -681,7 +696,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2780.mp4",
+            "poster": "media/rt/2026-12-10-2780.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "벤치프레스",
@@ -704,7 +722,10 @@ window.MEMBER = {
                 6,
                 30
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2777.mp4",
+            "poster": "media/rt/2026-12-10-2777.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "덤벨 프레스",
@@ -727,7 +748,10 @@ window.MEMBER = {
                 5,
                 12
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-03-2240.mp4",
+            "poster": "media/rt/2026-12-03-2240.jpg",
+            "vdate": "12/3 수업"
           }
         ]
       },
@@ -759,7 +783,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-03-2225.mp4",
+            "poster": "media/rt/2026-12-03-2225.jpg",
+            "vdate": "12/3 수업"
           },
           {
             "name": "뉴텍 숄더 프레스",
@@ -779,7 +806,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-03-2246.mp4",
+            "poster": "media/rt/2026-12-03-2246.jpg",
+            "vdate": "12/3 수업"
           },
           {
             "name": "덤벨 숄더 프레스",
@@ -802,7 +832,10 @@ window.MEMBER = {
                 12,
                 8
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2783.mp4",
+            "poster": "media/rt/2026-12-10-2783.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 머신",

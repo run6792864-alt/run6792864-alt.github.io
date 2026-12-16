@@ -337,7 +337,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-07-2347.mp4",
+            "poster": "media/rt/2026-12-07-2347.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -361,7 +364,10 @@ window.MEMBER = {
                 37.5
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-07-2339.mp4",
+            "poster": "media/rt/2026-12-07-2339.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "레그프레스",
@@ -385,7 +391,10 @@ window.MEMBER = {
                 90
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2342.mp4",
+            "poster": "media/rt/2026-12-07-2342.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "원암 레그컬",
@@ -408,7 +417,10 @@ window.MEMBER = {
                 20,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2345.mp4",
+            "poster": "media/rt/2026-12-07-2345.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },
@@ -534,7 +546,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-07-2347.mp4",
+            "poster": "media/rt/2026-12-07-2347.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -558,7 +573,10 @@ window.MEMBER = {
                 37.5
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-07-2339.mp4",
+            "poster": "media/rt/2026-12-07-2339.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "레그프레스",
@@ -582,7 +600,10 @@ window.MEMBER = {
                 90
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2342.mp4",
+            "poster": "media/rt/2026-12-07-2342.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "원암 레그컬",
@@ -605,7 +626,10 @@ window.MEMBER = {
                 20,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2345.mp4",
+            "poster": "media/rt/2026-12-07-2345.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },
@@ -731,7 +755,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-07-2347.mp4",
+            "poster": "media/rt/2026-12-07-2347.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -755,7 +782,10 @@ window.MEMBER = {
                 37.5
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-07-2339.mp4",
+            "poster": "media/rt/2026-12-07-2339.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "레그프레스",
@@ -779,7 +809,10 @@ window.MEMBER = {
                 90
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2342.mp4",
+            "poster": "media/rt/2026-12-07-2342.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "원암 레그컬",
@@ -802,7 +835,10 @@ window.MEMBER = {
                 20,
                 5
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2345.mp4",
+            "poster": "media/rt/2026-12-07-2345.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },

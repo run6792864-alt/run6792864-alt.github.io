@@ -413,7 +413,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2651.mp4",
+            "poster": "media/rt/2026-12-09-2651.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "페이스 풀",
@@ -467,7 +470,10 @@ window.MEMBER = {
                 20,
                 2
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2653.mp4",
+            "poster": "media/rt/2026-12-09-2653.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 (덤벨)",
@@ -482,7 +488,10 @@ window.MEMBER = {
                 "20+20",
                 4
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2673.mp4",
+            "poster": "media/rt/2026-12-09-2673.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -592,7 +601,10 @@ window.MEMBER = {
                 null
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-02-2025.mp4",
+            "poster": "media/rt/2026-12-02-2025.jpg",
+            "vdate": "12/2 수업"
           },
           {
             "name": "뉴텍 체스트 프레스 머신",
@@ -616,7 +628,10 @@ window.MEMBER = {
                 5
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-02-2035.mp4",
+            "poster": "media/rt/2026-12-02-2035.jpg",
+            "vdate": "12/2 수업"
           },
           {
             "name": "인클라인 프레스 머신",
@@ -631,7 +646,10 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-02-2042.mp4",
+            "poster": "media/rt/2026-12-02-2042.jpg",
+            "vdate": "12/2 수업"
           }
         ]
       },
@@ -659,7 +677,10 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2651.mp4",
+            "poster": "media/rt/2026-12-09-2651.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "덤벨 리어 델트 레이즈",
@@ -690,7 +711,10 @@ window.MEMBER = {
                 20,
                 2
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2653.mp4",
+            "poster": "media/rt/2026-12-09-2653.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 (덤벨)",
@@ -705,7 +729,10 @@ window.MEMBER = {
                 "20+20",
                 4
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2673.mp4",
+            "poster": "media/rt/2026-12-09-2673.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "페이스 풀",

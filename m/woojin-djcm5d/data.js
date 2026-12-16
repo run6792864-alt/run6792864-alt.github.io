@@ -339,7 +339,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2693.mp4",
+            "poster": "media/rt/2026-12-09-2693.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -363,7 +366,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-09-2675.mp4",
+            "poster": "media/rt/2026-12-09-2675.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -410,7 +416,10 @@ window.MEMBER = {
                 12,
                 40
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2683.mp4",
+            "poster": "media/rt/2026-12-09-2683.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -508,7 +517,10 @@ window.MEMBER = {
                 20
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2693.mp4",
+            "poster": "media/rt/2026-12-09-2693.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -532,7 +544,10 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-09-2675.mp4",
+            "poster": "media/rt/2026-12-09-2675.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "바벨 스쿼트",
@@ -552,7 +567,10 @@ window.MEMBER = {
                 40
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2683.mp4",
+            "poster": "media/rt/2026-12-09-2683.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -615,7 +633,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-07-2309.mp4",
+            "poster": "media/rt/2026-12-07-2309.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "벤치프레스",
@@ -639,7 +660,10 @@ window.MEMBER = {
                 25
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2329.mp4",
+            "poster": "media/rt/2026-12-07-2329.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "덤벨 프레스",
@@ -662,7 +686,10 @@ window.MEMBER = {
                 12,
                 12
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-07-2312.mp4",
+            "poster": "media/rt/2026-12-07-2312.jpg",
+            "vdate": "12/7 수업"
           }
         ]
       },
@@ -694,7 +721,8 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "form": "1215-reverse-pec-deck-fly"
           },
           {
             "name": "뉴텍 숄더 프레스",
@@ -710,7 +738,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-07-2332.mp4",
+            "poster": "media/rt/2026-12-07-2332.jpg",
+            "vdate": "12/7 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 (덤벨)",

@@ -273,7 +273,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2581.mp4",
+            "poster": "media/rt/2026-12-09-2581.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -297,7 +300,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-09-2572.mp4",
+            "poster": "media/rt/2026-12-09-2572.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -317,7 +323,10 @@ window.MEMBER = {
                 5
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2575.mp4",
+            "poster": "media/rt/2026-12-09-2575.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -340,7 +349,10 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2578.mp4",
+            "poster": "media/rt/2026-12-09-2578.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -400,7 +412,10 @@ window.MEMBER = {
                 3
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2701.mp4",
+            "poster": "media/rt/2026-12-10-2701.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 머신",
@@ -419,7 +434,10 @@ window.MEMBER = {
                 15,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2708.mp4",
+            "poster": "media/rt/2026-12-10-2708.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "케이블 이두컬",
@@ -438,7 +456,10 @@ window.MEMBER = {
                 15,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2715.mp4",
+            "poster": "media/rt/2026-12-10-2715.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "케이블 푸쉬다운",
@@ -457,7 +478,10 @@ window.MEMBER = {
                 15,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2712.mp4",
+            "poster": "media/rt/2026-12-10-2712.jpg",
+            "vdate": "12/10 수업"
           }
         ]
       },
@@ -489,7 +513,10 @@ window.MEMBER = {
                 15
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-09-2581.mp4",
+            "poster": "media/rt/2026-12-09-2581.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "힙 어브덕션",
@@ -513,7 +540,10 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "선행"
+            "tag": "선행",
+            "video": "media/rt/2026-12-09-2572.mp4",
+            "poster": "media/rt/2026-12-09-2572.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "핵 스쿼트",
@@ -533,7 +563,10 @@ window.MEMBER = {
                 5
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-09-2575.mp4",
+            "poster": "media/rt/2026-12-09-2575.jpg",
+            "vdate": "12/9 수업"
           },
           {
             "name": "라잉 레그컬",
@@ -556,7 +589,10 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-09-2578.mp4",
+            "poster": "media/rt/2026-12-09-2578.jpg",
+            "vdate": "12/9 수업"
           }
         ]
       },
@@ -672,7 +708,10 @@ window.MEMBER = {
                 3
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-10-2701.mp4",
+            "poster": "media/rt/2026-12-10-2701.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "사이드 레터럴 레이즈 머신",
@@ -691,7 +730,10 @@ window.MEMBER = {
                 15,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2708.mp4",
+            "poster": "media/rt/2026-12-10-2708.jpg",
+            "vdate": "12/10 수업"
           },
           {
             "name": "케이블 이두컬",
@@ -710,7 +752,10 @@ window.MEMBER = {
                 15,
                 10
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-10-2715.mp4",
+            "poster": "media/rt/2026-12-10-2715.jpg",
+            "vdate": "12/10 수업"
           }
         ]
       },

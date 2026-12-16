@@ -3223,7 +3223,7 @@
           (main ? '<span class="main-badge">메인</span>' : '') + '</span><div>' +
           '<h3>' + esc(it.name) + '</h3><div class="meta">' + esc(it.en) + ' ' + tagChip(it.tag) + '</div>' +
           '<div class="tip">' + esc(it.tip) + '</div><div class="sets">' + sets + '</div></div></div>' +
-          (itemForm(it) ? '<a class="formlink" href="#form-' + esc(itemForm(it).id) + '">▶ 복습지</a>' : '') +
+          (itemForm(it) ? '<a class="formlink" href="#form-' + esc(itemForm(it).id) + '">▶ 복습지</a>' : it.video ? '<span class="formlink">▶ 영상</span>' : '') +
           (ED ? rtItemCtl(i, d.items.length) : !ckD ? '' : '<button type="button" class="exchk" data-chk="' + i + '" data-date="' + ckD + '" aria-pressed="' + dn + '" aria-label="' + esc(it.name) + ' 끝, 기록에 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg></button>') + '</div>';
       }).join("");
       if (ED) h += '<button type="button" class="rtadd" data-rt="add">+ 종목 추가</button>';
@@ -3240,6 +3240,9 @@
 
   /* ---- 종목 자세히 보기 (2026-11-14 장동욱 "종목을 누르면 더 정확하게 + 루틴이랑 복습지를 한번에 합쳐서 부드럽게")
      루틴 종목 카드를 누르면 아래에서 창이 올라옴: 큰 움직이는 아이콘·세트표·선생님 팁 + (연결된 복습지가 있으면) 영상·KEY POINT·O/X → "복습지 전체 보기" */
+  function xsVid(src, poster) {
+    return '<div class="xs-vid"><video' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' src="' + esc(src) + '" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata"></video></div>';
+  }
   function exSheet(it, no) {
     var f = itemForm(it), D = f ? f.dir : "";
     var sets = it.sets.map(function (s, j) {
@@ -3253,11 +3256,14 @@
       (it.tip ? '<div class="xs-tip"><b>선생님 팁</b>' + esc(it.tip) + '</div>' : '');
     if (f) {
       h += '<div class="xs-form"><div class="xs-fh"><b>자세 복습지</b><span>' + esc(f.date) + ' 수업</span></div>' +
-        '<div class="xs-vid"><video poster="' + esc(D) + 'poster.jpg" src="' + esc(D) + 'form.mp4" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata"></video></div>' +
+        (f.no_video ? (it.video ? xsVid(it.video, it.poster) : '<div class="xs-vid"><img src="' + esc(D) + 'poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>') :
+        '<div class="xs-vid"><video poster="' + esc(D) + 'poster.jpg" src="' + esc(D) + 'form.mp4" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata"></video></div>') +
         '<div class="xs-kp"><small>KEY POINT</small>' + esc(f.key_point) + '</div>' +
         '<div class="xs-ox"><div class="o"><b>이렇게</b><ul>' + f.do.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>' +
         '<div class="x"><b>이건 피하기</b><ul>' + f.dont.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div></div>' +
         '<a class="xs-go" href="#form-' + esc(f.id) + '" data-xgo>자극 부위 · 동작 3단계까지 전체 보기 →</a></div>';
+    } else if (it.video) {   /* 2026-12-17 트레이너 "주간루틴도 영상" — 복습지가 없는 종목은 수업 영상(it.video)만 */
+      h += '<div class="xs-form"><div class="xs-fh"><b>수업 영상</b><span>' + esc(it.vdate || "") + '</span></div>' + xsVid(it.video, it.poster) + '</div>';
     }
     var bg = document.createElement("div");
     bg.className = "xsheet-bg";
