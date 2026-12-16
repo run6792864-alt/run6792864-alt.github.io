@@ -11,5 +11,9 @@ window.COACH_MEMBERS = [
   "sangim-om38we",
   "mihyang-r8uo29",
   "seolhee-639hnh",
-  "woojin-djcm5d"
+  "woojin-djcm5d",
+  "hyejin-h196wy",
+  "bohyun-qj8sdz",
+  "taecheon-jikk5k",
+  "yejin-2iygap"
 ];

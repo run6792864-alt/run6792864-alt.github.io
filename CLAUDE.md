@@ -83,6 +83,10 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 | 송미향 | m/mihyang-r8uo29/ | F |
 | 신설희 | m/seolhee-639hnh/ | F |
 | 정우진 | m/woojin-djcm5d/ | M |
+| 전혜진 | m/hyejin-h196wy/ | F |
+| 전보현 | m/bohyun-qj8sdz/ | M |
+| 김태천 | m/taecheon-jikk5k/ | M |
+| 박예진 | m/yejin-2iygap/ | F |
 
 ## 새 회원 PT 노트 만들기
 0. **PT 시작일을 꼭 받기** (트레이너이 말해줌, "10월"처럼 달만 주면 그 달 15일로). 안 알려주면 물어볼 것. → data.js journey.start
