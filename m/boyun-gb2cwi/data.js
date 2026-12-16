@@ -8,6 +8,18 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026-12-17",
+      "title": "12/16 자세 복습지 4개가 올라왔어요",
+      "body": "랫풀다운 머신 · 로우 머신 · 등 하부 하이 로우 · 케이블 푸쉬다운. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "12/14 자세 복습지 4개가 올라왔어요",
+      "body": "리어 팩덱 플라이 · 원판 오버헤드 프레스 · 뉴텍 숄더 프레스 머신 · 케이블 프론트 레이즈. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
       "date": "2026-11-25",
       "title": "11/25 자세 복습지 4개가 올라왔어요",
       "body": "오늘 수업: 펙덱 플라이 15~20kg · 뉴텍 체스트 프레스 2.5kg · 인클라인 프레스 머신 10kg · 숄더 프레스 머신 5kg. 복습지에서 자세를 다시 확인해 보세요!",
@@ -27,6 +39,549 @@ window.MEMBER = {
   ],
   "next_class": null,
   "forms": [
+    {
+      "id": "1216-lat-pulldown-machine",
+      "dir": "media/form-1216-lat-pulldown-machine/",
+      "date": "2026.12.16 (수)",
+      "no_video": true,
+      "exercise": "랫풀다운 머신",
+      "exercise_en": "Lat Pulldown Machine",
+      "part": "등",
+      "targets": [
+        "광배근(등 옆 날개)"
+      ],
+      "benefit": "등 옆을 넓게 써서 등 라인을 매끈하게, 굽은 어깨를 펴는 데도 도움이 돼요.",
+      "key_point": "가슴을 펴고, 팔꿈치를 옆구리로 끌어내린다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "7.5kg으로 올려서 60개를 끝까지 채웠어요."
+        },
+        {
+          "title": "팔꿈치로 당겼어요",
+          "desc": "손이 아니라 팔꿈치를 아래로 끌어내렸어요."
+        },
+        {
+          "title": "허리를 세웠어요",
+          "desc": "몸을 뒤로 젖히지 않고 바르게 앉았어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "광배근",
+          "where": "광배근(등 옆 날개)"
+        }
+      ],
+      "secondary_muscles": "대원근 · 능형근 · 이두근",
+      "feel_good": "겨드랑이 아래 등 옆이 조여지는 느낌",
+      "feel_stop": "목·승모근이 뻐근하거나 팔만 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "허벅지를 패드에 고정하고 손잡이를 잡아 가슴을 펴요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "당기기",
+          "desc": "어깨를 내리고 팔꿈치를 옆구리로 당겨요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "올리기",
+          "desc": "등이 늘어나는 느낌으로 천천히 팔을 펴요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "어깨를 내리고 시작하기",
+        "팔꿈치를 옆구리로 당기기",
+        "천천히 버티며 올리기"
+      ],
+      "dont": [
+        "몸을 뒤로 젖혀 반동 쓰기",
+        "어깨를 귀 쪽으로 으쓱하기",
+        "손목을 꺾어 손으로 당기기"
+      ]
+    },
+    {
+      "id": "1216-seated-row-machine",
+      "dir": "media/form-1216-seated-row-machine/",
+      "date": "2026.12.16 (수)",
+      "no_video": true,
+      "exercise": "로우 머신",
+      "exercise_en": "Seated Row Machine",
+      "part": "등",
+      "targets": [
+        "등 가운데(능형근·광배근)"
+      ],
+      "benefit": "날개뼈를 모으는 힘을 길러 등 가운데를 탄탄하게, 바른 자세를 만들어줘요.",
+      "key_point": "가슴을 내밀고, 팔꿈치를 뒤로 보내 날개뼈를 모은다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "5kg으로 60개를 같은 리듬으로 했어요."
+        },
+        {
+          "title": "끝까지 당겼어요",
+          "desc": "팔꿈치를 몸 뒤까지 보내 등을 조였어요."
+        },
+        {
+          "title": "상체가 흔들리지 않았어요",
+          "desc": "허리를 세운 채 팔과 등으로만 당겼어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "능형근 · 광배근",
+          "where": "등 가운데(능형근·광배근)"
+        }
+      ],
+      "secondary_muscles": "중부 승모근 · 후면 삼각근 · 이두근",
+      "feel_good": "날개뼈 사이가 꽉 모이는 느낌",
+      "feel_stop": "허리가 아프거나 목이 뻐근한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "발을 받침에 두고 허리를 세워 손잡이를 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "당기기",
+          "desc": "가슴을 내밀고 팔꿈치를 뒤로 당겨요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "등이 늘어나는 느낌으로 천천히 팔을 펴요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "허리를 곧게 세우기",
+        "날개뼈를 모으며 당기기",
+        "천천히 버티며 펴기"
+      ],
+      "dont": [
+        "상체를 뒤로 눕히기",
+        "어깨를 으쓱 올리기",
+        "팔로만 끌어당기기"
+      ]
+    },
+    {
+      "id": "1216-cable-high-row-lower-back-focus",
+      "dir": "media/form-1216-cable-high-row-lower-back-focus/",
+      "date": "2026.12.16 (수)",
+      "no_video": true,
+      "exercise": "등 하부 하이 로우",
+      "exercise_en": "Cable High Row (Lower Back Focus)",
+      "part": "등",
+      "targets": [
+        "광배근 하부(등 아래 옆)"
+      ],
+      "benefit": "위에서 아래로 당겨 등 아래쪽을 길게 쓰고, 목·어깨 대신 등으로 당기는 법을 익혀줘요.",
+      "key_point": "어깨를 내리고, 팔꿈치를 옆구리 아래로 당긴다!",
+      "good_points": [
+        {
+          "title": "20kg까지 올렸어요!",
+          "desc": "두 번째 세트에 20kg으로 15개를 해냈어요."
+        },
+        {
+          "title": "뒤 세트는 17개씩",
+          "desc": "15kg으로 내려 횟수를 더 채웠어요."
+        },
+        {
+          "title": "팔꿈치를 아래로 당겼어요",
+          "desc": "손잡이를 가슴 앞까지 당겨 등 아래를 썼어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "광배근 하부",
+          "where": "광배근 하부(등 아래 옆)"
+        }
+      ],
+      "secondary_muscles": "대원근 · 능형근 · 이두근",
+      "feel_good": "옆구리 아래가 조여지는 느낌",
+      "feel_stop": "목·승모근이 뻐근하거나 허리가 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "패드에 무릎을 고정하고 손잡이를 잡아 허리를 세워요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "당기기",
+          "desc": "어깨를 내리고 팔꿈치를 옆구리 아래로 당겨요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "등이 늘어나는 느낌으로 천천히 팔을 올려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "어깨를 내리고 시작하기",
+        "팔꿈치를 옆구리 아래로 당기기",
+        "천천히 버티며 올리기"
+      ],
+      "dont": [
+        "몸을 뒤로 젖혀 반동 쓰기",
+        "어깨를 귀 쪽으로 으쓱하기",
+        "손으로만 끌어당기기"
+      ]
+    },
+    {
+      "id": "1216-cable-rope-pushdown",
+      "dir": "media/form-1216-cable-rope-pushdown/",
+      "date": "2026.12.16 (수)",
+      "no_video": true,
+      "exercise": "케이블 푸쉬다운",
+      "exercise_en": "Cable Rope Pushdown",
+      "part": "팔",
+      "targets": [
+        "삼두근(팔 뒤쪽)"
+      ],
+      "benefit": "팔 뒤쪽 처지는 곳을 탄탄하게 만들고, 미는 운동 힘도 길러줘요.",
+      "key_point": "팔꿈치를 옆구리에 붙이고, 팔만 펴서 아래로 민다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 20개!",
+          "desc": "5kg으로 80개를 끝까지 밀었어요."
+        },
+        {
+          "title": "팔꿈치가 고정됐어요",
+          "desc": "팔꿈치를 옆구리에 붙이고 팔만 폈어요."
+        },
+        {
+          "title": "끝까지 펴서 눌렀어요",
+          "desc": "팔을 다 펴서 팔 뒤를 꽉 짰어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "삼두근",
+          "where": "삼두근(팔 뒤쪽)"
+        }
+      ],
+      "secondary_muscles": "전완근",
+      "feel_good": "팔 뒤쪽이 단단하게 조여지는 느낌",
+      "feel_stop": "팔꿈치 안쪽이 찌릿하거나 어깨가 들리는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "로프를 잡고 팔꿈치를 옆구리에 붙여 바로 서요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀기",
+          "desc": "팔꿈치는 그대로, 팔을 끝까지 펴서 아래로 밀어요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "팔꿈치 위치를 지키며 천천히 올려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "팔꿈치를 옆구리에 붙이기",
+        "팔을 끝까지 펴기",
+        "천천히 올라오기"
+      ],
+      "dont": [
+        "팔꿈치가 앞뒤로 움직이기",
+        "몸을 숙여 체중으로 누르기",
+        "어깨를 앞으로 말기"
+      ]
+    },
+    {
+      "id": "1214-reverse-pec-deck-fly",
+      "dir": "media/form-1214-reverse-pec-deck-fly/",
+      "date": "2026.12.14 (월)",
+      "no_video": true,
+      "exercise": "리어 팩덱 플라이",
+      "exercise_en": "Reverse Pec Deck Fly",
+      "part": "어깨",
+      "targets": [
+        "후면 삼각근(어깨 뒤)"
+      ],
+      "benefit": "팔을 뒤로 벌려 어깨 뒤를 채우고 말린 어깨를 펴줘요.",
+      "key_point": "가슴은 패드에 붙이고, 팔을 뒤로 크게 벌린다!",
+      "good_points": [
+        {
+          "title": "15kg으로 3세트!",
+          "desc": "10kg으로 풀고 15kg으로 세 세트를 해냈어요."
+        },
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "60개를 빠짐없이 끝까지 채웠어요."
+        },
+        {
+          "title": "어깨 뒤로 벌렸어요",
+          "desc": "팔을 뒤로 크게 벌려 어깨 뒤를 썼어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "후면 삼각근(어깨 뒤)",
+          "where": "후면 삼각근(어깨 뒤)"
+        }
+      ],
+      "secondary_muscles": "능형근 · 중부 승모근",
+      "feel_good": "어깨 뒤가 조여지며 뜨거워지는 느낌",
+      "feel_stop": "어깨 앞이 찌릿하거나 목에 힘이 들어가는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "가슴을 패드에 대고 앉아 손잡이를 어깨 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "벌리기",
+          "desc": "팔꿈치를 살짝 굽힌 채 팔을 뒤로 크게 벌려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "무게를 버티며 천천히 앞으로 돌아와요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "가슴을 패드에 붙이기",
+        "어깨를 내리고 시작하기",
+        "천천히 버티며 돌아오기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "몸을 뒤로 젖히기",
+        "반동으로 벌리기"
+      ]
+    },
+    {
+      "id": "1214-plate-overhead-press",
+      "dir": "media/form-1214-plate-overhead-press/",
+      "date": "2026.12.14 (월)",
+      "no_video": true,
+      "exercise": "원판 오버헤드 프레스",
+      "exercise_en": "Plate Overhead Press",
+      "part": "어깨",
+      "targets": [
+        "전면 · 측면 삼각근(어깨)"
+      ],
+      "benefit": "서서 원판을 머리 위로 밀어 어깨 전체를 키우고 몸통 버티는 힘도 길러줘요.",
+      "key_point": "배에 힘을 주고, 원판을 머리 위로 곧게 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 12개!",
+          "desc": "10kg 원판으로 48개를 끝까지 채웠어요."
+        },
+        {
+          "title": "끝까지 밀었어요",
+          "desc": "팔을 머리 위로 곧게 끝까지 밀어 올렸어요."
+        },
+        {
+          "title": "몸을 버텼어요",
+          "desc": "서서 하면서도 허리가 꺾이지 않았어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "전면 · 측면 삼각근(어깨)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근 · 상부 승모근 · 복근",
+      "feel_good": "어깨가 차오르고 배에 힘이 단단히 들어간 느낌",
+      "feel_stop": "허리가 뒤로 꺾이거나 어깨 안쪽이 찌릿한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "원판을 양손으로 잡고 가슴 앞, 어깨 높이에 둬요.",
+          "chip": "들숨 · 배에 힘",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "배에 힘을 주고 원판을 머리 위로 곧게 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "어깨 힘으로 버티며 어깨 높이까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "배에 힘 주고 서기",
+        "팔을 귀 옆으로 곧게 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 뒤로 젖히기",
+        "무릎 반동으로 밀기",
+        "어깨를 으쓱 올리기"
+      ]
+    },
+    {
+      "id": "1214-seated-shoulder-press-machine",
+      "dir": "media/form-1214-seated-shoulder-press-machine/",
+      "date": "2026.12.14 (월)",
+      "no_video": true,
+      "exercise": "뉴텍 숄더 프레스 머신",
+      "exercise_en": "Seated Shoulder Press Machine",
+      "part": "어깨",
+      "targets": [
+        "전면 · 측면 삼각근(어깨)"
+      ],
+      "benefit": "등을 기대고 머리 위로 밀어, 허리 부담 없이 어깨를 집중해서 키워줘요.",
+      "key_point": "등을 등받이에 붙이고, 손잡이를 머리 위로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "10kg으로 60개를 끝까지 채웠어요."
+        },
+        {
+          "title": "등을 붙였어요",
+          "desc": "등받이에 기대 허리가 꺾이지 않았어요."
+        },
+        {
+          "title": "끝까지 밀었어요",
+          "desc": "손잡이를 머리 위로 끝까지 밀어 올렸어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "전면 · 측면 삼각근(어깨)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근 · 상부 승모근",
+      "feel_good": "어깨가 꽉 차오르는 느낌",
+      "feel_stop": "어깨 안쪽이 찌릿하거나 목만 뻐근한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이에 등을 붙이고 손잡이를 어깨 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "팔꿈치를 펴며 손잡이를 머리 위로 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "어깨 힘으로 버티며 어깨 높이까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "팔꿈치는 손 아래에",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 등받이에서 떼기",
+        "어깨를 으쓱 올리기",
+        "팔꿈치를 꽝 펴기"
+      ]
+    },
+    {
+      "id": "1214-cable-front-raise",
+      "dir": "media/form-1214-cable-front-raise/",
+      "date": "2026.12.14 (월)",
+      "no_video": true,
+      "exercise": "케이블 프론트 레이즈",
+      "exercise_en": "Cable Front Raise",
+      "part": "어깨",
+      "targets": [
+        "전면 삼각근(어깨 앞)"
+      ],
+      "benefit": "케이블을 앞으로 들어 어깨 앞쪽을 끝까지 긴장시켜, 어깨 라인을 또렷하게 만들어줘요.",
+      "key_point": "팔꿈치를 살짝 굽혀, 어깨 높이까지만 앞으로 든다!",
+      "good_points": [
+        {
+          "title": "2세트는 20개!",
+          "desc": "5kg으로 20개를 쉬지 않고 해냈어요."
+        },
+        {
+          "title": "4세트 완주!",
+          "desc": "65개를 끝까지 채웠어요."
+        },
+        {
+          "title": "어깨 운동 마무리",
+          "desc": "어깨 4종목을 끝까지 해냈어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 삼각근(어깨 앞)",
+          "where": "전면 삼각근(어깨 앞)"
+        }
+      ],
+      "secondary_muscles": "측면 삼각근 · 대흉근 상부",
+      "feel_good": "어깨 앞쪽이 뜨겁게 차오르는 느낌",
+      "feel_stop": "목·승모근만 뻐근하거나 어깨가 찌릿한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "케이블을 등지고 서서 다리 사이로 손잡이를 잡아요.",
+          "chip": "들숨 · 배에 힘",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "들어 올리기",
+          "desc": "팔꿈치를 살짝 굽힌 채 어깨 높이까지 앞으로 들어요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내리기",
+          "desc": "케이블에 끌려가지 않게 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "배에 힘 주고 서기",
+        "어깨 높이까지만 들기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "상체를 뒤로 젖히기",
+        "어깨를 으쓱 올리기",
+        "반동으로 들어 올리기"
+      ]
+    },
     {
       "id": "1125-pec-deck",
       "dir": "media/form-1125-pec-deck/",

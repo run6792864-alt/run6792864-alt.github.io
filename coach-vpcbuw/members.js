@@ -2,5 +2,14 @@
 window.COACH_MEMBERS = [
   "sample-k7d2qx",
   "boyun-gb2cwi",
-  "jieun-fl30w0"
+  "jieun-fl30w0",
+  "youngmi-9dbnar",
+  "hawan-cvqohd",
+  "jaepyo-4euhv8",
+  "seokjin-ksraff",
+  "hyunmin-i57gor",
+  "sangim-om38we",
+  "mihyang-r8uo29",
+  "seolhee-639hnh",
+  "woojin-djcm5d"
 ];

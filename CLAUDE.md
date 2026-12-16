@@ -74,6 +74,15 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 | 홍길동 (샘플, 가상) | m/sample-k7d2qx/ | M |
 | 양보윤 | m/boyun-gb2cwi/ | F |
 | 심지은 | m/jieun-fl30w0/ | F |
+| 주영미 | m/youngmi-9dbnar/ | F |
+| 김하완 | m/hawan-cvqohd/ | M |
+| 김재표 | m/jaepyo-4euhv8/ | M |
+| 강석진 | m/seokjin-ksraff/ | F |
+| 이현민 | m/hyunmin-i57gor/ | M |
+| 이상임 | m/sangim-om38we/ | F |
+| 송미향 | m/mihyang-r8uo29/ | F |
+| 신설희 | m/seolhee-639hnh/ | F |
+| 정우진 | m/woojin-djcm5d/ | M |
 
 ## 새 회원 PT 노트 만들기
 0. **PT 시작일을 꼭 받기** (트레이너이 말해줌, "10월"처럼 달만 주면 그 달 15일로). 안 알려주면 물어볼 것. → data.js journey.start
