@@ -2598,3 +2598,7 @@ details.fday[open] { margin-bottom: 18px; }
 .kc-ronote { font-size: 13px; font-weight: 700; color: var(--sub); background: var(--tint); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
 .kc-ro .kc-plus, .kc-ro .kc-del, .kc-ro .kc-exrow, .kc-ro .kc-wctl, .kc-ro .kc-goal, .kc-ro .kc-foot { display: none !important; }
 .kc-mode { margin: 0 0 10px; }
+
+/* 2026-12-17 공지 사진 */
+.notice .nimgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0 2px; }
+.notice .nimgs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; }

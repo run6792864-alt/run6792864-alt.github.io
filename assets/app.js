@@ -2694,6 +2694,8 @@
   /* ---------------- 공지 */
   function noticeCard(n) {
     return '<div class="panel notice" data-nkey="' + esc(nKey(n)) + '"><time>' + esc(n.date) + (n.all ? '<span class="nall">전체 공지</span>' : '') + '</time><h3>' + esc(n.title) + '</h3><p>' + esc(n.body) + '</p>' +
+      /* 2026-12-17 공지에 사진 (전보현님 엘보 테라피 기록) — data.js notices[].imgs: ["media/…jpg"], 누르면 크게 */
+      (n.imgs && n.imgs.length ? '<div class="nimgs">' + n.imgs.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" loading="lazy"></a>'; }).join("") + '</div>' : '') +
       (n.link ? '<a class="btn" href="#' + esc(n.link) + '">바로 보기</a>' : '') + '</div>';
   }
   function renderNotice() {

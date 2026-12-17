@@ -9,6 +9,17 @@ window.MEMBER = {
   "notices": [
     {
       "date": "2026-12-17",
+      "title": "엘보 테라피 기록",
+      "body": "오늘 수업 때 팔꿈치(엘보) 주변 테라피를 했어요. 붉은 자국과 멍은 뭉친 곳을 풀면서 생긴 거라 며칠 지나면 옅어져요. 그동안 팔꿈치에 무리 가는 동작은 가볍게 하고, 통증이 심해지면 바로 말씀해 주세요.",
+      "imgs": [
+        "media/care/1217-elbow-1.jpg",
+        "media/care/1217-elbow-2.jpg",
+        "media/care/1217-elbow-3.jpg",
+        "media/care/1217-elbow-4.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "지난 수업 자세 복습지 3개가 올라왔어요",
       "body": "12/2 수업 내용이에요. 복습지 목록에서 날짜를 눌러 보세요!",
       "link": "#forms"
