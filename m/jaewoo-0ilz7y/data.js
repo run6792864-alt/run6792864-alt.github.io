@@ -9,6 +9,12 @@ window.MEMBER = {
   "notices": [
     {
       "date": "2026-12-17",
+      "title": "지난 수업 자세 복습지 6개가 올라왔어요",
+      "body": "12/2 · 12/8 수업 내용이에요. 복습지 목록에서 날짜를 눌러 보세요!",
+      "link": "#forms"
+    },
+    {
+      "date": "2026-12-17",
       "title": "12/17 이번 주 운동 루틴이 올라왔어요",
       "body": "월 어깨 · 화 가슴 · 수 어깨 · 목 가슴 · 금 어깨 — 수업에서 배운 종목으로 짰어요. 루틴 탭에서 오늘 할 운동을 확인하세요!",
       "link": "#routine"
@@ -20,7 +26,412 @@ window.MEMBER = {
     }
   ],
   "next_class": null,
-  "forms": [],
+  "forms": [
+    {
+      "id": "1208-barbell-overhead-press",
+      "dir": "media/form-1208-barbell-overhead-press/",
+      "date": "2026.12.08 (화)",
+      "exercise": "바벨 오버헤드 프레스",
+      "exercise_en": "Barbell Overhead Press",
+      "part": "어깨",
+      "targets": [
+        "전면·측면 삼각근(어깨 앞·옆)"
+      ],
+      "benefit": "서서 머리 위로 밀며 어깨와 몸통 힘을 같이 길러, 어깨가 둥글고 자세가 곧아져요.",
+      "key_point": "배에 힘을 주고, 바를 얼굴 앞에서 머리 위로 곧게 민다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "20kg로 총 24개를 채웠어요."
+        },
+        {
+          "title": "팔을 끝까지 폈어요",
+          "desc": "바를 머리 위까지 쭉 밀어 올렸어요."
+        },
+        {
+          "title": "몸이 흔들리지 않았어요",
+          "desc": "발을 단단히 딛고 허리를 세웠어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "전면·측면 삼각근(어깨 앞·옆)"
+        }
+      ],
+      "secondary_muscles": "삼두근 · 상부 승모근",
+      "feel_good": "어깨 앞·옆이 꽉 차는 느낌",
+      "feel_stop": "허리가 뒤로 꺾이거나 어깨 안쪽이 찌릿한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "발을 골반 너비로 서고 바를 쇄골 앞에 받쳐요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀기",
+          "desc": "배에 힘을 주고 바를 머리 위로 곧게 밀어요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "쇄골 앞까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "배와 엉덩이에 힘 주기",
+        "손목을 곧게 세우고 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 뒤로 젖히기",
+        "무릎 반동으로 밀기",
+        "목을 앞으로 내밀기"
+      ]
+    },
+    {
+      "id": "1208-dumbbell-shoulder-press",
+      "dir": "media/form-1208-dumbbell-shoulder-press/",
+      "date": "2026.12.08 (화)",
+      "exercise": "덤벨 숄더 프레스",
+      "exercise_en": "Dumbbell Shoulder Press",
+      "part": "어깨",
+      "targets": [
+        "전면 · 측면 삼각근(어깨)"
+      ],
+      "benefit": "양손을 따로 써서 어깨를 고르게 키우고 좌우 힘을 맞춰줘요.",
+      "key_point": "등을 붙이고, 덤벨을 머리 위로 곧게 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "4kg에서 6kg까지 올리며 총 48개를 채웠어요."
+        },
+        {
+          "title": "곧게 밀었어요",
+          "desc": "덤벨을 머리 위로 곧게 밀어 올렸어요."
+        },
+        {
+          "title": "팔꿈치는 손 아래에",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "전면 · 측면 삼각근(어깨)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근 · 상부 승모근",
+      "feel_good": "어깨가 꽉 차오르는 느낌",
+      "feel_stop": "어깨 안쪽이 찌릿하거나 허리가 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이를 세운 벤치에 기대 앉아 덤벨을 어깨 높이에 둬요.",
+          "chip": "들숨 · 배에 힘",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "덤벨을 머리 위로 곧게 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "어깨 힘으로 버티며 어깨 높이까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "팔꿈치는 손 아래에",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 등받이에서 떼기",
+        "덤벨끼리 부딪치기",
+        "어깨를 으쓱 올리기"
+      ]
+    },
+    {
+      "id": "1208-dumbbell-lateral-raise",
+      "dir": "media/form-1208-dumbbell-lateral-raise/",
+      "date": "2026.12.08 (화)",
+      "exercise": "사이드 레터럴 레이즈 (덤벨)",
+      "exercise_en": "Dumbbell Lateral Raise",
+      "part": "어깨",
+      "targets": [
+        "측면 삼각근(어깨 옆)"
+      ],
+      "benefit": "무게를 내리며 쉬지 않고 이어서 어깨 옆을 끝까지 채워 어깨를 넓게 만들어줘요.",
+      "key_point": "팔꿈치를 살짝 굽혀 어깨 높이까지 든다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "3kg로 쉬지 않고 이어서 끝까지 했어요."
+        },
+        {
+          "title": "팔꿈치를 살짝 굽히기",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        },
+        {
+          "title": "어깨 높이까지만 들기",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "측면 삼각근(어깨 옆)",
+          "where": "측면 삼각근(어깨 옆)"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근 · 상부 승모근",
+      "feel_good": "어깨 옆이 뜨겁게 차오르는 느낌",
+      "feel_stop": "목이나 승모근만 뻐근하거나 어깨가 찌릿한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "덤벨을 양손에 들고 상체를 살짝 숙여 서요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "들어 올리기",
+          "desc": "팔꿈치를 살짝 굽힌 채 어깨 높이까지 옆으로 들어요. 20개마다 무게를 내려 바로 이어가요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "무게를 버티며 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "팔꿈치를 살짝 굽히기",
+        "어깨 높이까지만 들기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "몸을 흔들어 반동 쓰기",
+        "손목으로 들어 올리기"
+      ]
+    },
+    {
+      "id": "1202-push-up",
+      "dir": "media/form-1202-push-up/",
+      "date": "2026.12.02 (수)",
+      "no_video": true,
+      "exercise": "팔굽혀펴기",
+      "exercise_en": "Push-up",
+      "part": "가슴",
+      "targets": [
+        "가슴(대흉근) · 팔 뒤"
+      ],
+      "benefit": "내 몸무게로 가슴·어깨·팔을 한 번에 쓰고, 몸통을 단단하게 버티는 힘도 길러줘요.",
+      "key_point": "머리부터 발끝까지 일자로, 가슴이 바닥에 가까이 갔다가 밀어낸다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "맨몸으로 총 36개를 채웠어요."
+        },
+        {
+          "title": "몸을 일자로 유지하기",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        },
+        {
+          "title": "팔꿈치는 45도로",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근",
+          "where": "가슴(대흉근) · 팔 뒤"
+        }
+      ],
+      "secondary_muscles": "삼두근 · 전면 삼각근 · 복근",
+      "feel_good": "가슴과 팔 뒤가 뻐근한 느낌",
+      "feel_stop": "허리가 처지거나 손목이 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "손을 어깨너비보다 조금 넓게 짚고 몸을 일자로 만들어요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내려가기",
+          "desc": "팔꿈치를 45도로 굽히며 가슴을 바닥 가까이 내려요.",
+          "chip": "들숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "밀기",
+          "desc": "가슴으로 바닥을 밀어내며 올라와요.",
+          "chip": "날숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "몸을 일자로 유지하기",
+        "팔꿈치는 45도로",
+        "가슴으로 밀어내기"
+      ],
+      "dont": [
+        "허리가 처지기",
+        "엉덩이를 높이 들기",
+        "고개를 숙이기"
+      ]
+    },
+    {
+      "id": "1202-incline-press-machine",
+      "dir": "media/form-1202-incline-press-machine/",
+      "date": "2026.12.02 (수)",
+      "exercise": "인클라인 프레스 머신",
+      "exercise_en": "Incline Press Machine",
+      "part": "가슴",
+      "targets": [
+        "대흉근 상부(윗가슴)"
+      ],
+      "benefit": "비스듬히 위로 밀어 윗가슴을 채워 가슴 라인을 또렷하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 윗가슴으로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "10kg에서 30kg까지 올리며 총 29개를 채웠어요."
+        },
+        {
+          "title": "윗가슴으로 밀었어요",
+          "desc": "손잡이를 위로 끝까지 밀어 윗가슴을 썼어요."
+        },
+        {
+          "title": "가슴 운동 이어가기",
+          "desc": "벤치 프레스 뒤에도 힘을 지켰어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근 상부 · 전면 삼각근",
+          "where": "대흉근 상부(윗가슴)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근",
+      "feel_good": "쇄골 아래 윗가슴이 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 아프거나 등이 등받이에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 등받이에 붙이고 손잡이를 가슴 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "윗가슴에 힘을 주며 손잡이를 위로 밀어요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "윗가슴으로 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "등을 떼고 밀기",
+        "팔꿈치를 끝까지 꽝 펴기"
+      ]
+    },
+    {
+      "id": "1202-flat-dumbbell-press",
+      "dir": "media/form-1202-flat-dumbbell-press/",
+      "date": "2026.12.02 (수)",
+      "no_video": true,
+      "exercise": "플랫 덤벨 프레스",
+      "exercise_en": "Flat Dumbbell Press",
+      "part": "가슴",
+      "targets": [
+        "가슴(대흉근)"
+      ],
+      "benefit": "양손을 따로 써서 좌우 가슴을 고르게 키우고, 미는 힘을 길러줘요.",
+      "key_point": "날개뼈를 모아 가슴을 열고, 덤벨을 가슴 위로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "4kg로 총 52개를 채웠어요."
+        },
+        {
+          "title": "날개뼈를 모으고 시작하기",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        },
+        {
+          "title": "손목을 세워 밀기",
+          "desc": "수업에서 이 부분을 잘 지켰어요. 다음에도 이대로!"
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근",
+          "where": "가슴(대흉근)"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근 · 삼두근",
+      "feel_good": "가슴 가운데와 옆이 꽉 차는 느낌",
+      "feel_stop": "어깨 앞이 찝히거나 손목이 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "벤치에 누워 날개뼈를 모으고 덤벨을 가슴 옆에 둬요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀기",
+          "desc": "가슴으로 밀듯 덤벨을 위로 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "날개뼈를 모으고 시작하기",
+        "손목을 세워 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨가 들리기",
+        "팔꿈치를 옆으로 활짝 벌리기",
+        "허리를 크게 띄우기"
+      ]
+    }
+  ],
   "routine": {
     "version": "v1",
     "updated": "2026. 12. 17",
