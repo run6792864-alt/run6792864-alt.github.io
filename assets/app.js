@@ -1108,7 +1108,7 @@
   function attCall(q) {
     return fetch(ATT_API + "?m=" + encodeURIComponent(SLUG) + (q || ""), { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok) throw new Error("save"); attApply(j.days); if ("routine" in j) rtServer(j.routine); if ("bnotices" in j) bnServer(j.bnotices); if ("kv" in j) { careServer(j.kv); grServer(j.kv); lgServer(j.kv); bgServer(j.kv); mvServer(j.kv); rkServer(j.kv); } return j; });
+      .then(function (j) { if (!j || !j.ok) throw new Error("save"); attApply(j.days); if ("routine" in j) rtServer(j.routine); if ("bnotices" in j) bnServer(j.bnotices); if ("kv" in j) { careServer(j.kv); grServer(j.kv); lgServer(j.kv); bgServer(j.kv); mvServer(j.kv); rkServer(j.kv); kcalServer(j.kv); } return j; });
   }
   function attSync() {
     if (!ATT_API) return;
@@ -3332,8 +3332,29 @@
   }
   function renderDiet() {
     var D = M.diet;
-    if (CAN_EDIT) return dietBar() + mealSection() + renderDiet0();
-    return mealSection() + renderDiet0();
+    var kc = kcalSection(), D0 = renderDiet0();
+    /* 식단표가 없으면 '준비 중' 칸 대신 칼로리 노트만 */
+    var RM = remember(), body, ri = D0.lastIndexOf('<div class="remember">');
+    if (D && kc && ri >= 0) body = D0.slice(0, ri) + kc + D0.slice(ri);   /* '기억해요' 띠는 맨 아래로 */
+    else body = D ? D0 + kc : (DEMO ? D0 : kc + RM);
+    if (CAN_EDIT) return dietBar() + mealSection() + body;
+    return mealSection() + body;
+  }
+  /* ---- 칼로리 노트 (2026-12-17 트레이너 아티팩트 '칼로리 노트' → 식단 탭, 코드 assets/kcal.js) ---- */
+  var KC_KV;
+  function kcalSection() {
+    if (DEMO) return "";
+    return '<section id="kcal">' + head("", "칼로리 노트", COACH_MODE ? "회원님이 기록한 하루 합계" : "먹은 음식을 기록하면 칼로리를 계산해 줘요") + '<div id="kcalBox"></div></section>';
+  }
+  function kcalServer(kv) { KC_KV = kv && kv["mw:" + SLUG + ":kcal"]; if (COACH_MODE && document.getElementById("kcalBox")) setupKcal(); }
+  function setupKcal() {
+    var el = document.getElementById("kcalBox"); if (!el) return;
+    function go() {
+      window.KCAL.mount(el, { slug: SLUG, sex: M.sex, coach: COACH_MODE, kv: KC_KV,
+        post: ATT_API ? function (v) { if (JSON.stringify(v).length < 3900) rtPost({ a: "kv_set", k: "mw:" + SLUG + ":kcal", v: v }).catch(function () {}); } : null });
+    }
+    if (window.KCAL) return go();
+    var sc = document.createElement("script"); sc.src = BASE + "kcal.js?v=" + ((SCRIPT && (SCRIPT.src.match(/\?v=([^&]+)/) || [])[1]) || "1"); sc.onload = go; document.head.appendChild(sc);
   }
   /* ---- 내 식단 사진 (2026-12-17 트레이너 "식단 사진 찍어서 나한테 보일 수 있게") — 창고 meal_add / meals / meal_del / meal_cmt */
   var MEALS = null, MEAL_ERR = "", MEAL_OFF = true;   /* 2026-12-17 트레이너 "식단 안 해도 돼" → 꺼 둠 (다시 쓰려면 false) */
@@ -4758,7 +4779,7 @@
     }
     else if (hsh === "routine") { html = renderRoutine(); tab = "routine"; }
     else if (hsh.indexOf("routine-") === 0 && (DAY_KO[hsh.slice(8)] || isRotKey(hsh.slice(8)))) { html = renderRoutine(hsh.slice(8)); tab = "routine"; scrollDay = true; }
-    else if (hsh === "diet") { html = renderDiet(); tab = "diet"; after = setupMeals; }
+    else if (hsh === "diet") { html = renderDiet(); tab = "diet"; after = function () { setupMeals(); setupKcal(); }; }
     else if (hsh === "notice") { html = renderNotice(); tab = "notice"; }
     else if (hsh === "goal" || hsh === "journey") { html = renderGoal(); tab = "goal"; }
     else if (hsh === "goal-badges" || hsh === "badges") { html = renderGoal(); tab = "goal"; jumpTo = "badges"; }
