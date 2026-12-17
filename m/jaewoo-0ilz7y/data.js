@@ -232,7 +232,6 @@ window.MEMBER = {
       "id": "1202-push-up",
       "dir": "media/form-1202-push-up/",
       "date": "2026.12.02 (수)",
-      "no_video": true,
       "exercise": "팔굽혀펴기",
       "exercise_en": "Push-up",
       "part": "가슴",
@@ -367,7 +366,6 @@ window.MEMBER = {
       "id": "1202-flat-dumbbell-press",
       "dir": "media/form-1202-flat-dumbbell-press/",
       "date": "2026.12.02 (수)",
-      "no_video": true,
       "exercise": "플랫 덤벨 프레스",
       "exercise_en": "Flat Dumbbell Press",
       "part": "가슴",
@@ -559,7 +557,10 @@ window.MEMBER = {
                 null
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-02-1960.mp4",
+            "poster": "media/rt/2026-12-02-1960.jpg",
+            "vdate": "12/2 수업"
           },
           {
             "name": "인클라인 프레스 머신",
@@ -580,8 +581,8 @@ window.MEMBER = {
               ]
             ],
             "tag": "메인",
-            "video": "media/rt/2026-12-02-2095.mp4",
-            "poster": "media/rt/2026-12-02-2095.jpg",
+            "video": "media/rt/2026-12-02-1968.mp4",
+            "poster": "media/rt/2026-12-02-1968.jpg",
             "vdate": "12/2 수업"
           },
           {
@@ -601,7 +602,10 @@ window.MEMBER = {
                 20,
                 4
               ]
-            ]
+            ],
+            "video": "media/rt/2026-12-02-1976.mp4",
+            "poster": "media/rt/2026-12-02-1976.jpg",
+            "vdate": "12/2 수업"
           }
         ]
       },
@@ -716,7 +720,10 @@ window.MEMBER = {
                 null
               ]
             ],
-            "tag": "워밍업"
+            "tag": "워밍업",
+            "video": "media/rt/2026-12-02-1960.mp4",
+            "poster": "media/rt/2026-12-02-1960.jpg",
+            "vdate": "12/2 수업"
           },
           {
             "name": "플랫 덤벨 프레스",
@@ -736,7 +743,10 @@ window.MEMBER = {
                 4
               ]
             ],
-            "tag": "메인"
+            "tag": "메인",
+            "video": "media/rt/2026-12-02-1976.mp4",
+            "poster": "media/rt/2026-12-02-1976.jpg",
+            "vdate": "12/2 수업"
           },
           {
             "name": "인클라인 프레스 머신",
@@ -756,8 +766,8 @@ window.MEMBER = {
                 10
               ]
             ],
-            "video": "media/rt/2026-12-02-2095.mp4",
-            "poster": "media/rt/2026-12-02-2095.jpg",
+            "video": "media/rt/2026-12-02-1968.mp4",
+            "poster": "media/rt/2026-12-02-1968.jpg",
             "vdate": "12/2 수업"
           }
         ]
