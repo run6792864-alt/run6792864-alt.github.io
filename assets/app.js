@@ -2841,6 +2841,7 @@
     if (can) h += '<button type="button" class="xdadd" data-xadd="' + esc(k) + '">＋ 이날 더 한 운동 추가</button>';
     return h + '</div>';
   }
+  var FOPEN_K = "ptnote:" + SLUG + ":fdopen";
   function formDays() {
     var G = {}, order = [];
     function add(k) { if (!G[k]) { G[k] = []; order.push(k); } }
@@ -2848,10 +2849,17 @@
     Object.keys(XD).forEach(function (k) { if ((XD[k] || []).length) add(k); });
     order.sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; });
     var top = !DEMO && order.indexOf(xdToday()) < 0 ? '<button type="button" class="xdadd today" data-xadd="' + xdToday() + '">＋ 오늘 더 한 운동 기록하기<small>수업 말고 혼자 더 한 운동을 적어 두세요</small></button>' : '';
-    return top + order.map(function (k) {
-      var fs = G[k];
-      return '<div class="fday"><h3>' + esc(dayLabel(k)) + '<small>' + (fs.length ? '복습지 ' + fs.length + '개' : '') + ((XD[k] || []).length ? (fs.length ? ' · ' : '') + '더 한 운동 ' + XD[k].length + '개' : '') + '</small></h3>' +
-        (fs.length ? '<div class="flist">' + fs.map(formCard).join("") + '</div>' : '') + xdBlock(k) + '</div>';
+    /* 2026-12-17 트레이너 "최근 것 2개까지만 보이고 그전 건 못 봐 — 클릭해서 볼 수 있게 목록" → 날짜마다 접는 칸(details).
+       맨 위 날짜만 펼치고, 나머지는 한 줄(날짜 · 종목 이름들)로 접어 둠 → 누르면 펼침. 펼친 날짜는 sessionStorage 에 기억(복습지 보고 돌아와도 그대로) */
+    var openK = []; try { openK = JSON.parse(sessionStorage.getItem(FOPEN_K) || "null"); } catch (e) {}
+    if (!Array.isArray(openK)) openK = order.slice(0, 1);
+    return top + (order.length > 2 ? '<div class="fdnav"><span>날짜 바로가기</span>' + order.map(function (k) {
+      return '<button type="button" data-fdgo="' + esc(k) + '">' + esc(dayLabel(k).replace(/\s*\(.*\)/, "")) + '</button>';
+    }).join("") + '</div>' : '') + order.map(function (k) {
+      var fs = G[k], names = fs.map(function (f) { return f.exercise; }).concat((XD[k] || []).map(function (x) { return x.n; }));
+      return '<details class="fday" data-fd="' + esc(k) + '" id="fd-' + esc(k) + '"' + (openK.indexOf(k) >= 0 ? ' open' : '') + '><summary><h3>' + esc(dayLabel(k)) + '<small>' + (fs.length ? '복습지 ' + fs.length + '개' : '') + ((XD[k] || []).length ? (fs.length ? ' · ' : '') + '더 한 운동 ' + XD[k].length + '개' : '') + '</small><i class="fdarr" aria-hidden="true">›</i></h3>' +
+        '<p class="fdnames">' + esc(names.join(" · ")) + '</p></summary>' +
+        (fs.length ? '<div class="flist">' + fs.map(formCard).join("") + '</div>' : '') + xdBlock(k) + '</details>';
     }).join("");
   }
   function xdSave(k, arr, sh, ok) {
@@ -2905,6 +2913,14 @@
     return h + '</section>' + remember();
   }
   function setupForms() {
+    function saveOpen() { try { sessionStorage.setItem(FOPEN_K, JSON.stringify([].map.call(view.querySelectorAll("details.fday[open]"), function (d) { return d.getAttribute("data-fd"); }))); } catch (e) {} }
+    [].forEach.call(view.querySelectorAll("details.fday"), function (d) { d.addEventListener("toggle", function () { if (!d._q) saveOpen(); }); });
+    [].forEach.call(view.querySelectorAll("[data-fdgo]"), function (b) {
+      b.addEventListener("click", function () {
+        var d = view.querySelector('details.fday[data-fd="' + b.getAttribute("data-fdgo") + '"]'); if (!d) return;
+        d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     var bar = view.querySelector(".fcat"), list = view.querySelector(".flist");
     if (!bar || !list) return;
     var cards = view.querySelectorAll(".flist .card-link");
@@ -2915,6 +2931,7 @@
       Array.prototype.forEach.call(cards, function (a) { a.hidden = !!c && (" " + a.getAttribute("data-cat") + " ").indexOf(" " + c + " ") < 0; });
       Array.prototype.forEach.call(view.querySelectorAll(".fday"), function (g) {   /* 날짜 칸: 고른 부위 복습지가 없으면 숨김 */
         g.hidden = !!c && !g.querySelector(".flist .card-link:not([hidden])");
+        if (c && !g.hidden) { g._q = 1; g.open = true; setTimeout(function () { g._q = 0; }, 0); }   /* 부위를 고르면 그 부위 날짜는 전부 펼쳐서 */
       });
       if (save) { try { localStorage.setItem(FCAT_K, c); } catch (e) {} }
     }

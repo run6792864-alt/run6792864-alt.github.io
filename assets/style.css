@@ -2465,3 +2465,20 @@ html:not(.asmember) .viewtog { background: var(--primary); color: #fff; }
 @keyframes appPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .appbtn { animation: none; } }
 @media (max-width: 360px) { .appbtn { padding: 5px 8px; font-size: 11.5px; } }
+
+/* 2026-12-17 복습지 날짜별 접는 칸 */
+details.fday > summary { list-style: none; cursor: pointer; padding: 12px 14px; border-radius: 14px; background: var(--card, #fff); box-shadow: 0 1px 4px rgba(0,0,0,.06); margin-bottom: 10px; -webkit-tap-highlight-color: transparent; }
+details.fday > summary::-webkit-details-marker { display: none; }
+details.fday > summary h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15px; font-weight: 800; color: var(--key); }
+details.fday > summary h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); align-self: center; flex: none; }
+details.fday > summary h3 small { font-size: 12px; font-weight: 700; color: var(--faint, #8A8F99); }
+details.fday .fdarr { margin-left: auto; font-style: normal; font-size: 20px; line-height: 1; color: var(--primary); transition: transform .2s; align-self: center; }
+details.fday[open] .fdarr { transform: rotate(90deg); }
+details.fday .fdnames { margin: 4px 0 0 16px; font-size: 13px; color: var(--ink, #333); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.fday[open] .fdnames { display: none; }
+details.fday + details.fday { margin-top: 8px; }
+details.fday[open] { margin-bottom: 18px; }
+.fdnav { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; align-items: center; }
+.fdnav::-webkit-scrollbar { display: none; }
+.fdnav span { flex: none; font-size: 12px; font-weight: 700; color: var(--faint, #8A8F99); margin-right: 2px; }
+.fdnav button { flex: none; border: 1px solid var(--line, #E3E0D8); background: var(--card, #fff); border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 13px; font-weight: 700; color: var(--key); }
