@@ -75,7 +75,7 @@
     clearTimeout(syncT); syncT = setTimeout(sync, 1500);
   }
   function sync() {
-    if (!O.post) return;
+    if (!O || !O.post) return;
     /* 하루 합계 14일(mw:<주소>:kcal) + 최근 7일 끼니별 상세(mw:<주소>:kd:<날짜>, 선생님이 회원님 화면 그대로 보게) — 8일~14일 전 상세는 지움 */
     var d = {}, items = {}, t0 = new Date(), P = O.slug; t0.setHours(0, 0, 0, 0);
     for (var i = 0; i < 14; i++) {
@@ -234,19 +234,21 @@
 
   function onClick(e) {
     var t = e.target, b;
-    if ((b = t.closest("[data-add]"))) return openSheet(b.getAttribute("data-add"));
-    if ((b = t.closest("[data-del]"))) { var pr = b.getAttribute("data-del").split(":"), k = keyOf(cur); dayOf(k).meals[pr[0]].splice(+pr[1], 1); save(); return render(); }
-    if ((b = t.closest("[data-exdel]"))) { dayOf(keyOf(cur)).ex.splice(+b.getAttribute("data-exdel"), 1); save(); return render(); }
-    if ((b = t.closest("[data-tab]"))) return setTab(b.getAttribute("data-tab"));
-    if ((b = t.closest("[data-cat]"))) { curCat = b.getAttribute("data-cat"); renderCats(); return renderFoods(); }
-    if ((b = t.closest("[data-f]"))) { var id = b.getAttribute("data-f"); return openQty(allFoods().filter(function (f) { return f.id === id; })[0]); }
-    if ((b = t.closest("[data-seg]")) && t.closest("[data-v]")) {
-      var v = t.closest("[data-v]").getAttribute("data-v");
+    /* 앱 화면 쪽 data-tab 등과 안 겹치게, 칼로리 노트 안에서만 찾음 */
+    function cl(sel) { var x = t.closest(sel); return x && root.contains(x) ? x : null; }
+    if ((b = cl("[data-add]"))) return openSheet(b.getAttribute("data-add"));
+    if ((b = cl("[data-del]"))) { var pr = b.getAttribute("data-del").split(":"), k = keyOf(cur); dayOf(k).meals[pr[0]].splice(+pr[1], 1); save(); return render(); }
+    if ((b = cl("[data-exdel]"))) { dayOf(keyOf(cur)).ex.splice(+b.getAttribute("data-exdel"), 1); save(); return render(); }
+    if ((b = cl("[data-tab]"))) return setTab(b.getAttribute("data-tab"));
+    if ((b = cl("[data-cat]"))) { curCat = b.getAttribute("data-cat"); renderCats(); return renderFoods(); }
+    if ((b = cl("[data-f]"))) { var id = b.getAttribute("data-f"); return openQty(allFoods().filter(function (f) { return f.id === id; })[0]); }
+    if ((b = cl("[data-seg]")) && cl("[data-v]")) {
+      var v = cl("[data-v]").getAttribute("data-v");
       if (b.getAttribute("data-seg") === "sex") pSex = v; else pGoal = v;
       setSeg(b.getAttribute("data-seg"), v); return updCalc();
     }
     if (t.classList.contains("kc-modal")) return t.classList.remove("open");
-    b = t.closest("[data-kc]"); if (!b) return;
+    b = cl("[data-kc]"); if (!b) return;
     var a = b.getAttribute("data-kc"), dk = keyOf(cur), d = dayOf(dk);
     if (a === "prev" || a === "next") { cur.setDate(cur.getDate() + (a === "prev" ? -1 : 1)); render(); }
     else if (a === "goal") openProfile();
@@ -299,16 +301,28 @@
     /* opts: { slug, sex:"M"|"F", coach:bool, kv:창고요약|undefined, post:function(v) } */
     mount: function (el, opts) {
       if (!el) return; O = opts || {}; root = el;
+      el.classList.remove("kc-ro");
       if (O.coach) {
-        if (!O.kv) { el.innerHTML = '<div class="kc-card"><p class="kc-mut">회원님 기록을 불러오는 중이에요…</p></div>'; return; }
+        /* 2026-12-17 트레이너 "나도 써봐야 수정도 하지" → 선생님 폰: [회원님 기록 | 직접 써 보기] — 써 보기는 선생님 폰에만 저장, 회원님 기록·창고에 안 섞임 */
+        var mode = "view"; try { mode = sessionStorage.getItem("ptkcmode") || "view"; } catch (e) {}
+        var bar = '<div class="kc-seg kc-mode"><button type="button" class="kc-pill' + (mode === "view" ? " on" : "") + '" data-kcmode="view">회원님 기록 보기</button><button type="button" class="kc-pill' + (mode === "try" ? " on" : "") + '" data-kcmode="try">직접 써 보기</button></div>';
+        if (!el._km) { el._km = 1; el.addEventListener("click", function (e) { var b = e.target.closest("[data-kcmode]"); if (!b) return; try { sessionStorage.setItem("ptkcmode", b.getAttribute("data-kcmode")); } catch (er) {} window.KCAL.mount(el, opts); }); }
+        if (mode === "try") {
+          O = { slug: "coach-try", sex: opts.sex, post: null }; LS = "ptnote:coach-try:kcal"; load(); cur = new Date(); cur.setHours(0, 0, 0, 0);
+          el.innerHTML = bar + '<p class="kc-ronote">연습용이에요 · 이 폰에만 저장되고 회원님 기록에는 안 섞여요</p>' + shell(); render();
+          if (!el._kt) { el._kt = 1; el.addEventListener("click", function (e) { if (O.slug === "coach-try") onClick(e); }); }
+          $(".kc-q").addEventListener("input", renderFoods);
+          [".kc-pa", ".kc-ph", ".kc-pw", ".kc-pact", ".kc-po"].forEach(function (s) { $(s).addEventListener("input", updCalc); });
+          return;
+        }
+        if (!O.kv) { el.innerHTML = bar + '<div class="kc-card"><p class="kc-mut">회원님 기록을 불러오는 중이에요…</p></div>'; return; }
         var sum = coachLoad(O.kv);
-        if (!Object.keys(days).length) { el.innerHTML = '<div class="kc-card"><p class="kc-mut">아직 회원님이 칼로리 노트에 기록하지 않았어요.</p></div>'; return; }
-        el.innerHTML = '<p class="kc-ronote">회원님 화면 그대로 보기 · 고칠 수는 없어요' + (sum.at ? ' · 마지막 기록 ' + new Date(sum.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : '') + '</p>' + shell();
+        if (!Object.keys(days).length) { el.innerHTML = bar + '<div class="kc-card"><p class="kc-mut">아직 회원님이 칼로리 노트에 기록하지 않았어요. 회원님 화면이 궁금하면 \'직접 써 보기\'를 눌러 보세요.</p></div>'; return; }
+        el.innerHTML = bar + '<p class="kc-ronote">회원님 화면 그대로 보기 · 고칠 수는 없어요' + (sum.at ? ' · 마지막 기록 ' + new Date(sum.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : '') + '</p>' + shell();
         el.classList.add("kc-ro");
-        /* 가장 최근 기록한 날부터 */
-        var last = Object.keys(days).sort().pop(); if (last && last < keyOf(cur)) cur = new Date(last + "T00:00:00");
+        var last = Object.keys(days).sort().pop(); cur = new Date(); cur.setHours(0, 0, 0, 0); if (last && last < keyOf(cur)) cur = new Date(last + "T00:00:00");
         render();
-        if (!el._kc) { el._kc = 1; el.addEventListener("click", function (e) { var b = e.target.closest('[data-kc="prev"],[data-kc="next"]'); if (b) { cur.setDate(cur.getDate() + (b.getAttribute("data-kc") === "prev" ? -1 : 1)); render(); } }); }
+        if (!el._kc) { el._kc = 1; el.addEventListener("click", function (e) { if (O.slug === "coach-try") return; var b = e.target.closest('[data-kc="prev"],[data-kc="next"]'); if (b) { cur.setDate(cur.getDate() + (b.getAttribute("data-kc") === "prev" ? -1 : 1)); render(); } }); }
         return;
       }
       LS = "ptnote:" + O.slug + ":kcal"; load();
