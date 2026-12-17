@@ -15,6 +15,12 @@ window.MEMBER = {
     },
     {
       "date": "2026-12-17",
+      "title": "12/10 자세 복습지 4개가 올라왔어요",
+      "body": "펙덱 플라이 · 바벨 벤치 프레스 · 인클라인 프레스 머신 · 덤벨 숄더 프레스. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
+      "date": "2026-12-17",
       "title": "12/14 자세 복습지 4개가 올라왔어요",
       "body": "레그 익스텐션 · 라잉 레그컬 · 핵 스쿼트 · 힙 어브덕션. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
@@ -295,6 +301,273 @@ window.MEMBER = {
         "반동으로 벌리기",
         "패드를 툭 놓치기"
       ]
+    },
+    {
+      "id": "1210-pec-deck-fly",
+      "dir": "media/form-1210-pec-deck-fly/",
+      "date": "2026.12.10 (목)",
+      "exercise": "펙덱 플라이",
+      "exercise_en": "Pec Deck Fly",
+      "part": "가슴",
+      "targets": [
+        "대흉근(가슴 안쪽)"
+      ],
+      "benefit": "가슴 안쪽을 모아 가슴 라인을 또렷하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 팔로 크게 안아 가슴을 모은다!",
+      "good_points": [
+        {
+          "title": "35kg까지 올렸어요",
+          "desc": "20kg에서 시작해 35kg까지 올렸어요."
+        },
+        {
+          "title": "4세트 모두 12개!",
+          "desc": "48개를 빠짐없이 끝까지 채웠어요."
+        },
+        {
+          "title": "가슴으로 모았어요",
+          "desc": "팔이 아니라 가슴 힘으로 패드를 모았어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근(가슴 안쪽)",
+          "where": "대흉근(가슴 안쪽)"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근",
+      "feel_good": "가슴 가운데가 모이며 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 아프거나 등이 등받이에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 등받이에 붙이고 손잡이를 어깨 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "모으기",
+          "desc": "팔로 크게 안듯이 손잡이를 가슴 앞으로 모아요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 벌려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "팔꿈치를 살짝 굽힌 채 모으기",
+        "천천히 버티며 벌리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "등을 떼고 앞으로 숙이기",
+        "너무 뒤로 많이 벌리기"
+      ]
+    },
+    {
+      "id": "1210-barbell-bench-press",
+      "dir": "media/form-1210-barbell-bench-press/",
+      "date": "2026.12.10 (목)",
+      "exercise": "바벨 벤치 프레스",
+      "exercise_en": "Barbell Bench Press",
+      "part": "가슴",
+      "targets": [
+        "대흉근(가슴)"
+      ],
+      "benefit": "바벨로 가슴 전체를 크게 쓰며 상체 미는 힘을 키워줘요.",
+      "key_point": "날개뼈를 모으고, 가슴으로 바를 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "30kg 도전!",
+          "desc": "30kg으로 8개, 6개를 밀었어요."
+        },
+        {
+          "title": "20kg 2세트 완주",
+          "desc": "20kg으로 12개씩 두 세트를 해냈어요."
+        },
+        {
+          "title": "손 간격을 잘 잡았어요",
+          "desc": "어깨보다 넓게 잡고 가슴으로 밀었어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근(가슴)",
+          "where": "대흉근(가슴)"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근 · 상완삼두근",
+      "feel_good": "가슴이 늘어났다 꽉 조여지는 느낌",
+      "feel_stop": "어깨 앞이 찌릿하거나 허리가 많이 뜨는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "벤치에 누워 날개뼈를 모으고 바를 어깨보다 넓게 잡아 요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내리기",
+          "desc": "바를 가슴 중간 쪽으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "가슴에 힘을 주며 바를 위로 곧게 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "날개뼈를 모으고 눕기",
+        "바를 가슴 중간으로 내리기",
+        "발로 바닥을 단단히 딛기"
+      ],
+      "dont": [
+        "엉덩이를 들기",
+        "바를 가슴에 튕기기",
+        "손목이 뒤로 꺾이기"
+      ]
+    },
+    {
+      "id": "1210-incline-press-machine",
+      "dir": "media/form-1210-incline-press-machine/",
+      "date": "2026.12.10 (목)",
+      "exercise": "인클라인 프레스 머신",
+      "exercise_en": "Incline Press (Machine)",
+      "part": "가슴",
+      "targets": [
+        "대흉근 상부(윗가슴)"
+      ],
+      "benefit": "비스듬히 위로 밀어 윗가슴을 채워 가슴 라인을 또렷하게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 윗가슴으로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "30kg으로 4세트!",
+          "desc": "같은 무게로 48개를 끝까지 해냈어요."
+        },
+        {
+          "title": "윗가슴으로 밀었어요",
+          "desc": "손잡이를 위로 끝까지 밀어 윗가슴을 썼어요."
+        },
+        {
+          "title": "가슴 운동 이어가기",
+          "desc": "벤치 프레스 뒤에도 힘을 지켰어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근 상부 · 전면 삼각근",
+          "where": "대흉근 상부(윗가슴)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근",
+      "feel_good": "쇄골 아래 윗가슴이 조여지는 느낌",
+      "feel_stop": "어깨 앞쪽이 아프거나 등이 등받이에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 등받이에 붙이고 손잡이를 가슴 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "윗가슴에 힘을 주며 손잡이를 위로 밀어요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "돌아오기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "윗가슴으로 밀기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "등을 떼고 밀기",
+        "팔꿈치를 끝까지 꽝 펴기"
+      ]
+    },
+    {
+      "id": "1210-seated-dumbbell-shoulder-press",
+      "dir": "media/form-1210-seated-dumbbell-shoulder-press/",
+      "date": "2026.12.10 (목)",
+      "exercise": "덤벨 숄더 프레스",
+      "exercise_en": "Seated Dumbbell Shoulder Press",
+      "part": "어깨",
+      "targets": [
+        "삼각근(어깨 앞·옆)"
+      ],
+      "benefit": "앉아서 덤벨을 머리 위로 밀어 어깨를 둥글고 넓게 만들어줘요.",
+      "key_point": "등은 등받이에 붙이고, 덤벨을 머리 위로 곧게 민다!",
+      "good_points": [
+        {
+          "title": "8kg으로 3세트!",
+          "desc": "4kg으로 풀고 8kg으로 세 세트를 해냈어요."
+        },
+        {
+          "title": "4세트 모두 12개!",
+          "desc": "48개를 빠짐없이 끝까지 채웠어요."
+        },
+        {
+          "title": "곧게 밀었어요",
+          "desc": "덤벨을 머리 위로 곧게 밀어 올렸어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "전면 · 측면 삼각근",
+          "where": "삼각근(어깨 앞·옆)"
+        }
+      ],
+      "secondary_muscles": "상완삼두근 · 상부 승모근",
+      "feel_good": "어깨 앞과 옆이 뜨겁게 차오르는 느낌",
+      "feel_stop": "어깨 안쪽이 찌릿하거나 허리가 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이에 등을 붙이고 덤벨을 귀 옆 높이에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "덤벨을 머리 위로 곧게 밀어 올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "어깨 힘으로 버티며 귀 옆까지 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 등받이에 붙이기",
+        "손목을 곧게 세우기",
+        "천천히 버티며 내리기"
+      ],
+      "dont": [
+        "허리를 꺾어 밀기",
+        "덤벨끼리 부딪히기",
+        "너무 아래까지 툭 내리기"
+      ]
     }
   ],
   "routine": {
@@ -448,41 +721,11 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업",
-            "video": "media/rt/2026-12-10-2769.mp4",
-            "poster": "media/rt/2026-12-10-2769.jpg",
-            "vdate": "12/10 수업"
-          },
-          {
-            "name": "벤치프레스",
-            "en": "Bench Press",
-            "tip": "손목 곧게, 가슴으로 밀기",
-            "sets": [
-              [
-                12,
-                20
-              ],
-              [
-                12,
-                20
-              ],
-              [
-                8,
-                30
-              ],
-              [
-                6,
-                30
-              ]
-            ],
-            "tag": "메인",
-            "video": "media/rt/2026-12-10-2777.mp4",
-            "poster": "media/rt/2026-12-10-2777.jpg",
-            "vdate": "12/10 수업"
+            "tag": "워밍업"
           },
           {
             "name": "인클라인 프레스 머신",
-            "en": "Incline Press Machine",
+            "en": "Incline Press (Machine)",
             "tip": "날개뼈 모으고 윗가슴으로",
             "sets": [
               [
@@ -502,9 +745,7 @@ window.MEMBER = {
                 30
               ]
             ],
-            "video": "media/rt/2026-12-10-2780.mp4",
-            "poster": "media/rt/2026-12-10-2780.jpg",
-            "vdate": "12/10 수업"
+            "tag": "메인"
           },
           {
             "name": "덤벨 프레스",
@@ -669,63 +910,7 @@ window.MEMBER = {
                 30
               ]
             ],
-            "tag": "워밍업",
-            "video": "media/rt/2026-12-10-2769.mp4",
-            "poster": "media/rt/2026-12-10-2769.jpg",
-            "vdate": "12/10 수업"
-          },
-          {
-            "name": "인클라인 프레스 머신",
-            "en": "Incline Press Machine",
-            "tip": "날개뼈 모으고 윗가슴으로",
-            "sets": [
-              [
-                12,
-                30
-              ],
-              [
-                12,
-                30
-              ],
-              [
-                12,
-                30
-              ],
-              [
-                12,
-                30
-              ]
-            ],
-            "tag": "메인",
-            "video": "media/rt/2026-12-10-2780.mp4",
-            "poster": "media/rt/2026-12-10-2780.jpg",
-            "vdate": "12/10 수업"
-          },
-          {
-            "name": "벤치프레스",
-            "en": "Bench Press",
-            "tip": "손목 곧게, 가슴으로 밀기",
-            "sets": [
-              [
-                12,
-                20
-              ],
-              [
-                12,
-                20
-              ],
-              [
-                8,
-                30
-              ],
-              [
-                6,
-                30
-              ]
-            ],
-            "video": "media/rt/2026-12-10-2777.mp4",
-            "poster": "media/rt/2026-12-10-2777.jpg",
-            "vdate": "12/10 수업"
+            "tag": "워밍업"
           },
           {
             "name": "덤벨 프레스",
@@ -749,9 +934,33 @@ window.MEMBER = {
                 12
               ]
             ],
+            "tag": "메인",
             "video": "media/rt/2026-12-03-2240.mp4",
             "poster": "media/rt/2026-12-03-2240.jpg",
             "vdate": "12/3 수업"
+          },
+          {
+            "name": "인클라인 프레스 머신",
+            "en": "Incline Press (Machine)",
+            "tip": "날개뼈 모으고 윗가슴으로",
+            "sets": [
+              [
+                12,
+                30
+              ],
+              [
+                12,
+                30
+              ],
+              [
+                12,
+                30
+              ],
+              [
+                12,
+                30
+              ]
+            ]
           }
         ]
       },
@@ -789,31 +998,32 @@ window.MEMBER = {
             "vdate": "12/3 수업"
           },
           {
-            "name": "뉴텍 숄더 프레스",
-            "en": "Shoulder Press Machine",
-            "tip": "등 붙이고 귀 옆에서 위로",
+            "name": "바벨 벤치 프레스",
+            "en": "Barbell Bench Press",
+            "tip": "손목 곧게, 가슴으로 밀기",
             "sets": [
               [
-                15,
-                15
+                12,
+                20
               ],
               [
-                15,
-                15
+                12,
+                20
               ],
               [
-                15,
-                15
+                8,
+                30
+              ],
+              [
+                6,
+                30
               ]
             ],
-            "tag": "메인",
-            "video": "media/rt/2026-12-03-2246.mp4",
-            "poster": "media/rt/2026-12-03-2246.jpg",
-            "vdate": "12/3 수업"
+            "tag": "메인"
           },
           {
             "name": "덤벨 숄더 프레스",
-            "en": "Dumbbell Shoulder Press",
+            "en": "Seated Dumbbell Shoulder Press",
             "tip": "등 붙이고 귀 옆에서 위로",
             "sets": [
               [
@@ -832,10 +1042,7 @@ window.MEMBER = {
                 12,
                 8
               ]
-            ],
-            "video": "media/rt/2026-12-10-2783.mp4",
-            "poster": "media/rt/2026-12-10-2783.jpg",
-            "vdate": "12/10 수업"
+            ]
           },
           {
             "name": "사이드 레터럴 레이즈 머신",
@@ -859,6 +1066,28 @@ window.MEMBER = {
                 20
               ]
             ]
+          },
+          {
+            "name": "뉴텍 숄더 프레스",
+            "en": "Shoulder Press Machine",
+            "tip": "등 붙이고 귀 옆에서 위로",
+            "sets": [
+              [
+                15,
+                15
+              ],
+              [
+                15,
+                15
+              ],
+              [
+                15,
+                15
+              ]
+            ],
+            "video": "media/rt/2026-12-03-2246.mp4",
+            "poster": "media/rt/2026-12-03-2246.jpg",
+            "vdate": "12/3 수업"
           }
         ]
       },

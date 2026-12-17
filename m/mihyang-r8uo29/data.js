@@ -15,6 +15,12 @@ window.MEMBER = {
     },
     {
       "date": "2026-12-17",
+      "title": "12/10 자세 복습지 4개가 올라왔어요",
+      "body": "힙 어브덕션 · 핵 스쿼트 · 불가리안 스플릿 런지 · 스탠딩 레그컬. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
+      "date": "2026-12-17",
       "title": "12/16 자세 복습지 3개가 올라왔어요",
       "body": "바벨 오버헤드 프레스 · 사이드 레터럴 레이즈 머신 · 리어 펙덱 플라이. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
@@ -227,6 +233,272 @@ window.MEMBER = {
         "몸을 뒤로 젖혀 반동 쓰기",
         "손잡이를 꽉 쥐어 팔로만 당기기"
       ]
+    },
+    {
+      "id": "1210-hip-abduction",
+      "dir": "media/form-1210-hip-abduction/",
+      "date": "2026.12.10 (목)",
+      "exercise": "힙 어브덕션",
+      "exercise_en": "Hip Abduction",
+      "part": "하체",
+      "targets": [
+        "중둔근 · 소둔근(엉덩이 옆)"
+      ],
+      "benefit": "엉덩이 옆을 채워 힙 라인을 잡고, 무릎·골반을 안정시켜줘요.",
+      "key_point": "등을 기대고, 무릎을 옆으로 벌린다!",
+      "good_points": [
+        {
+          "title": "35kg까지 올렸어요",
+          "desc": "15kg에서 시작해 35kg까지 단계별로 올렸어요."
+        },
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "60개를 빠짐없이 끝까지 채웠어요."
+        },
+        {
+          "title": "등을 붙였어요",
+          "desc": "등받이에 기대 엉덩이 옆 힘으로 벌렸어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "중둔근 · 소둔근(엉덩이 옆)",
+          "where": "중둔근 · 소둔근(엉덩이 옆)"
+        }
+      ],
+      "secondary_muscles": "대둔근 상부 · 대퇴근막장근",
+      "feel_good": "엉덩이 옆쪽이 조여지는 느낌",
+      "feel_stop": "허리나 고관절 앞쪽이 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이에 등을 붙이고 무릎 바깥쪽을 패드에 대요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "벌리기",
+          "desc": "엉덩이 옆 힘으로 무릎을 옆으로 벌려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "돌아오기",
+          "desc": "힘을 유지한 채 천천히 모아요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등받이에 등 붙이기",
+        "엉덩이 옆 힘으로 벌리기",
+        "천천히 돌아오기"
+      ],
+      "dont": [
+        "상체를 앞뒤로 흔들기",
+        "반동으로 벌리기",
+        "패드를 툭 놓치기"
+      ]
+    },
+    {
+      "id": "1210-hack-squat",
+      "dir": "media/form-1210-hack-squat/",
+      "date": "2026.12.10 (목)",
+      "exercise": "핵 스쿼트",
+      "exercise_en": "Hack Squat",
+      "part": "하체",
+      "targets": [
+        "대퇴사두근 · 둔근(허벅지 · 엉덩이)"
+      ],
+      "benefit": "등을 기대고 하체에 집중해 허벅지와 엉덩이를 키워줘요.",
+      "key_point": "등은 패드에 붙이고, 발바닥 전체로 밀어 올린다!",
+      "good_points": [
+        {
+          "title": "10kg으로 3세트!",
+          "desc": "0kg으로 풀고 10kg으로 세 세트를 해냈어요."
+        },
+        {
+          "title": "4세트 모두 15개!",
+          "desc": "60개를 빠짐없이 끝까지 채웠어요."
+        },
+        {
+          "title": "등을 붙였어요",
+          "desc": "등받이에 등을 붙이고 다리로 밀었어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대퇴사두근 · 대둔근",
+          "where": "대퇴사두근 · 둔근(허벅지 · 엉덩이)"
+        }
+      ],
+      "secondary_muscles": "햄스트링 · 내전근",
+      "feel_good": "허벅지 앞과 엉덩이가 묵직하게 쓰이는 느낌",
+      "feel_stop": "무릎 앞쪽이 아프거나 허리가 패드에서 떨어지는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "패드에 등과 어깨를 붙이고 발을 어깨너비로 놓아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내려가기",
+          "desc": "무릎이 발끝 방향을 향하게 천천히 내려가요.",
+          "chip": "들숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "밀어 올리기",
+          "desc": "발바닥 전체로 밀어 올리고 엉덩이에 힘을 줘요.",
+          "chip": "날숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "등을 패드에 붙이기",
+        "무릎이 발끝 방향 보기",
+        "발바닥 전체로 밀기"
+      ],
+      "dont": [
+        "무릎이 안쪽으로 모이기",
+        "허리가 패드에서 뜨기",
+        "발뒤꿈치가 들리기"
+      ]
+    },
+    {
+      "id": "1210-bulgarian-split-squat",
+      "dir": "media/form-1210-bulgarian-split-squat/",
+      "date": "2026.12.10 (목)",
+      "exercise": "불가리안 스플릿 런지",
+      "exercise_en": "Bulgarian Split Squat",
+      "part": "하체",
+      "targets": [
+        "대둔근 · 대퇴사두근(엉덩이 · 허벅지)"
+      ],
+      "benefit": "뒷발을 올려 한 다리에 무게를 실어, 엉덩이와 허벅지를 집중해서 키우고 좌우 균형을 잡아줘요.",
+      "key_point": "뒷발은 올려 두기만, 앞다리 엉덩이로 앉았다 일어난다!",
+      "good_points": [
+        {
+          "title": "2세트 모두 12개!",
+          "desc": "한 다리씩 12개를 두 세트 끝까지 채웠어요."
+        },
+        {
+          "title": "골반을 잡았어요",
+          "desc": "손을 허리에 두고 골반이 흔들리지 않게 버텼어요."
+        },
+        {
+          "title": "앞다리로 버텼어요",
+          "desc": "앞발에 체중을 싣고 엉덩이로 올라왔어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대둔근 · 대퇴사두근",
+          "where": "대둔근 · 대퇴사두근(엉덩이 · 허벅지)"
+        }
+      ],
+      "secondary_muscles": "햄스트링 · 내전근 · 중둔근",
+      "feel_good": "앞다리 엉덩이와 허벅지가 묵직하게 쓰이는 느낌",
+      "feel_stop": "앞무릎이 찌릿하거나 허리가 꺾이는 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "뒷발등을 패드에 올리고, 앞발은 한 걸음 앞에 두고 손은 허리에.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내려가기",
+          "desc": "골반을 정면으로 두고 뒷무릎을 바닥 쪽으로 곧게 내려 요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "올라오기",
+          "desc": "앞발 뒤꿈치로 바닥을 밀며 엉덩이 힘으로 올라와요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "앞발에 체중 싣기",
+        "앞무릎이 발끝 방향 보기",
+        "앞발 뒤꿈치로 밀기"
+      ],
+      "dont": [
+        "뒷발로 밀어 올라오기",
+        "앞무릎이 안쪽으로 모이기",
+        "골반이 옆으로 돌아가기"
+      ]
+    },
+    {
+      "id": "1210-standing-leg-curl",
+      "dir": "media/form-1210-standing-leg-curl/",
+      "date": "2026.12.10 (목)",
+      "exercise": "스탠딩 레그컬",
+      "exercise_en": "Standing Leg Curl",
+      "part": "하체",
+      "targets": [
+        "햄스트링(허벅지 뒤)"
+      ],
+      "benefit": "서서 한쪽씩 허벅지 뒤쪽을 탄탄하게 만들고 좌우 힘을 맞춰줘요.",
+      "key_point": "골반은 패드에 붙이고, 발뒤꿈치를 엉덩이로 당긴다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "15kg으로 39개를 끝까지 채웠어요."
+        },
+        {
+          "title": "한쪽씩 집중했어요",
+          "desc": "서서 한 다리씩 허벅지 뒤를 썼어요."
+        },
+        {
+          "title": "하체 마무리",
+          "desc": "하체 4종목을 끝까지 해냈어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "햄스트링(허벅지 뒤)",
+          "where": "햄스트링(허벅지 뒤)"
+        }
+      ],
+      "secondary_muscles": "종아리 · 둔근",
+      "feel_good": "허벅지 뒤쪽이 조여지는 느낌",
+      "feel_stop": "무릎 뒤나 허리가 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "패드가 발목 뒤에 오게 서서 손잡이를 잡고 골반을 패드 에 붙여요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "당기기",
+          "desc": "허리를 꺾지 않고 발뒤꿈치를 엉덩이 쪽으로 당겨요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "돌아오기",
+          "desc": "햄스트링 힘으로 버티며 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "골반을 패드에 붙이기",
+        "끝까지 천천히 당기기",
+        "내릴 때 버티기"
+      ],
+      "dont": [
+        "허리를 꺾어 올리기",
+        "반동으로 당기기",
+        "한 번에 툭 내리기"
+      ]
     }
   ],
   "routine": {
@@ -273,10 +545,7 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행",
-            "video": "media/rt/2026-12-10-2718.mp4",
-            "poster": "media/rt/2026-12-10-2718.jpg",
-            "vdate": "12/10 수업"
+            "tag": "선행"
           },
           {
             "name": "핵 스쿼트",
@@ -300,14 +569,11 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인",
-            "video": "media/rt/2026-12-10-2723.mp4",
-            "poster": "media/rt/2026-12-10-2723.jpg",
-            "vdate": "12/10 수업"
+            "tag": "메인"
           },
           {
-            "name": "런지",
-            "en": "Lunge",
+            "name": "불가리안 스플릿 런지",
+            "en": "Bulgarian Split Squat",
             "tip": "앞무릎이 발끝 넘지 않게",
             "sets": [
               [
@@ -318,14 +584,11 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ],
-            "video": "media/rt/2026-12-10-2726.mp4",
-            "poster": "media/rt/2026-12-10-2726.jpg",
-            "vdate": "12/10 수업"
+            ]
           },
           {
-            "name": "라잉 레그컬",
-            "en": "Lying Leg Curl",
+            "name": "스탠딩 레그컬",
+            "en": "Standing Leg Curl",
             "tip": "골반 고정, 천천히 내리기",
             "sets": [
               [
@@ -340,10 +603,7 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ],
-            "video": "media/rt/2026-12-10-2729.mp4",
-            "poster": "media/rt/2026-12-10-2729.jpg",
-            "vdate": "12/10 수업"
+            ]
           }
         ]
       },
@@ -454,10 +714,7 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행",
-            "video": "media/rt/2026-12-10-2718.mp4",
-            "poster": "media/rt/2026-12-10-2718.jpg",
-            "vdate": "12/10 수업"
+            "tag": "선행"
           },
           {
             "name": "핵 스쿼트",
@@ -481,14 +738,11 @@ window.MEMBER = {
                 10
               ]
             ],
-            "tag": "메인",
-            "video": "media/rt/2026-12-10-2723.mp4",
-            "poster": "media/rt/2026-12-10-2723.jpg",
-            "vdate": "12/10 수업"
+            "tag": "메인"
           },
           {
-            "name": "런지",
-            "en": "Lunge",
+            "name": "불가리안 스플릿 런지",
+            "en": "Bulgarian Split Squat",
             "tip": "앞무릎이 발끝 넘지 않게",
             "sets": [
               [
@@ -499,14 +753,11 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ],
-            "video": "media/rt/2026-12-10-2726.mp4",
-            "poster": "media/rt/2026-12-10-2726.jpg",
-            "vdate": "12/10 수업"
+            ]
           },
           {
-            "name": "라잉 레그컬",
-            "en": "Lying Leg Curl",
+            "name": "스탠딩 레그컬",
+            "en": "Standing Leg Curl",
             "tip": "골반 고정, 천천히 내리기",
             "sets": [
               [
@@ -521,10 +772,7 @@ window.MEMBER = {
                 12,
                 15
               ]
-            ],
-            "video": "media/rt/2026-12-10-2729.mp4",
-            "poster": "media/rt/2026-12-10-2729.jpg",
-            "vdate": "12/10 수업"
+            ]
           }
         ]
       },
