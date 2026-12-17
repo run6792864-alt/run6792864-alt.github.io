@@ -76,17 +76,34 @@
   }
   function sync() {
     if (!O.post) return;
-    var d = {}, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    /* 하루 합계 14일(mw:<주소>:kcal) + 최근 7일 끼니별 상세(mw:<주소>:kd:<날짜>, 선생님이 회원님 화면 그대로 보게) — 8일~14일 전 상세는 지움 */
+    var d = {}, items = {}, t0 = new Date(), P = O.slug; t0.setHours(0, 0, 0, 0);
     for (var i = 0; i < 14; i++) {
       var dd = new Date(t0); dd.setDate(dd.getDate() - i); var k = keyOf(dd), x = days[k];
+      if (i >= 7) { items["mw:" + P + ":kd:" + k] = null; }
       if (!x) continue; var t = totals(x);
-      if (t.k || x.water || t.ex) d[k] = [r0(t.k), r0(t.c), r0(t.p), r0(t.f), x.water || 0, r0(t.ex)];
+      if (!(t.k || x.water || t.ex)) continue;
+      d[k] = [r0(t.k), r0(t.c), r0(t.p), r0(t.f), x.water || 0, r0(t.ex)];
+      if (i < 7) items["mw:" + P + ":kd:" + k] = pack(x);
     }
-    O.post({ g: calcTargets(profile).kcal, d: d, at: Math.floor(Date.now() / 1000) });
+    items["mw:" + P + ":kcal"] = { g: calcTargets(profile).kcal, p: profile, d: d, at: Math.floor(Date.now() / 1000) };
+    O.post(items);
   }
-
+  function pack(x) {
+    var m = {}, n = 0;
+    MEALS.forEach(function (ml) { m[ml.k] = (x.meals[ml.k] || []).map(function (it) { return [String(it.name).slice(0, 30), String(it.amt || "").slice(0, 24), r0(it.kcal), r1(it.c), r1(it.p), r1(it.f)]; }); });
+    var o = { m: m, e: (x.ex || []).map(function (e) { return [String(e.name).slice(0, 30), r0(e.kcal)]; }), w: x.water || 0 };
+    /* 창고 한 칸 4KB 안으로 */
+    while (JSON.stringify(o).length > 3800 && n < 200) { n++; var big = MEALS.map(function (ml) { return ml.k; }).sort(function (a, b) { return o.m[b].length - o.m[a].length; })[0]; if (!o.m[big].length) break; o.m[big].pop(); o.cut = 1; }
+    return o;
+  }
+  function unpack(o) {
+    var d = emptyDay(); if (!o) return d;
+    MEALS.forEach(function (ml) { d.meals[ml.k] = ((o.m || {})[ml.k] || []).map(function (a) { return { name: a[0], amt: a[1], kcal: a[2], c: a[3], p: a[4], f: a[5] }; }); });
+    d.ex = (o.e || []).map(function (a) { return { name: a[0], kcal: a[1] }; }); d.water = o.w || 0; return d;
+  }
   function calcTargets(p) {
-    if (!p) return { kcal: 2000, c: 250, p: 100, f: 56, bmr: 0, tdee: 0 };
+    if (!p) { var g0 = (O && O.coach && KG) || 2000; return { kcal: g0, c: Math.round(g0 * .5 / 4), p: Math.round(g0 * .2 / 4), f: Math.round(g0 * .3 / 9), bmr: 0, tdee: 0 }; }
     var bmr = 10 * p.w + 6.25 * p.h - 5 * p.age + (p.sex === "m" ? 5 : -161), tdee = bmr * p.act;
     var adj = { cut: -500, keep: 0, bulk: 300 }[p.goal] || 0;
     var kcal = Math.round((p.override > 0 ? p.override : Math.max(tdee + adj, p.sex === "m" ? 1500 : 1200)) / 10) * 10;
@@ -116,7 +133,7 @@
       '<h3 class="kc-h">운동 <small class="kc-exsum"></small></h3><div class="kc-card"><div class="kc-exl"></div><div class="kc-exrow"><input class="kc-exn" placeholder="예: 러닝 30분"><input class="kc-exk" type="number" inputmode="numeric" placeholder="kcal"><button type="button" data-kc="exadd">추가</button></div></div>' +
       '<h3 class="kc-h">물 <small class="kc-wt"></small></h3><div class="kc-card kc-c"><div class="kc-cups"></div><div class="kc-wctl"><button type="button" class="kc-pill" data-kc="wm">− 250ml</button><button type="button" class="kc-pill on" data-kc="wp">+ 250ml</button></div></div>' +
       '<h3 class="kc-h">최근 7일</h3><div class="kc-card"><div class="kc-week"></div><p class="kc-mut kc-avg"></p></div>' +
-      '<p class="kc-mut kc-foot">기록은 이 폰에 저장되고, 하루 합계는 선생님도 볼 수 있어요.</p>' +
+      '<p class="kc-mut kc-foot">기록은 이 폰에 저장되고, 선생님도 최근 기록을 볼 수 있어요.</p>' +
       sheetHtml() + qtyHtml() + profHtml() + '<div class="kc-toast"></div>';
   }
   function sheetHtml() {
@@ -268,20 +285,32 @@
     }
   }
 
-  /* ---------- 선생님 보기: 창고 요약만 ---------- */
-  function coachView(v) {
-    if (!v || !v.d || !Object.keys(v.d).length) return '<div class="kc-card"><p class="kc-mut">아직 회원님이 칼로리 노트에 기록하지 않았어요.</p></div>';
-    var ks = Object.keys(v.d).sort().reverse().slice(0, 14), g = v.g || 0;
-    return '<div class="kc-card kc-cv"><p class="kc-mut">회원님 폰에 기록된 하루 합계예요 (최근 14일) · 목표 ' + fmt(g) + ' kcal</p><table><thead><tr><th>날짜</th><th>칼로리</th><th>탄·단·지 (g)</th><th>물</th><th>운동</th></tr></thead><tbody>' +
-      ks.map(function (k) { var x = v.d[k], dt = new Date(k + "T00:00:00"); return '<tr><td>' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' (' + WD[dt.getDay()] + ')</td><td class="' + (g && x[0] > g ? "over" : "") + '"><b>' + fmt(x[0]) + '</b></td><td>' + x[1] + '·' + x[2] + '·' + x[3] + '</td><td>' + (x[4] ? (x[4] / 1000).toFixed(1) + "L" : "-") + '</td><td>' + (x[5] ? fmt(x[5]) : "-") + '</td></tr>'; }).join("") +
-      '</tbody></table>' + (v.at ? '<p class="kc-mut">마지막 기록 ' + new Date(v.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) + '</p>' : '') + '</div>';
+  /* ---------- 선생님 보기 (2026-12-17 "회원들 식단 화면 나도 보이게"): 회원님 화면을 그대로, 보기 전용 ----------
+     최근 7일은 끼니별 상세(mw:<주소>:kd:<날짜>), 그 전 7일은 하루 합계만(mw:<주소>:kcal) */
+  function coachLoad(kv) {
+    kv = kv || {}; var sum = kv["mw:" + O.slug + ":kcal"] || {}; days = {}; myFoods = [];
+    profile = sum.p || null; KG = sum.g || 0;
+    Object.keys(sum.d || {}).forEach(function (k) { var a = sum.d[k], x = emptyDay(); x.meals.b = [{ name: "하루 합계 (끼니별 기록은 최근 7일만 보여요)", amt: "", kcal: a[0], c: a[1], p: a[2], f: a[3] }]; x.water = a[4] || 0; if (a[5]) x.ex = [{ name: "운동", kcal: a[5] }]; days[k] = x; });
+    Object.keys(kv).forEach(function (k) { var mm = k.match(/:kd:(\d{4}-\d\d-\d\d)$/); if (mm && k.indexOf("mw:" + O.slug + ":") === 0 && kv[k]) days[mm[1]] = unpack(kv[k]); });
+    return sum;
   }
-
+  var KG = 0;
   window.KCAL = {
     /* opts: { slug, sex:"M"|"F", coach:bool, kv:창고요약|undefined, post:function(v) } */
     mount: function (el, opts) {
       if (!el) return; O = opts || {}; root = el;
-      if (O.coach) { el.innerHTML = coachView(O.kv); return; }
+      if (O.coach) {
+        if (!O.kv) { el.innerHTML = '<div class="kc-card"><p class="kc-mut">회원님 기록을 불러오는 중이에요…</p></div>'; return; }
+        var sum = coachLoad(O.kv);
+        if (!Object.keys(days).length) { el.innerHTML = '<div class="kc-card"><p class="kc-mut">아직 회원님이 칼로리 노트에 기록하지 않았어요.</p></div>'; return; }
+        el.innerHTML = '<p class="kc-ronote">회원님 화면 그대로 보기 · 고칠 수는 없어요' + (sum.at ? ' · 마지막 기록 ' + new Date(sum.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : '') + '</p>' + shell();
+        el.classList.add("kc-ro");
+        /* 가장 최근 기록한 날부터 */
+        var last = Object.keys(days).sort().pop(); if (last && last < keyOf(cur)) cur = new Date(last + "T00:00:00");
+        render();
+        if (!el._kc) { el._kc = 1; el.addEventListener("click", function (e) { var b = e.target.closest('[data-kc="prev"],[data-kc="next"]'); if (b) { cur.setDate(cur.getDate() + (b.getAttribute("data-kc") === "prev" ? -1 : 1)); render(); } }); }
+        return;
+      }
       LS = "ptnote:" + O.slug + ":kcal"; load();
       el.innerHTML = shell(); render();
       el.addEventListener("click", onClick);

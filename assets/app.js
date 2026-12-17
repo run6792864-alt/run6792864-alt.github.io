@@ -3344,14 +3344,14 @@
   var KC_KV;
   function kcalSection() {
     if (DEMO) return "";
-    return '<section id="kcal">' + head("", "칼로리 노트", COACH_MODE ? "회원님이 기록한 하루 합계" : "먹은 음식을 기록하면 칼로리를 계산해 줘요") + '<div id="kcalBox"></div></section>';
+    return '<section id="kcal">' + head("", "칼로리 노트", COACH_MODE ? "회원님이 기록한 식단" : "먹은 음식을 기록하면 칼로리를 계산해 줘요") + '<div id="kcalBox"></div></section>';
   }
-  function kcalServer(kv) { KC_KV = kv && kv["mw:" + SLUG + ":kcal"]; if (COACH_MODE && document.getElementById("kcalBox")) setupKcal(); }
+  function kcalServer(kv) { KC_KV = kv || {}; if (COACH_MODE && document.getElementById("kcalBox")) setupKcal(); }
   function setupKcal() {
     var el = document.getElementById("kcalBox"); if (!el) return;
     function go() {
       window.KCAL.mount(el, { slug: SLUG, sex: M.sex, coach: COACH_MODE, kv: KC_KV,
-        post: ATT_API ? function (v) { if (JSON.stringify(v).length < 3900) rtPost({ a: "kv_set", k: "mw:" + SLUG + ":kcal", v: v }).catch(function () {}); } : null });
+        post: ATT_API ? function (items) { rtPost({ a: "kv_set", items: items }).catch(function () {}); } : null });
     }
     if (window.KCAL) return go();
     var sc = document.createElement("script"); sc.src = BASE + "kcal.js?v=" + ((SCRIPT && (SCRIPT.src.match(/\?v=([^&]+)/) || [])[1]) || "1"); sc.onload = go; document.head.appendChild(sc);

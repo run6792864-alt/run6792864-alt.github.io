@@ -2595,3 +2595,5 @@ details.fday[open] { margin-bottom: 18px; }
 .kc-cv th { text-align: left; font-size: 12px; color: var(--faint); font-weight: 700; padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .kc-cv td { padding: 8px 4px; border-bottom: 1px dashed var(--line); }
 .kc-cv td.over b { color: var(--bad); }
+.kc-ronote { font-size: 13px; font-weight: 700; color: var(--sub); background: var(--tint); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.kc-ro .kc-plus, .kc-ro .kc-del, .kc-ro .kc-exrow, .kc-ro .kc-wctl, .kc-ro .kc-goal, .kc-ro .kc-foot { display: none !important; }
