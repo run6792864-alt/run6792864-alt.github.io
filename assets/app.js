@@ -4447,6 +4447,8 @@
     var a = document.createElement("a"); a.className = "appbtn"; a.href = "#app";
     a.innerHTML = '<span aria-hidden="true">📲</span>앱 설치';
     a.addEventListener("click", function (e) {
+      /* 2026-12-18 트레이너 "카톡에서 바로 앱설치" — 카톡 안에서는 설치가 막혀 있어서 누르는 순간 바깥 브라우저(크롬·삼성인터넷·사파리)의 설치 안내(#app)로 바로 넘김 */
+      if (E.kakao) { e.preventDefault(); location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(instUrl() + "#app"); return; }
       if (!INST_EVT) return;
       e.preventDefault(); INST_EVT.prompt();
       (INST_EVT.userChoice || Promise.resolve({})).then(function (c) { if (c && c.outcome === "accepted") { a.remove(); attToast("PT노트 앱이 설치됐어요!"); } });
@@ -4523,7 +4525,7 @@
       return h + remember();
     }
     if (E.inapp) {
-      var ext = E.kakao ? "kakaotalk://web/openExternal?url=" + encodeURIComponent(instUrl()) :
+      var ext = E.kakao ? "kakaotalk://web/openExternal?url=" + encodeURIComponent(instUrl() + "#app") :
         (E.and ? "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end" : "");
       h += '<section class="ins-warn">' + head("", "먼저 " + (E.ios ? "사파리" : "크롬") + "로 열어 주세요", (E.kakao ? "카톡" : "앱") + " 안에서는 홈 화면에 추가가 안 돼요") +
         (ext ? '<a class="btn fill ins-ext" href="' + esc(ext) + '">' + IN_SV.ext + (E.ios ? '사파리로 열기' : '크롬으로 열기') + '</a>' : '') +
