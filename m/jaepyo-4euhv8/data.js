@@ -8,6 +8,12 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026-12-18",
+      "title": "12/18 자세 복습지 4개가 올라왔어요",
+      "body": "펙덱 플라이 · 시티드 딥스 머신 · 케이블 오버헤드 트라이셉스 익스텐션 · 이지바 컬. 복습지에서 자세를 다시 확인해 보세요!",
+      "link": "#forms"
+    },
+    {
       "date": "2026-12-17",
       "title": "지난 수업 자세 복습지 4개가 올라왔어요",
       "body": "12/3 수업 내용이에요. 복습지 목록에서 날짜를 눌러 보세요!",
@@ -39,6 +45,272 @@ window.MEMBER = {
   ],
   "next_class": null,
   "forms": [
+    {
+      "id": "1218-pec-deck-fly",
+      "dir": "media/form-1218-pec-deck-fly/",
+      "date": "2026.12.18 (금)",
+      "exercise": "펙덱 플라이",
+      "exercise_en": "Pec Deck Fly",
+      "part": "가슴",
+      "targets": [
+        "대흉근(가슴 안쪽)"
+      ],
+      "benefit": "가슴을 안쪽으로 꽉 모아 가슴 가운데 라인을 또렷하게 만들어줘요.",
+      "key_point": "가슴을 내밀고, 팔꿈치끼리 모은다는 느낌으로 가운데로 모은다!",
+      "good_points": [
+        {
+          "title": "3세트 완주!",
+          "desc": "10kg에서 30kg까지 올리며 총 36개를 채웠어요."
+        },
+        {
+          "title": "가운데까지 모았어요",
+          "desc": "손잡이를 가슴 앞까지 끝까지 모았어요."
+        },
+        {
+          "title": "등을 붙이고 했어요",
+          "desc": "등받이에 기대 가슴으로만 모았어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "대흉근",
+          "where": "대흉근(가슴 안쪽)"
+        }
+      ],
+      "secondary_muscles": "전면 삼각근",
+      "feel_good": "가슴 가운데가 꽉 조여지는 느낌",
+      "feel_stop": "어깨 앞이 찝히거나 팔만 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등받이에 등을 붙이고 손잡이를 가슴 높이로 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "모으기",
+          "desc": "가슴을 내밀고 팔을 가운데로 모아요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "벌리기",
+          "desc": "가슴이 늘어나는 느낌으로 천천히 벌려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "가슴을 내밀고 하기",
+        "팔꿈치 각도 고정하기",
+        "천천히 버티며 벌리기"
+      ],
+      "dont": [
+        "어깨를 앞으로 말기",
+        "너무 뒤로 벌려 어깨 무리하기",
+        "반동으로 탁 모으기"
+      ]
+    },
+    {
+      "id": "1218-seated-dip-machine",
+      "dir": "media/form-1218-seated-dip-machine/",
+      "date": "2026.12.18 (금)",
+      "exercise": "시티드 딥스 머신",
+      "exercise_en": "Seated Dip Machine",
+      "part": "기타",
+      "targets": [
+        "팔 뒤(삼두근)"
+      ],
+      "benefit": "앉아서 손잡이를 아래로 밀어, 어깨 부담 없이 팔 뒤와 가슴 아래를 단단하게 만들어줘요.",
+      "key_point": "팔꿈치를 뒤로 고정하고, 팔을 끝까지 펴서 민다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "10kg에서 15kg까지 올리며 총 48개를 채웠어요."
+        },
+        {
+          "title": "팔꿈치를 고정했어요",
+          "desc": "팔꿈치가 벌어지지 않게 몸 옆에 붙이고 밀었어요."
+        },
+        {
+          "title": "끝까지 폈어요",
+          "desc": "매번 팔을 끝까지 펴서 팔 뒤를 꽉 조였어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "삼두근",
+          "where": "팔 뒤(삼두근)"
+        }
+      ],
+      "secondary_muscles": "대흉근 하부 · 전면 삼각근",
+      "feel_good": "팔 뒤쪽이 뻐근하게 차는 느낌",
+      "feel_stop": "어깨 앞이 찝히거나 팔꿈치가 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "등을 곧게 세우고 앉아 손잡이를 옆구리 옆에서 잡아요.",
+          "chip": "들숨 · 편하게",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "밀기",
+          "desc": "팔꿈치를 뒤로 고정한 채 손잡이를 아래로 끝까지 밀어요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "올라오기",
+          "desc": "팔 뒤가 늘어나는 느낌으로 천천히 올라와요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "가슴을 펴고 앉기",
+        "팔꿈치는 몸 옆에",
+        "끝까지 펴기"
+      ],
+      "dont": [
+        "어깨를 으쓱 올리기",
+        "상체를 숙여 밀기",
+        "반동 쓰기"
+      ]
+    },
+    {
+      "id": "1218-cable-overhead-triceps-extension",
+      "dir": "media/form-1218-cable-overhead-triceps-extension/",
+      "date": "2026.12.18 (금)",
+      "exercise": "케이블 오버헤드 트라이셉스 익스텐션",
+      "exercise_en": "Cable Overhead Triceps Extension",
+      "part": "어깨",
+      "targets": [
+        "팔 뒤(삼두근 긴 갈래)"
+      ],
+      "benefit": "머리 위에서 팔을 펴서, 팔 뒤의 가장 긴 근육까지 길게 늘였다 조여줘요.",
+      "key_point": "팔꿈치를 머리 옆에 고정하고, 손만 위로 쭉 편다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "15kg에서 30kg까지 올리며 총 48개를 채웠어요."
+        },
+        {
+          "title": "팔꿈치를 고정했어요",
+          "desc": "무게가 올라가도 팔꿈치가 흔들리지 않았어요."
+        },
+        {
+          "title": "길게 늘였어요",
+          "desc": "머리 뒤까지 충분히 내려서 팔 뒤를 길게 썼어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "삼두근 (긴 갈래)",
+          "where": "팔 뒤(삼두근 긴 갈래)"
+        }
+      ],
+      "secondary_muscles": "전완근 · 코어",
+      "feel_good": "팔 뒤가 길게 늘어났다가 꽉 조이는 느낌",
+      "feel_stop": "어깨나 팔꿈치가 찌릿한 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "케이블을 등지고 앉아 로프를 머리 뒤로 잡고 팔꿈치를 앞으로 향하게 해요.",
+          "chip": "들숨 · 배에 힘",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "펴기",
+          "desc": "팔꿈치를 고정한 채 손을 머리 위로 쭉 펴요.",
+          "chip": "날숨",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "내리기",
+          "desc": "팔 뒤가 늘어나는 느낌으로 머리 뒤로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step1.jpg"
+        }
+      ],
+      "do": [
+        "팔꿈치를 머리 옆에 고정",
+        "끝까지 펴기",
+        "천천히 내리기"
+      ],
+      "dont": [
+        "팔꿈치가 옆으로 벌어지기",
+        "허리를 젖히기",
+        "반동으로 던지기"
+      ]
+    },
+    {
+      "id": "1218-ez-bar-curl",
+      "dir": "media/form-1218-ez-bar-curl/",
+      "date": "2026.12.18 (금)",
+      "exercise": "이지바 컬",
+      "exercise_en": "EZ Bar Curl",
+      "part": "팔",
+      "targets": [
+        "팔 앞(이두근)"
+      ],
+      "benefit": "손목이 편한 굽은 바로 이두근을 집중해서 키워줘요.",
+      "key_point": "팔꿈치를 옆구리에 고정하고, 손만 들어 올린다!",
+      "good_points": [
+        {
+          "title": "4세트 완주!",
+          "desc": "10kg으로 총 48개를 채웠어요."
+        },
+        {
+          "title": "몸을 고정했어요",
+          "desc": "상체 반동 없이 팔 힘으로만 올렸어요."
+        },
+        {
+          "title": "천천히 내렸어요",
+          "desc": "내릴 때도 버티며 이두근을 끝까지 썼어요."
+        }
+      ],
+      "primary_muscles": [
+        {
+          "name": "이두근",
+          "where": "팔 앞(이두근)"
+        }
+      ],
+      "secondary_muscles": "상완근 · 전완근",
+      "feel_good": "팔 앞이 꽉 차오르는 느낌",
+      "feel_stop": "손목이나 팔꿈치 안쪽이 아픈 느낌",
+      "steps": [
+        {
+          "title": "준비",
+          "desc": "어깨너비로 서서 이지바를 손바닥이 앞을 보게 잡아요.",
+          "chip": "들숨 · 배에 힘",
+          "media": "step1.jpg"
+        },
+        {
+          "title": "올리기",
+          "desc": "팔꿈치를 고정한 채 바를 가슴 쪽으로 감아올려요.",
+          "chip": "날숨",
+          "media": "step2.svg",
+          "loop": true
+        },
+        {
+          "title": "내리기",
+          "desc": "팔 앞이 늘어나는 느낌으로 천천히 내려요.",
+          "chip": "들숨",
+          "media": "step3.svg"
+        }
+      ],
+      "do": [
+        "팔꿈치를 옆구리에 고정",
+        "천천히 내리기",
+        "몸통 고정하기"
+      ],
+      "dont": [
+        "상체를 젖혀 반동 쓰기",
+        "팔꿈치가 앞으로 나오기",
+        "손목 꺾기"
+      ]
+    },
     {
       "id": "1214-leg-extension",
       "dir": "media/form-1214-leg-extension/",
