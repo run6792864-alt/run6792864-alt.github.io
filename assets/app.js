@@ -4449,6 +4449,8 @@
     a.addEventListener("click", function (e) {
       /* 2026-12-18 트레이너 "카톡에서 바로 앱설치" — 카톡 안에서는 설치가 막혀 있어서 누르는 순간 바깥 브라우저(크롬·삼성인터넷·사파리)의 설치 안내(#app)로 바로 넘김 */
       if (E.kakao) { e.preventDefault(); location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(instUrl() + "#app"); return; }
+      /* 2026-12-18 "선생님 폰에서도 설치까지" — 쌤 앱 안(설치 창이 안 뜸)이면 크롬으로 이 회원 노트를 열어서 거기서 설치 (쌤 앱 scope를 /coach-vpcbuw/ 로 줄여서 회원 노트는 따로 설치 가능) */
+      if (E.preview && !INST_EVT && E.and && !E.ios) { e.preventDefault(); location.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(instUrl() + "#app") + ";end"; return; }
       if (!INST_EVT) return;
       e.preventDefault(); INST_EVT.prompt();
       (INST_EVT.userChoice || Promise.resolve({})).then(function (c) { if (c && c.outcome === "accepted") { a.remove(); attToast("PT노트 앱이 설치됐어요!"); } });
