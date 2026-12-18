@@ -4442,7 +4442,7 @@
   /* 2026-12-17 트레이너 "홈화면 추가 버튼" — 위 막대에 늘 보이는 "📲 앱 설치" (홈 화면 앱으로 열었으면 안 보임). 안드로이드 크롬은 바로 설치 창, 나머지는 #app 안내 */
   (function () {
     var E = instEnv();
-    if (E.standalone || !E.mobile || DEMO || (COACH_MODE && !AS_MEMBER) || window.self !== window.top) return;
+    if (E.standalone || !E.mobile || DEMO || (COACH_MODE && !AS_MEMBER) || (window.self !== window.top && !E.preview)) return;
     var r = document.querySelector(".bar-r"); if (!r) return;
     var a = document.createElement("a"); a.className = "appbtn"; a.href = "#app";
     a.innerHTML = '<span aria-hidden="true">📲</span>앱 설치';
@@ -4464,6 +4464,8 @@
     var inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
     var sam = /SamsungBrowser/i.test(ua);
     var standalone = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true);
+    /* 2026-12-18 트레이너 "나도 회원들 보는 앱설치 버튼 보이게" — 선생님 폰 '회원 화면'이면 쌤 앱 안이어도 회원님이 브라우저로 볼 때처럼(설치 버튼·안내) 보여 줌 */
+    if (COACH_MODE && AS_MEMBER && !DEMO) return { ios: ios, and: and || !ios, kakao: false, inapp: false, sam: sam, standalone: false, mobile: true, preview: true };
     return { ios: ios, and: and, kakao: kakao, inapp: inapp, sam: sam, standalone: standalone, mobile: ios || and };
   }
   function instIcon() { return BASE + "icon-" + (THEME === "F" ? "f" : "m") + "-192.png"; }
