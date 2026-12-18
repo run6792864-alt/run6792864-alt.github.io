@@ -118,7 +118,7 @@ window.MEMBER = {
       "date": "2026.12.18 (금)",
       "exercise": "시티드 딥스 머신",
       "exercise_en": "Seated Dip Machine",
-      "part": "기타",
+      "part": "팔",
       "targets": [
         "팔 뒤(삼두근)"
       ],
@@ -184,7 +184,7 @@ window.MEMBER = {
       "date": "2026.12.18 (금)",
       "exercise": "케이블 오버헤드 트라이셉스 익스텐션",
       "exercise_en": "Cable Overhead Triceps Extension",
-      "part": "어깨",
+      "part": "팔",
       "targets": [
         "팔 뒤(삼두근 긴 갈래)"
       ],
