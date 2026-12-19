@@ -2610,3 +2610,30 @@ details.fday[open] { margin-bottom: 18px; }
 .ctodo-i span { flex: 1; }
 .ctodo-i small { font-size: 11px; color: #bbb; font-weight: 600; }
 .ctodo-i button { border: 1px solid #C9A24A; background: none; color: #C9A24A; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 800; }
+
+/* 2026-12-19 무게 성장 그래프 */
+.gr-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.gr-chips::-webkit-scrollbar { display: none; }
+.gr-chips button { flex: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; }
+.gr-chips button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.gr-box { padding: 14px; }
+.gr-top { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+.gr-top b { font-size: 16px; font-weight: 900; }
+.gr-top span { font-size: 13px; color: var(--sub); }
+.gr-top strong { color: var(--ink); font-size: 15px; }
+.gr-top em { font-style: normal; font-weight: 800; color: var(--faint); }
+.gr-top em.up { color: #1E9E5A; }
+.gr-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.gr-line { fill: none; stroke: var(--key); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-sex="F"] .gr-line { stroke: var(--primary); }
+.gr-area { fill: var(--key); opacity: .08; }
+:root[data-sex="F"] .gr-area { fill: var(--primary); }
+.gr-dot { fill: #fff; stroke: var(--key); stroke-width: 2.5; }
+:root[data-sex="F"] .gr-dot { stroke: var(--primary); }
+.gr-dot.on { fill: #C9A24A; stroke: #C9A24A; }
+.gr-v { font-size: 11px; font-weight: 800; fill: var(--sub); text-anchor: middle; }
+.gr-v.on { fill: var(--ink); font-size: 13px; }
+.gr-d { font-size: 10px; fill: var(--faint); text-anchor: middle; }
+.gr-list { margin-top: 8px; border-top: 1px dashed var(--line); }
+.gr-list a { display: flex; gap: 10px; padding: 8px 2px; font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line); }
+.gr-list a span { width: 40px; color: var(--faint); font-weight: 700; flex: none; }
