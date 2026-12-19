@@ -1773,5 +1773,11 @@ window.MEMBER = {
       }
     ]
   },
-  "diet": null
+  "diet": null,
+  "coach_todo": [
+    {
+      "date": "2026-12-19",
+      "text": "종아리 테라피 하기"
+    }
+  ]
 };

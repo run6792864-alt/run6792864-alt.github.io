@@ -2675,9 +2675,24 @@
     if (window.PTMemo) return go();
     var sc = document.createElement("script"); sc.src = BASE + "memo.js"; sc.onload = go; document.head.appendChild(sc);
   }
+  /* 2026-12-19 트레이너 "강석진님 종아리 테라피 — 다음 시간에 해야 함, 내가 봐야 함": data.js coach_todo [{date, text}]
+     선생님 폰(COACH_MODE)에서만 홈 맨 위 금색 띠, 회원님 폰·PT 안내서에선 안 보임. ✓ 누르면 그 폰에서 숨김(localStorage ptnote:<주소>:todo) */
+  function coachTodo() {
+    if (!(COACH_MODE && !DEMO) || !(M.coach_todo || []).length) return "";
+    var done = {}; try { done = JSON.parse(localStorage.getItem("ptnote:" + SLUG + ":todo") || "{}"); } catch (e) {}
+    var L = M.coach_todo.filter(function (t) { return !done[t.date + "|" + t.text]; });
+    if (!L.length) return "";
+    return '<div class="ctodo"><b>선생님만 보여요 · 다음 수업 때</b>' + L.map(function (t) { var k = t.date + "|" + t.text; return '<div class="ctodo-i"><span>' + esc(t.text) + (t.date ? ' <small>' + esc(t.date.slice(5).replace("-", "/")) + ' 메모</small>' : '') + '</span><button type="button" data-todo="' + esc(k) + '">✓ 했어요</button></div>'; }).join("") + '</div>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-todo]"); if (!b) return;
+    var done = {}; try { done = JSON.parse(localStorage.getItem("ptnote:" + SLUG + ":todo") || "{}"); } catch (er) {}
+    done[b.getAttribute("data-todo")] = 1; try { localStorage.setItem("ptnote:" + SLUG + ":todo", JSON.stringify(done)); } catch (er) {}
+    var it = b.closest(".ctodo-i"), box = b.closest(".ctodo"); if (it) it.remove(); if (box && !box.querySelector(".ctodo-i")) box.remove();
+  });
   function renderHome() {
     var k = todayKey(), d = dayByKey(k), now = new Date();
-    var h = '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
+    var h = coachTodo() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
     h += attCheckStrip();
     h += todayHero(k, d);
     h += homeWidgets();

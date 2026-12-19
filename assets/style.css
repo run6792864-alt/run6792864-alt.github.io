@@ -2602,3 +2602,11 @@ details.fday[open] { margin-bottom: 18px; }
 /* 2026-12-17 공지 사진 */
 .notice .nimgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0 2px; }
 .notice .nimgs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; }
+
+/* 2026-12-19 선생님만 보는 다음 수업 할 일 (data.js coach_todo) */
+.ctodo { background: #1A1A1A; color: #fff; border: 1.5px solid #C9A24A; border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; }
+.ctodo > b { display: block; font-size: 12px; color: #C9A24A; margin-bottom: 4px; }
+.ctodo-i { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 15px; font-weight: 700; }
+.ctodo-i span { flex: 1; }
+.ctodo-i small { font-size: 11px; color: #bbb; font-weight: 600; }
+.ctodo-i button { border: 1px solid #C9A24A; background: none; color: #C9A24A; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 800; }
