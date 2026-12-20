@@ -8,6 +8,12 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026-12-21",
+      "title": "12/21 이번 주 운동 루틴이 올라왔어요",
+      "body": "월 하체 · 화 등 · 수 하체 · 목 가슴 · 금 어깨 — 수업에서 배운 종목으로 짰어요. 루틴 탭에서 오늘 할 운동을 확인하세요!",
+      "link": "#routine"
+    },
+    {
       "date": "2026-12-17",
       "title": "지난 수업 자세 복습지 11개가 올라왔어요",
       "body": "11/30 · 12/7 수업 내용이에요. 복습지 목록에서 날짜를 눌러 보세요!",
@@ -1108,8 +1114,8 @@ window.MEMBER = {
     }
   ],
   "routine": {
-    "version": "v1",
-    "updated": "2026. 12. 17",
+    "version": "v2",
+    "updated": "2026. 12. 21",
     "title": "주 5회 · 수업 종목으로",
     "plan": [
       "월 하체 · 화 등 · 수 하체 · 목 가슴 · 금 어깨",
@@ -1155,10 +1161,7 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행",
-            "video": "media/rt/2026-11-30-1619.mp4",
-            "poster": "media/rt/2026-11-30-1619.jpg",
-            "vdate": "11/30 수업"
+            "tag": "선행"
           },
           {
             "name": "바벨 스쿼트",
@@ -1182,10 +1185,7 @@ window.MEMBER = {
                 40
               ]
             ],
-            "tag": "메인",
-            "video": "media/rt/2026-11-30-1622.mp4",
-            "poster": "media/rt/2026-11-30-1622.jpg",
-            "vdate": "11/30 수업"
+            "tag": "메인"
           },
           {
             "name": "런지",
@@ -1200,10 +1200,7 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ],
-            "video": "media/rt/2026-11-30-1637.mp4",
-            "poster": "media/rt/2026-11-30-1637.jpg",
-            "vdate": "11/30 수업"
+            ]
           },
           {
             "name": "라잉 레그컬",
@@ -1222,10 +1219,7 @@ window.MEMBER = {
                 12,
                 25
               ]
-            ],
-            "video": "media/rt/2026-11-30-1640.mp4",
-            "poster": "media/rt/2026-11-30-1640.jpg",
-            "vdate": "11/30 수업"
+            ]
           }
         ]
       },
@@ -1335,10 +1329,7 @@ window.MEMBER = {
                 35
               ]
             ],
-            "tag": "선행",
-            "video": "media/rt/2026-11-30-1619.mp4",
-            "poster": "media/rt/2026-11-30-1619.jpg",
-            "vdate": "11/30 수업"
+            "tag": "선행"
           },
           {
             "name": "바벨 스쿼트",
@@ -1362,10 +1353,7 @@ window.MEMBER = {
                 40
               ]
             ],
-            "tag": "메인",
-            "video": "media/rt/2026-11-30-1622.mp4",
-            "poster": "media/rt/2026-11-30-1622.jpg",
-            "vdate": "11/30 수업"
+            "tag": "메인"
           },
           {
             "name": "런지",
@@ -1380,10 +1368,7 @@ window.MEMBER = {
                 12,
                 null
               ]
-            ],
-            "video": "media/rt/2026-11-30-1637.mp4",
-            "poster": "media/rt/2026-11-30-1637.jpg",
-            "vdate": "11/30 수업"
+            ]
           },
           {
             "name": "라잉 레그컬",
@@ -1402,10 +1387,7 @@ window.MEMBER = {
                 12,
                 25
               ]
-            ],
-            "video": "media/rt/2026-11-30-1640.mp4",
-            "poster": "media/rt/2026-11-30-1640.jpg",
-            "vdate": "11/30 수업"
+            ]
           }
         ]
       },
@@ -1499,10 +1481,7 @@ window.MEMBER = {
                 12,
                 10
               ]
-            ],
-            "video": "media/rt/2026-12-07b-2404.mp4",
-            "poster": "media/rt/2026-12-07b-2404.jpg",
-            "vdate": "12/7 수업"
+            ]
           }
         ]
       },
@@ -1568,10 +1547,7 @@ window.MEMBER = {
                 15,
                 6.8
               ]
-            ],
-            "video": "media/rt/2026-12-07b-2390.mp4",
-            "poster": "media/rt/2026-12-07b-2390.jpg",
-            "vdate": "12/7 수업"
+            ]
           },
           {
             "name": "벤치 덤벨 리어 델트 플라이",
@@ -1590,10 +1566,7 @@ window.MEMBER = {
                 "20+20",
                 4
               ]
-            ],
-            "video": "media/rt/2026-12-07b-2398.mp4",
-            "poster": "media/rt/2026-12-07b-2398.jpg",
-            "vdate": "12/7 수업"
+            ]
           },
           {
             "name": "업라이트 로우 + 사이드 레터럴 레이즈",
@@ -1612,10 +1585,7 @@ window.MEMBER = {
                 "20+20",
                 10
               ]
-            ],
-            "video": "media/rt/2026-12-07b-2409.mp4",
-            "poster": "media/rt/2026-12-07b-2409.jpg",
-            "vdate": "12/7 수업"
+            ]
           }
         ]
       },
