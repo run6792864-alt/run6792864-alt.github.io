@@ -10,7 +10,7 @@ window.MEMBER = {
     {
       "date": "2026-12-21",
       "title": "12/21 자세 복습지 5개가 올라왔어요",
-      "body": "펙덱 플라이 · 인클라인 프레스 머신 · 뉴텍 체스트 프레스 머신 · 뉴텍 숄더 프레스 · 벤치 전면 레터럴 레이즈. 복습지에서 자세를 다시 확인해 보세요!",
+      "body": "펙덱 플라이 · 인클라인 프레스 머신 · 어드밴스 라잉 체스트 프레스 · 뉴텍 숄더 프레스 · 벤치 전면 레터럴 레이즈. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
     },
     {
@@ -230,8 +230,8 @@ window.MEMBER = {
       "id": "1221-newtech-chest-press-machine",
       "dir": "media/form-1221-newtech-chest-press-machine/",
       "date": "2026.12.21 (월)",
-      "exercise": "뉴텍 체스트 프레스 머신",
-      "exercise_en": "Newtech Chest Press Machine",
+      "exercise": "어드밴스 라잉 체스트 프레스",
+      "exercise_en": "Advance Lying Chest Press",
       "part": "가슴",
       "targets": [
         "대흉근(가슴)"
