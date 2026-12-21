@@ -2919,13 +2919,13 @@
   /* ---- 무게 성장 그래프 (2026-12-19 트레이너 "3번 해주라") ----
      복습지 forms[].sets [[횟수,kg],…] (kg 0 = 맨몸·빈 봉, "assist" = 보조 무게라 제외) 로 종목별 그날 최고 무게를 이어 그림.
      복습지 목록 맨 아래 '무게 성장' 칸(종목 칩) + 복습지 상세 01 위에 그 종목 작은 그래프. 수업 2번 이상 기록된 종목만. */
-  function grNorm(x) { return String(x || "").replace(/[\s·()]/g, ""); }
-  function grData() {
+  function wgNorm(x) { return String(x || "").replace(/[\s·()]/g, ""); }
+  function wgData() {
     var by = {};
     M.forms.forEach(function (f) {
       var ks = (f.sets || []).map(function (x) { return x[1]; }).filter(function (k) { return typeof k === "number"; });
       if (!ks.length) return;
-      var k = grNorm(f.exercise), d = formKey(f.date);
+      var k = wgNorm(f.exercise), d = formKey(f.date);
       var e = by[k] || (by[k] = { name: f.exercise, pts: {} });
       var mx = Math.max.apply(null, ks), cur = e.pts[d];
       if (!cur || mx > cur.kg) e.pts[d] = { d: d, kg: mx, sets: f.sets, id: f.id };
@@ -2935,14 +2935,14 @@
     }).filter(function (e) { return e.list.length >= 2 && e.list.some(function (p) { return p.kg > 0; }); })
       .sort(function (a, b) { return b.list.length - a.list.length || (b.list[b.list.length - 1].d > a.list[a.list.length - 1].d ? 1 : -1); });
   }
-  function grKg(k) { return k === 0 ? "맨몸" : (Math.round(k * 10) / 10) + "kg"; }
-  function grSets(sets) {
+  function wgKg(k) { return k === 0 ? "맨몸" : (Math.round(k * 10) / 10) + "kg"; }
+  function wgSets(sets) {
     var ks = sets.map(function (x) { return x[1] === "assist" ? "보조" : typeof x[1] === "number" ? (x[1] === 0 ? "0" : String(Math.round(x[1] * 10) / 10)) : "-"; });
     var rs = sets.map(function (x) { return x[0] == null ? "-" : x[0]; });
     var same = ks.every(function (k) { return k === ks[0]; }), rsame = rs.every(function (r) { return r === rs[0]; });
     return (same ? (ks[0] === "0" ? "맨몸" : ks[0] + "kg") : ks.join("·") + "kg") + " × " + (rsame ? rs[0] + "회 " + sets.length + "세트" : rs.join("·") + "회");
   }
-  function grChart(e, small) {
+  function wgChart(e, small) {
     var L = e.list, W = 340, H = small ? 120 : 170, pl = 14, pr = 14, pt = 26, pb = 28;
     var ks = L.map(function (p) { return p.kg; }), mn = Math.min.apply(null, ks), mx = Math.max.apply(null, ks);
     if (mx === mn) { mn = Math.max(0, mn - 5); mx = mx + 5; }
@@ -2952,45 +2952,45 @@
     var path = L.map(function (p, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.kg).toFixed(1); }).join(" ");
     var area = path + " L" + X(L.length - 1).toFixed(1) + " " + (H - pb) + " L" + X(0).toFixed(1) + " " + (H - pb) + " Z";
     var step = Math.ceil(L.length / 6);
-    return '<svg class="gr-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(e.name) + ' 무게 변화">' +
-      '<path d="' + area + '" class="gr-area"/><path d="' + path + '" class="gr-line"/>' +
+    return '<svg class="wg-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(e.name) + ' 무게 변화">' +
+      '<path d="' + area + '" class="wg-area"/><path d="' + path + '" class="wg-line"/>' +
       L.map(function (p, i) {
         var last = i === L.length - 1, show = last || i === 0 || (!small && i % step === 0);
-        return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.kg).toFixed(1) + '" r="' + (last ? 5 : 3.5) + '" class="gr-dot' + (last ? ' on' : '') + '"/>' +
-          (show ? '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.kg) - 9).toFixed(1) + '" class="gr-v' + (last ? ' on' : '') + '">' + grKg(p.kg) + '</text>' : '') +
-          (show || L.length <= 8 ? '<text x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" class="gr-d">' + (+p.d.slice(5, 7)) + '/' + (+p.d.slice(8, 10)) + '</text>' : '');
+        return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.kg).toFixed(1) + '" r="' + (last ? 5 : 3.5) + '" class="wg-dot' + (last ? ' on' : '') + '"/>' +
+          (show ? '<text x="' + X(i).toFixed(1) + '" y="' + (Y(p.kg) - 9).toFixed(1) + '" class="wg-v' + (last ? ' on' : '') + '">' + wgKg(p.kg) + '</text>' : '') +
+          (show || L.length <= 8 ? '<text x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" class="wg-d">' + (+p.d.slice(5, 7)) + '/' + (+p.d.slice(8, 10)) + '</text>' : '');
       }).join("") + '</svg>';
   }
-  function grHead(e) {
+  function wgHead(e) {
     var a = e.list[0].kg, b = e.list[e.list.length - 1].kg, dlt = Math.round((b - a) * 10) / 10;
-    return '<div class="gr-top"><b>' + esc(e.name) + '</b><span>' + grKg(a) + ' → <strong>' + grKg(b) + '</strong>' +
+    return '<div class="wg-top"><b>' + esc(e.name) + '</b><span>' + wgKg(a) + ' → <strong>' + wgKg(b) + '</strong>' +
       (dlt > 0 ? ' <em class="up">+' + dlt + 'kg</em>' : dlt < 0 ? ' <em>' + dlt + 'kg</em>' : ' <em>유지</em>') + ' · 수업 ' + e.list.length + '번</span></div>';
   }
-  function growthSection() {
+  function wgSection() {
     if (DEMO) return "";
-    var D = grData(); if (!D.length) return "";
-    var sel = 0; try { var sv = sessionStorage.getItem("ptgr:" + SLUG); D.forEach(function (e, i) { if (e.name === sv) sel = i; }); } catch (er) {}
-    return '<section id="growth">' + head("", "무게 성장", "수업 때 든 최고 무게를 이어 봤어요") +
-      '<div class="gr-chips">' + D.map(function (e, i) { return '<button type="button" data-gr="' + i + '"' + (i === sel ? ' class="on"' : '') + '>' + esc(e.name) + '</button>'; }).join("") + '</div>' +
-      '<div class="panel gr-box">' + grBody(D[sel]) + '</div></section>';
+    var D = wgData(); if (!D.length) return "";
+    var sel = 0; try { var sv = sessionStorage.getItem("ptwg:" + SLUG); D.forEach(function (e, i) { if (e.name === sv) sel = i; }); } catch (er) {}
+    return '<section id="wgrowth">' + head("", "무게 성장", "수업 때 든 최고 무게를 이어 봤어요") +
+      '<div class="wg-chips">' + D.map(function (e, i) { return '<button type="button" data-wg="' + i + '"' + (i === sel ? ' class="on"' : '') + '>' + esc(e.name) + '</button>'; }).join("") + '</div>' +
+      '<div class="panel wg-box">' + wgBody(D[sel]) + '</div></section>';
   }
-  function grBody(e) {
-    return grHead(e) + grChart(e) + '<div class="gr-list">' + e.list.slice().reverse().slice(0, 6).map(function (p) {
-      return '<a href="#form-' + esc(p.id) + '"><span>' + (+p.d.slice(5, 7)) + '/' + (+p.d.slice(8, 10)) + '</span>' + esc(grSets(p.sets)) + '</a>';
+  function wgBody(e) {
+    return wgHead(e) + wgChart(e) + '<div class="wg-list">' + e.list.slice().reverse().slice(0, 6).map(function (p) {
+      return '<a href="#form-' + esc(p.id) + '"><span>' + (+p.d.slice(5, 7)) + '/' + (+p.d.slice(8, 10)) + '</span>' + esc(wgSets(p.sets)) + '</a>';
     }).join("") + '</div>';
   }
-  function growthMini(f) {
+  function wgMini(f) {
     if (DEMO) return "";
-    var k = grNorm(f.exercise), e = grData().filter(function (x) { return grNorm(x.name) === k; })[0];
+    var k = wgNorm(f.exercise), e = wgData().filter(function (x) { return wgNorm(x.name) === k; })[0];
     if (!e) return "";
-    return '<section>' + head("", "내 무게 변화", "이 종목을 수업 때 든 최고 무게예요") + '<div class="panel gr-box">' + grHead(e) + grChart(e, true) + '</div></section>';
+    return '<section>' + head("", "내 무게 변화", "이 종목을 수업 때 든 최고 무게예요") + '<div class="panel wg-box">' + wgHead(e) + wgChart(e, true) + '</div></section>';
   }
   document.addEventListener("click", function (ev) {
-    var b = ev.target.closest && ev.target.closest("[data-gr]"); if (!b) return;
-    var D = grData(), e = D[+b.getAttribute("data-gr")]; if (!e) return;
-    try { sessionStorage.setItem("ptgr:" + SLUG, e.name); } catch (er) {}
-    [].forEach.call(document.querySelectorAll("[data-gr]"), function (x) { x.classList.toggle("on", x === b); });
-    var box = document.querySelector("#growth .gr-box"); if (box) box.innerHTML = grBody(e);
+    var b = ev.target.closest && ev.target.closest("[data-wg]"); if (!b) return;
+    var D = wgData(), e = D[+b.getAttribute("data-wg")]; if (!e) return;
+    try { sessionStorage.setItem("ptwg:" + SLUG, e.name); } catch (er) {}
+    [].forEach.call(document.querySelectorAll("[data-wg]"), function (x) { x.classList.toggle("on", x === b); });
+    var box = document.querySelector("#wgrowth .wg-box"); if (box) box.innerHTML = wgBody(e);
   });
   function renderForms() {
     var h = wkSeg("forms") + (CAN_EDIT ? '<button type="button" class="fxnew" data-fx="new">＋ 사진·영상 복습지 만들기<small>운동 이름만 넣고 사진·영상을 바로 올려요</small></button>' : "") + '<section>' + head("", "자세 복습지", "수업에서 배운 자세를 영상으로 다시 봐요");
@@ -3003,7 +3003,7 @@
       }
       h += formDays();
     } else h += (Object.keys(XD).length ? formDays() : '') + '<div class="panel empty"><h3>아직 복습지가 없어요</h3><p>수업에서 배운 자세가 여기에 쌓여요</p></div>';
-    return h + '</section>' + growthSection() + remember();
+    return h + '</section>' + wgSection() + remember();
   }
   function setupForms() {
     function saveOpen() { try { sessionStorage.setItem(FOPEN_K, JSON.stringify([].map.call(view.querySelectorAll("details.fday[open]"), function (d) { return d.getAttribute("data-fd"); }))); } catch (e) {} }
@@ -3076,7 +3076,7 @@
       '<div class="benefit">' + esc(f.benefit) + '</div></div></div>' +
       '<div class="keypoint"><small>KEY POINT</small><p>' + esc(f.key_point) + '</p></div></div>';
 
-    h += growthMini(f);
+    h += wgMini(f);
     if (f.no_video) h += '<section>' + head("01", "오늘 내 자세", "사진으로 확인해요") +
       '<div class="player"><img src="' + esc(D) + 'poster.jpg" alt="오늘 수업 자세 사진" style="display:block;width:100%;height:100%;object-fit:cover"><span class="chip">오늘 수업 사진</span></div></section>';
     else h += '<section>' + head("01", "오늘 내 자세", "영상으로 확인해요") +
@@ -4873,6 +4873,7 @@
     var html, tab = "home", after = null, scrollDay = false, jumpTo = null;
     if (!hsh || hsh === "home") { html = renderHome(); }
     else if (hsh === "forms") { html = renderForms(); tab = "forms"; after = setupForms; }
+    else if (hsh === "wgrowth") { html = renderForms(); tab = "forms"; after = function () { setupForms(); var g = document.getElementById("wgrowth"); if (g) setTimeout(function () { g.scrollIntoView({ block: "start" }); }, 60); }; }  /* 2026-12-21 #wgrowth = 복습지 탭의 '무게 성장'으로 바로 (#growth 는 기록 탭 '성장 기록'이라 따로) */
     else if (hsh.indexOf("form-") === 0) {
       var f = findForm(hsh.slice(5));
       html = f ? renderForm(f) : renderForms(); tab = "forms"; if (f) after = setupPlayer;
