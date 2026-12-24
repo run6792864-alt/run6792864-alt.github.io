@@ -10,7 +10,7 @@ window.MEMBER = {
     {
       "date": "2026-12-24",
       "title": "12/24 자세 복습지 4개가 올라왔어요",
-      "body": "랫풀다운 · 로우로우 · 클로즈그립 랫풀다운 · 원암 케이블 푸쉬다운. 복습지에서 자세를 다시 확인해 보세요!",
+      "body": "랫풀다운 · 로우로우 · 비하인드 랫풀다운 · 케이블 푸쉬다운. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
     },
     {
@@ -243,14 +243,14 @@ window.MEMBER = {
       "id": "1224-close-grip-lat-pulldown",
       "dir": "media/form-1224-close-grip-lat-pulldown/",
       "date": "2026.12.24 (목)",
-      "exercise": "클로즈그립 랫풀다운",
-      "exercise_en": "Close Grip Lat Pulldown",
+      "exercise": "비하인드 랫풀다운",
+      "exercise_en": "Behind the Neck Lat Pulldown",
       "part": "등",
       "targets": [
         "광배근(등 옆 날개)"
       ],
-      "benefit": "좁은 그립으로 당겨 광배근 아래쪽과 등 가운데를 두껍게 채워 줘요.",
-      "key_point": "손을 좁게 잡고, 팔꿈치를 옆구리로 끌어내리며 등 아래쪽까지 조인다!",
+      "benefit": "바를 머리 뒤로 당겨 등 위쪽과 어깨 뒤쪽까지 넓게 써 줘요.",
+      "key_point": "가슴을 펴고, 바를 목 뒤로 천천히 끌어내리며 등 위쪽을 조인다!",
       "good_points": [
         {
           "title": "4세트 완주!",
@@ -295,13 +295,13 @@ window.MEMBER = {
       "steps": [
         {
           "title": "준비",
-          "desc": "무릎 패드를 고정하고, 로프 손잡이를 좁게 잡아 팔을 위로 쭉 펴요.",
+          "desc": "무릎 패드를 고정하고, 손잡이를 잡아 팔을 위로 쭉 펴요.",
           "chip": "들숨 · 편하게",
           "media": "step1.jpg"
         },
         {
           "title": "당기기",
-          "desc": "가슴을 펴고 팔꿈치를 옆구리로 당겨 바를 쇄골 앞까지.",
+          "desc": "상체를 곧게 세운 채 팔꿈치를 아래로 끌어내려 손잡이를 목 뒤까지 당겨요.",
           "chip": "날숨",
           "media": "step2.svg",
           "loop": true
@@ -328,14 +328,14 @@ window.MEMBER = {
       "id": "1224-one-arm-cable-pushdown",
       "dir": "media/form-1224-one-arm-cable-pushdown/",
       "date": "2026.12.24 (목)",
-      "exercise": "원암 케이블 푸쉬다운",
-      "exercise_en": "One Arm Cable Pushdown",
+      "exercise": "케이블 푸쉬다운",
+      "exercise_en": "Cable Pushdown",
       "part": "팔",
       "targets": [
         "상완삼두근(팔 뒤)"
       ],
       "benefit": "팔 뒤쪽을 탄탄하게 만들어 팔 라인을 정리해줘요.",
-      "key_point": "팔꿈치를 옆구리에 붙이고, 한 팔씩 손잡이를 허벅지 옆까지 끝까지 눌러 편다!",
+      "key_point": "팔꿈치를 옆구리에 붙이고, 손잡이를 허벅지 앞까지 끝까지 눌러 편다!",
       "good_points": [
         {
           "title": "4세트 완주!",
@@ -380,7 +380,7 @@ window.MEMBER = {
       "steps": [
         {
           "title": "준비",
-          "desc": "높은 케이블 옆에 서서 한 손으로 손잡이를 잡고, 팔꿈치를 옆구리에 붙여요.",
+          "desc": "높은 케이블 앞에 서서 손잡이를 잡고, 팔꿈치를 옆구리에 붙여요.",
           "chip": "들숨 · 편하게",
           "media": "step1.jpg"
         },
