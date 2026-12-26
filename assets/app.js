@@ -449,14 +449,15 @@
      출석 상자 보기 전용·회원 기록 안 올리기 같은 보호는 COACH_MODE 그대로라 유지됨 */
   var AS_MEMBER = false;
   if (COACH_MODE && !DEMO) {
-    try { AS_MEMBER = localStorage.getItem("ptasmember") !== "0"; } catch (e) { AS_MEMBER = true; }
+    /* 2026-12-26 트레이너 "내가 들어갈 땐 바로 선생님 화면으로" — 들어올 때는 늘 선생님 화면, '회원 화면'은 그 창(탭)에서만 유지 */
+    try { localStorage.removeItem("ptasmember"); AS_MEMBER = sessionStorage.getItem("ptasmember") === "1"; } catch (e) { AS_MEMBER = false; }
     if (AS_MEMBER) document.documentElement.classList.add("asmember");
     var barIn2 = document.querySelector(".bar-in");
     if (barIn2) {
       var vb = document.createElement("button");
       vb.type = "button"; vb.className = "viewtog"; vb.textContent = AS_MEMBER ? "✎ 선생님" : "회원 화면";
       vb.title = AS_MEMBER ? "고치기 버튼이 있는 선생님 화면으로" : "회원님이 보는 화면 그대로";
-      vb.addEventListener("click", function () { try { localStorage.setItem("ptasmember", AS_MEMBER ? "0" : "1"); } catch (e) {} location.reload(); });
+      vb.addEventListener("click", function () { try { sessionStorage.setItem("ptasmember", AS_MEMBER ? "0" : "1"); } catch (e) {} location.reload(); });
       var br = barIn2.querySelector(".bar-r");
       barIn2.insertBefore(vb, br || null);
     }
