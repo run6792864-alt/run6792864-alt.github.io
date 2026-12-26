@@ -2690,9 +2690,26 @@
     done[b.getAttribute("data-todo")] = 1; try { localStorage.setItem("ptnote:" + SLUG + ":todo", JSON.stringify(done)); } catch (er) {}
     var it = b.closest(".ctodo-i"), box = b.closest(".ctodo"); if (it) it.remove(); if (box && !box.querySelector(".ctodo-i")) box.remove();
   });
+  /* 2026-12-26 트레이너 "회원들 몸상태 기록하는 페이지" — 선생님 폰에서만. 내용은 assets/bodylog.js (창고 비공개 저장소 coach:bl:…) */
+  function bodyLogCard() {
+    if (!(COACH_MODE && !DEMO && !AS_MEMBER) || !ATT_API) return "";
+    var L = null; try { L = JSON.parse(localStorage.getItem("ptnote:" + SLUG + ":bl") || "null"); } catch (e) {}
+    var last = L && L[0], ne = (M.bl_enc || []).length;
+    if (ne && (!last || M.bl_enc[0].d > last.d)) last = { d: M.bl_enc[0].d, parts: [], memo: "수업 때 보낸 몸 상태" };
+    return '<a class="blcard" href="#bodylog"><span class="bl-ic">🩺</span><span class="bl-tx"><b>몸 상태 기록</b><small>' +
+      (last ? esc(last.d.slice(5).replace("-", "/")) + ' · ' + esc(((last.parts || []).map(function (p) { return p.p; }).join(", ") || last.memo || "").slice(0, 24)) + (typeof last.pain === "number" ? ' · 통증 ' + last.pain : '') : '선생님만 보여요 · 불편한 곳·사진을 날짜별로') +
+      '</small></span><span class="bl-go">›</span></a>';
+  }
+  function renderBodyLog() { return '<div id="blRoot"><p class="bl-msg" style="text-align:center;padding:30px;color:#8a8478">불러오는 중…</p></div>'; }
+  function setupBodyLog() {
+    var el = document.getElementById("blRoot"); if (!el) return;
+    function go() { window.PTBodyLog.mount(el, { slug: SLUG, name: M.name, esc: esc, key: rtKey, post: rtPost, sheet: rtSheet, enc: M.bl_enc || [], base: BASE, sex: M.sex }); }
+    if (window.PTBodyLog) return go();
+    var sc = document.createElement("script"); sc.src = BASE + "bodylog.js?v=" + ((SCRIPT && (SCRIPT.src.match(/\?v=([^&]+)/) || [])[1]) || "1"); sc.onload = go; document.head.appendChild(sc);
+  }
   function renderHome() {
     var k = todayKey(), d = dayByKey(k), now = new Date();
-    var h = coachTodo() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
+    var h = coachTodo() + bodyLogCard() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
     h += attCheckStrip();
     h += todayHero(k, d);
     h += homeWidgets();
@@ -4887,6 +4904,7 @@
     else if (hsh === "log") { html = renderLog(); tab = "log"; }
     else if (hsh === "muscle") { html = renderLog(); tab = "log"; jumpTo = "muscle"; }
     else if (hsh === "growth") { html = renderGrowth(); tab = "log"; after = setupGrowth; }
+    else if (hsh === "bodylog" && COACH_MODE && !DEMO) { html = renderBodyLog(); tab = "home"; after = setupBodyLog; }
     else if (hsh === "app") { html = renderInstall(); tab = "home"; after = setupInstall; }
     else if (hsh === "report" || /^report-\d{4}-\d{2}$/.test(hsh)) { html = renderReport(hsh.slice(7)); tab = "log"; after = setupReport; }
     else if ((hsh === "body" || hsh === "inbody") && IB_ON) { html = renderBody(); tab = "body"; }
