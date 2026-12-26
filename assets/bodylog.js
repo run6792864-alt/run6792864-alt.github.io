@@ -102,7 +102,7 @@
     IMG_BASE = o.base || "../../assets/";
     if (!document.getElementById("blCss")) { var st = document.createElement("style"); st.id = "blCss"; st.textContent = css; document.head.appendChild(st); }
     var esc = o.esc, SL = o.slug, LK = "coach:bl:" + SL + ":list", IK = "coach:bli:" + SL + ":", LS = "ptnote:" + SL + ":bl";
-    var list = null, imgCache = {}, err = "", cls = [], pubShow = "";
+    var list = null, imgCache = {}, err = "", openL = (o.open || []).map(function (r, i) { var x = JSON.parse(JSON.stringify(r)); x.id = x.id || ("o" + i); x.cls = 1; return x; }), cls = openL.slice(), pubShow = "";
     try { list = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {}
 
     function needKey(cb) {
@@ -140,7 +140,7 @@
       fetch(o.base + "blpub.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (pj) {
         pubShow = pj && pj.pub === kp.pub ? "" : kp.pub;
         return decryptAll(kp.priv, o.enc);
-      }).then(function (L) { cls = L || []; draw(); });
+      }).then(function (L) { cls = openL.concat(L || []); draw(); });
     }
     function all() {
       var L = (list || []).concat(cls);

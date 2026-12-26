@@ -2694,8 +2694,9 @@
   function bodyLogCard() {
     if (!(COACH_MODE && !DEMO && !AS_MEMBER) || !ATT_API) return "";
     var L = null; try { L = JSON.parse(localStorage.getItem("ptnote:" + SLUG + ":bl") || "null"); } catch (e) {}
-    var last = L && L[0], ne = (M.bl_enc || []).length;
+    var last = L && L[0], ne = (M.bl_enc || []).length, no = (M.bl_open || [])[0];
     if (ne && (!last || M.bl_enc[0].d > last.d)) last = { d: M.bl_enc[0].d, parts: [], memo: "수업 때 보낸 몸 상태" };
+    if (no && (!last || no.d >= last.d)) last = no;
     return '<a class="blcard" href="#bodylog"><span class="bl-ic">🩺</span><span class="bl-tx"><b>몸 상태 기록</b><small>' +
       (last ? esc(last.d.slice(5).replace("-", "/")) + ' · ' + esc(((last.parts || []).map(function (p) { return p.p; }).join(", ") || last.memo || "").slice(0, 24)) + (typeof last.pain === "number" ? ' · 통증 ' + last.pain : '') : '선생님만 보여요 · 불편한 곳·사진을 날짜별로') +
       '</small></span><span class="bl-go">›</span></a>';
@@ -2703,7 +2704,7 @@
   function renderBodyLog() { return '<div id="blRoot"><p class="bl-msg" style="text-align:center;padding:30px;color:#8a8478">불러오는 중…</p></div>'; }
   function setupBodyLog() {
     var el = document.getElementById("blRoot"); if (!el) return;
-    function go() { window.PTBodyLog.mount(el, { slug: SLUG, name: M.name, esc: esc, key: rtKey, post: rtPost, sheet: rtSheet, enc: M.bl_enc || [], base: BASE, sex: M.sex }); }
+    function go() { window.PTBodyLog.mount(el, { slug: SLUG, name: M.name, esc: esc, key: rtKey, post: rtPost, sheet: rtSheet, enc: M.bl_enc || [], open: M.bl_open || [], base: BASE, sex: M.sex }); }
     if (window.PTBodyLog) return go();
     var sc = document.createElement("script"); sc.src = BASE + "bodylog.js?v=" + ((SCRIPT && (SCRIPT.src.match(/\?v=([^&]+)/) || [])[1]) || "1"); sc.onload = go; document.head.appendChild(sc);
   }
