@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=2612261529">
-<script src="/assets/site.js?v=2612261529"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2612261539">
+<script src="/assets/site.js?v=2612261539"></script>
 <style>
 .wrap { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
 .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -260,6 +260,10 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
 .mlt img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mlt span { position: absolute; left: 5px; bottom: 20px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 99px; max-width: 92%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mlt em { position: absolute; left: 5px; bottom: 4px; font-size: 10px; font-style: normal; color: #fff; text-shadow: 0 1px 2px #000; }
+
+/* 2026-12-26 회원님 마지막 접속 */
+.mvis b{font-weight:800}.mvis.good b{color:#1E8A4C}.mvis.mid b{color:#E65100}.mvis.bad b,.mvis.none b{color:#C62828}
+.mvis2{display:block;font-size:10px;font-weight:700;margin-top:2px;opacity:.9}.mvis2.good{color:#2EAD5B}.mvis2.mid{color:#F29A1F}.mvis2.bad{color:#E53935}.mvis2.none{color:#9a948a}
 </style>
 </head>
 <body>
@@ -398,6 +402,8 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function visAgo(t) { var x = Math.floor(Date.now() / 1000) - t; if (x < 3600) return Math.max(1, Math.floor(x / 60)) + "분 전"; if (x < 86400) return Math.floor(x / 3600) + "시간 전"; var d = Math.floor(x / 86400); return d === 1 ? "어제" : d + "일 전"; }
+  function visCls(t) { if (!t) return "none"; var d = (Date.now() / 1000 - t) / 86400; return d <= 1.5 ? "good" : d <= 4 ? "mid" : "bad"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var now = new Date(), today = ymd(now);
   document.getElementById("today").textContent = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + DK[now.getDay()] + "요일";
@@ -457,6 +463,7 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
       info = '<span>이번 달 출석 <b>' + cnt + '회</b></span><span>마지막 <b>' + (last ? (+last.slice(5, 7)) + "/" + (+last.slice(8)) : "없음") + '</b></span>';
     }
     var R = M.routine || {};
+    info += '<span class="mvis ' + visCls(M._last) + '">마지막 접속 <b>' + (M._last ? visAgo(M._last) : '기록 없음') + '</b></span>';
     info += '<span>루틴 <b>' + esc(R.version || "–") + (M._rted ? ' ✎' : '') + '</b></span><span>복습지 <b>' + (M.forms || []).length + '개</b>' + ((M.forms || []).length ? ' · 봄 <b>' + (M._seen || 0) + '</b>' : '') + '</span>';
     var tid = tidOf(slug, M);
     if (M._base) info += '<span class="xtag">' + esc(tName(tid)) + ' 선생님 개인 사이트</span>';
@@ -469,7 +476,7 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
     var given = M.name.length >= 3 ? M.name.slice(1) : M.name;
     return '<div class="mcard ' + sex + '" data-name="' + esc(M.name) + '" data-cho="' + esc(cho(M.name)) + '" data-st="' + stKey + '" data-t="' + esc(tid) + '" data-slug="' + esc(slug) + '"' + (M._base ? ' data-x="1"' : '') + (M.care ? ' data-care="1"' : '') + '>' +
       '<a class="mtop" href="' + base + '#home"' + xa + '><span class="av ' + sex + ' ' + stKey + '"><i>' + esc(M.name.charAt(0)) + '</i><em class="dot"></em></span>' +
-      '<b class="mnm">' + esc(given) + '</b><small class="mst ' + stKey + '">' + esc(tm) + '</small></a>' +
+      '<b class="mnm">' + esc(given) + '</b><small class="mst ' + stKey + '">' + esc(tm) + '</small>' + '<small class="mvis2 ' + visCls(M._last) + '">👀 ' + (M._last ? visAgo(M._last) : '–') + '</small></a>' +
       '<div class="mdet"><div class="mhd"><div><h3>' + esc(M.name) + ' 회원님</h3><p>' + esc(M.goal || "") + (jt ? ' · ' + jt : '') + '</p>' + (M.care ? '<p class="mcare">⚠ ' + esc(String(M.care).replace(/\s*\n\s*/g, " · ")) + '</p>' : '') + '</div>' + st + '</div>' +
       '<div class="mrow2">' + info + '</div>' +
       '<div class="qlinks"><a class="' + sex + '" href="' + base + '#home"' + xa + '>홈</a><a class="' + sex + '" href="' + base + '#goal"' + xa + '>출석·목표</a>' +
@@ -773,6 +780,8 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
             var inf = j && j.ok && j.kv && j.kv["pub:m:" + r.slug + ":info"];   /* 폰에서 고친 목표·시작한 달 */
             var sn = j && j.ok && j.kv && j.kv["mw:" + r.slug + ":seen"];   /* 복습지 본 표시 (2026-11-18) — 회원님이 열어 본 복습지 수 */
             if (sn && typeof sn === "object") r.M._seen = (r.M.forms || []).filter(function (f) { return sn[f.id]; }).length;
+            var vs = j && j.ok && j.kv && j.kv["mw:" + r.slug + ":last"];   /* 2026-12-26 회원님이 노트를 마지막으로 연 시각 */
+            if (vs && typeof vs === "object" && vs.t) r.M._last = vs.t;
             if (inf && typeof inf === "object") { if (inf.goal) r.M.goal = inf.goal; if (inf.start) { var jj = {}; for (var q in (r.M.journey || {})) jj[q] = r.M.journey[q]; jj.start = inf.start; r.M.journey = jj; } }
             return j && j.ok ? j.days : {};
           }).catch(function () { return {}; })
@@ -1038,7 +1047,7 @@ body.pad .mcard.sel .av { outline: 3px solid var(--key); outline-offset: 3px; }
      2026-11-12 처음엔 Web Worker였는데 아이폰 사파리에서 동욱쌤 회원이 안 보여서 iframe으로 바꿈 */
   var XF = '<!doctype html><meta charset="utf-8"><script>(function(){var d=__D__,t="?t="+Date.now(),o={api:"",members:[]};' +
     'function ld(u){return new Promise(function(ok){var s=document.createElement("script");s.src=u;s.onload=s.onerror=function(){ok()};document.head.appendChild(s);});}' +
-    'ld(d.site+"/assets/site.js?v=2612261529"+t).then(function(){o.api=(window.SITE||{}).att_api||"";return ld(d.site+"/"+d.coach+"/members.js"+t);}).then(function(){' +
+    'ld(d.site+"/assets/site.js?v=2612261539"+t).then(function(){o.api=(window.SITE||{}).att_api||"";return ld(d.site+"/"+d.coach+"/members.js"+t);}).then(function(){' +
     'var L=(window.COACH_MEMBERS||[]).filter(function(x){return /^[a-z0-9-]{3,40}$/.test(x)}),i=0;' +
     'function nx(){if(i>=L.length){parent.postMessage(JSON.stringify({xpt:d.id,o:o}),"*");return;}var sl=L[i++];window.MEMBER=null;' +
     'ld(d.site+"/m/"+sl+"/data.js"+t).then(function(){if(window.MEMBER){try{o.members.push({slug:sl,M:JSON.parse(JSON.stringify(window.MEMBER))});}catch(e){}}nx();});}nx();});})();<\/script>';

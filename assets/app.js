@@ -1027,17 +1027,60 @@
   }
   function seenWhen(t) { var d = new Date(t * 1000); return (d.getMonth() + 1) + "/" + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function seenChip(f) {
-    if (!COACH_MODE || DEMO || AS_MEMBER) return "";
+    if (!COACH_MODE || DEMO) return "";
     var o = SEEN[f.id];
-    return o ? '<span class="fseen on">✓ 봤어요 ' + seenWhen(o[0]).split(" ")[0] + '</span>' : '<span class="fseen">아직 안 봤어요</span>';
+    return o ? '<span class="fseen on">👀 봤어요 ' + seenWhen(o[0]).split(" ")[0] + ((o[2] || 1) > 1 ? ' · ' + o[2] + '번' : '') + '</span>' : '<span class="fseen no">✕ 안 봤어요</span>';
   }
   function seenLine(f) {
-    if (!COACH_MODE || DEMO || AS_MEMBER) return "";
+    if (!COACH_MODE || DEMO) return "";
     var o = SEEN[f.id];
     return '<div class="fseen-line' + (o ? ' on' : '') + '">' + (o ? '👀 회원님이 <b>' + seenWhen(o[0]) + '</b>에 처음 봤어요' + ((o[2] || 1) > 1 ? ' · ' + o[2] + '번 봄 (마지막 ' + seenWhen(o[1]) + ')' : '') : '회원님이 아직 이 복습지를 안 열어 봤어요') + '</div>';
   }
+  /* 2026-12-26 트레이너 "회원들이 보는지 안 보는지 확 알아보게" — 회원 폰이 노트를 열 때마다 창고 mw:<주소>:last = {t:마지막 연 시각(초), n:연 횟수, tb:{탭:마지막 본 시각}}
+     (탭마다 10분에 한 번만 셈). 선생님 폰: 홈 맨 위 '회원님 열람 현황', 복습지 목록 봤어요/안 봤어요, 선생님 페이지 회원 카드 '마지막 접속' */
+  var VIS_LS = "ptnote:" + SLUG + ":last", VIS = null, VIS_T = 0;
+  try { VIS = JSON.parse(localStorage.getItem(VIS_LS) || "null"); } catch (e) {}
+  function visitMark(tab) {
+    if (COACH_MODE || DEMO || !ATT_API || window.self !== window.top) return;
+    var now = Math.floor(Date.now() / 1000), v = VIS || { t: 0, n: 0, tb: {} }, ch = false;
+    v.tb = v.tb || {};
+    if (now - (v.t || 0) > 600) { v.n = (v.n || 0) + 1; ch = true; }
+    v.t = now;
+    var k = tab || "home";
+    if (now - (v.tb[k] || 0) > 600) { v.tb[k] = now; ch = true; } else v.tb[k] = now;
+    VIS = v; try { localStorage.setItem(VIS_LS, JSON.stringify(v)); } catch (e) {}
+    if (!ch) return;
+    clearTimeout(VIS_T);
+    VIS_T = setTimeout(function () { rtPost({ a: "kv_set", k: "mw:" + SLUG + ":last", v: VIS }).catch(function () {}); }, 1500);
+  }
+  function visServer(kv) {
+    var v = kv && kv["mw:" + SLUG + ":last"];
+    if (COACH_MODE) { if (v && typeof v === "object") { VIS = v; try { localStorage.setItem(VIS_LS, JSON.stringify(v)); } catch (e) {} if (/^#?(home)?$/.test(location.hash || "")) { var el = document.getElementById("visBox"); if (el) el.outerHTML = visBox(); } } return; }
+    if (v && VIS && (v.n || 0) > (VIS.n || 0)) { VIS.n = v.n; }
+  }
+  function agoTxt(t) {
+    if (!t) return "";
+    var s = Math.floor(Date.now() / 1000) - t;
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + "분 전";
+    if (s < 86400) return Math.floor(s / 3600) + "시간 전";
+    var d = Math.floor(s / 86400); return d === 1 ? "어제" : d + "일 전";
+  }
+  function agoCls(t) { if (!t) return "none"; var d = (Date.now() / 1000 - t) / 86400; return d <= 1.5 ? "good" : d <= 4 ? "mid" : "bad"; }
+  function visBox() {
+    if (!(COACH_MODE && !DEMO)) return "";
+    var v = VIS || {}, tb = v.tb || {};
+    var F = (M.forms || []), seen = F.filter(function (f) { return SEEN[f.id]; }).length;
+    var unseenNew = F.filter(function (f) { return !SEEN[f.id] && dRecent(f.date); });
+    var TB = [["home", "홈"], ["routine", "루틴"], ["forms", "복습지"], ["diet", "식단"], ["notice", "공지"], ["goal", "목표"]];
+    return '<div class="visbox ' + agoCls(v.t) + '" id="visBox"><div class="vb-h"><b>👀 회원님 열람 현황</b><small>선생님만 보여요</small></div>' +
+      '<div class="vb-last"><span class="vb-dot"></span>' + (v.t ? '마지막 접속 <b>' + agoTxt(v.t) + '</b> <em>' + seenWhen(v.t) + '</em>' : '<b>아직 기록 없음</b> <em>12/26부터 기록돼요</em>') + (v.n ? '<i>총 ' + v.n + '번 열어 봄</i>' : '') + '</div>' +
+      '<div class="vb-tabs">' + TB.map(function (x) { var t = tb[x[0]]; return '<span class="' + agoCls(t) + '"><b>' + x[1] + '</b>' + (t ? agoTxt(t) : '안 봄') + '</span>'; }).join("") + '</div>' +
+      (F.length ? '<a class="vb-forms" href="#forms"><span>자세 복습지 <b>' + seen + '</b> / ' + F.length + '개 봄</span><span class="vb-bar"><i style="width:' + Math.round(seen * 100 / F.length) + '%"></i></span></a>' : '') +
+      (unseenNew.length ? '<p class="vb-warn">⚠ 최근 2주 새 복습지 중 안 본 것 <b>' + unseenNew.length + '개</b>: ' + unseenNew.slice(0, 4).map(function (f) { return esc(f.exercise); }).join(", ") + (unseenNew.length > 4 ? ' 외' : '') + '</p>' : (F.length ? '<p class="vb-ok">✓ 최근 새 복습지는 다 봤어요</p>' : '')) +
+      '</div>';
+  }
   function careServer(kv) {
-    seenServer(kv); infoServer(kv); dietServer(kv); mediaServer(kv); xdServer(kv);
+    seenServer(kv); visServer(kv); infoServer(kv); dietServer(kv); mediaServer(kv); xdServer(kv);
     var tv = kv && kv["pub:m:" + SLUG + ":trainer"];
     if (typeof tv === "string" && tv && tv !== TRN) { M.trainer = tv; TRN = tv; try { localStorage.setItem(TRN_LS, tv); } catch (e) {} route(); }
     var had, now;
@@ -2710,7 +2753,7 @@
   }
   function renderHome() {
     var k = todayKey(), d = dayByKey(k), now = new Date();
-    var h = coachTodo() + bodyLogCard() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
+    var h = coachTodo() + visBox() + bodyLogCard() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
     h += attCheckStrip();
     h += todayHero(k, d);
     h += homeWidgets();
@@ -2892,7 +2935,7 @@
       return '<button type="button" data-fdgo="' + esc(k) + '">' + esc(dayLabel(k).replace(/\s*\(.*\)/, "")) + '</button>';
     }).join("") + '</div>' : '') + order.map(function (k) {
       var fs = G[k], names = fs.map(function (f) { return f.exercise; }).concat((XD[k] || []).map(function (x) { return x.n; }));
-      return '<details class="fday" data-fd="' + esc(k) + '" id="fd-' + esc(k) + '"' + (openK.indexOf(k) >= 0 ? ' open' : '') + '><summary><h3>' + esc(dayLabel(k)) + '<small>' + (fs.length ? '복습지 ' + fs.length + '개' : '') + ((XD[k] || []).length ? (fs.length ? ' · ' : '') + '더 한 운동 ' + XD[k].length + '개' : '') + '</small><i class="fdarr" aria-hidden="true">›</i></h3>' +
+      return '<details class="fday" data-fd="' + esc(k) + '" id="fd-' + esc(k) + '"' + (openK.indexOf(k) >= 0 ? ' open' : '') + '><summary><h3>' + esc(dayLabel(k)) + '<small>' + (fs.length ? '복습지 ' + fs.length + '개' + (COACH_MODE && !DEMO ? ' <span class="fdseen ' + (fs.every(function (f) { return SEEN[f.id]; }) ? 'all' : fs.some(function (f) { return SEEN[f.id]; }) ? 'some' : 'none') + '">👀 ' + fs.filter(function (f) { return SEEN[f.id]; }).length + '/' + fs.length + '</span>' : '') : '') + ((XD[k] || []).length ? (fs.length ? ' · ' : '') + '더 한 운동 ' + XD[k].length + '개' : '') + '</small><i class="fdarr" aria-hidden="true">›</i></h3>' +
         '<p class="fdnames">' + esc(names.join(" · ")) + '</p></summary>' +
         (fs.length ? '<div class="flist">' + fs.map(formCard).join("") + '</div>' : '') + xdBlock(k) + '</details>';
     }).join("");
@@ -4931,6 +4974,7 @@
     tabInd();
     alignText(document);
     if (/^form-/.test(hsh) && !DEMO) { lsAdd(FOPEN_KEY, [hsh.slice(5)]); seenMark(hsh.slice(5)); }
+    visitMark(tab);
     litApply(tab);
     setupFold(tab, jumpTo || (scrollDay ? "day" : null));
     setupAttCheck(); setupCal(); setupIb(); setupBadges(); setupMuscle(); setupRtEdit();
