@@ -114,6 +114,7 @@
       var i = sh.querySelector("#blKey"); if (i) i.focus();
     }
     function load() {
+      if (!o.key()) { list = []; draw(); return; }   /* 열쇠 없는 폰: 수업 기록만 보여 주고, 직접 기록할 때 열쇠를 물어봄 */
       needKey(function (key) {
         o.post({ a: "kv_get", key: key, prefix: LK }).then(function (j) {
           if (!j || !j.ok) { err = j && j.error === "key" ? "선생님 열쇠가 맞지 않아요" : "불러오지 못했어요"; if (j && j.error === "key") { try { localStorage.removeItem("ptkey"); } catch (e) {} } draw(); return; }
@@ -169,9 +170,9 @@
         '<button type="button" class="bl-add" data-bl-add>+ 오늘 몸 상태 기록하기</button>';
       if (pubShow) h += '<div class="bl-pub"><b>🔐 수업 기록 연결 (한 번만)</b><p>카톡으로 보내 주는 몸 상태를 Claude가 이 페이지에 암호화해서 넣으려면, 아래 글자를 복사해서 Claude 대화창에 붙여 넣어 주세요. 이 글자는 잠그는 용도라 공개돼도 괜찮아요.</p><code>' + esc(pubShow) + '</code><button type="button" data-bl-cp>복사하기</button></div>';
       if (err) h += '<p class="bl-msg">' + esc(err) + ' · <a href="#" data-bl-re>다시 불러오기</a></p>';
-      if (list === null && !err) h += '<p class="bl-msg">불러오는 중…</p>';
-      else if (list && !all().length) h += '<div class="bl-empty">아직 기록이 없어요.<br>위 버튼으로 오늘 몸 상태를 남겨 보세요.</div>';
-      else if (list) h += trend() + all().map(card).join("");
+      if (list === null && !err && !cls.length) h += '<p class="bl-msg">불러오는 중…</p>';
+      else if (!all().length) h += '<div class="bl-empty">아직 기록이 없어요.<br>위 버튼으로 오늘 몸 상태를 남겨 보세요.</div>';
+      else h += trend() + all().map(card).join("");
       root.innerHTML = h + '</div>';
       root.querySelectorAll("[data-bl-img]").forEach(function (b) { var id = b.getAttribute("data-bl-img"); if (!imgCache[id] && id.indexOf("_p") < 0) loadImg(id, b); });
     }
