@@ -8,6 +8,12 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026-12-28",
+      "title": "12/28 이번 주 운동 루틴이 올라왔어요",
+      "body": "월 하체 · 화 등 · 수 하체 · 목 등 · 금 하체 — 수업에서 배운 종목으로 짰어요. 루틴 탭에서 오늘 할 운동을 확인하세요!",
+      "link": "#routine"
+    },
+    {
       "date": "2026-12-21",
       "title": "12/21 이번 주 운동 루틴이 올라왔어요",
       "body": "월 하체 · 화 등 · 수 하체 · 목 등 · 금 하체 — 수업에서 배운 종목으로 짰어요. 루틴 탭에서 오늘 할 운동을 확인하세요!",
@@ -978,8 +984,8 @@ window.MEMBER = {
     }
   ],
   "routine": {
-    "version": "v2",
-    "updated": "2026. 12. 21",
+    "version": "v3",
+    "updated": "2026. 12. 28",
     "title": "주 5회 · 수업 종목으로",
     "plan": [
       "월 하체 · 화 등 · 수 하체 · 목 등 · 금 하체",
@@ -1048,7 +1054,7 @@ window.MEMBER = {
             "tag": "선행"
           },
           {
-            "name": "레그프레스",
+            "name": "레그 프레스",
             "en": "Leg Press",
             "tip": "무릎은 발끝 방향, 허리 붙이기",
             "sets": [
@@ -1104,7 +1110,7 @@ window.MEMBER = {
         "items": [
           {
             "name": "등 하부 하이 로우",
-            "en": "Cable High Row",
+            "en": "Cable High Row (Lower Back Focus)",
             "tip": "어깨 내리고 팔꿈치로 당기기",
             "sets": [
               [
@@ -1295,7 +1301,7 @@ window.MEMBER = {
             "tag": "메인"
           },
           {
-            "name": "레그프레스",
+            "name": "레그 프레스",
             "en": "Leg Press",
             "tip": "무릎은 발끝 방향, 허리 붙이기",
             "sets": [
@@ -1350,29 +1356,6 @@ window.MEMBER = {
             "tag": "메인"
           },
           {
-            "name": "등 하부 하이 로우",
-            "en": "Cable High Row",
-            "tip": "어깨 내리고 팔꿈치로 당기기",
-            "sets": [
-              [
-                15,
-                20
-              ],
-              [
-                15,
-                25
-              ],
-              [
-                15,
-                25
-              ],
-              [
-                15,
-                25
-              ]
-            ]
-          },
-          {
             "name": "원암 덤벨 로우",
             "en": "One-Arm Dumbbell Row",
             "tip": "가슴 펴고 팔꿈치 뒤로",
@@ -1411,6 +1394,29 @@ window.MEMBER = {
               [
                 12,
                 7.5
+              ]
+            ]
+          },
+          {
+            "name": "등 하부 하이 로우",
+            "en": "Cable High Row (Lower Back Focus)",
+            "tip": "어깨 내리고 팔꿈치로 당기기",
+            "sets": [
+              [
+                15,
+                20
+              ],
+              [
+                15,
+                25
+              ],
+              [
+                15,
+                25
+              ],
+              [
+                15,
+                25
               ]
             ]
           }
@@ -1471,7 +1477,7 @@ window.MEMBER = {
             "tag": "선행"
           },
           {
-            "name": "레그프레스",
+            "name": "레그 프레스",
             "en": "Leg Press",
             "tip": "무릎은 발끝 방향, 허리 붙이기",
             "sets": [
