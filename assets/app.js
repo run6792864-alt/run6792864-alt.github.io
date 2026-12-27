@@ -1152,7 +1152,7 @@
   function attCall(q) {
     return fetch(ATT_API + "?m=" + encodeURIComponent(SLUG) + (q || ""), { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok) throw new Error("save"); attApply(j.days); if ("routine" in j) rtServer(j.routine); if ("bnotices" in j) bnServer(j.bnotices); if ("kv" in j) { careServer(j.kv); grServer(j.kv); lgServer(j.kv); bgServer(j.kv); mvServer(j.kv); rkServer(j.kv); kcalServer(j.kv); } return j; });
+      .then(function (j) { if (!j || !j.ok) throw new Error("save"); attApply(j.days); if ("routine" in j) rtServer(j.routine); if ("bnotices" in j) bnServer(j.bnotices); if ("kv" in j) { careServer(j.kv); grServer(j.kv); lgServer(j.kv); bgServer(j.kv); mvServer(j.kv); rkServer(j.kv); kcalServer(j.kv); wtServer(j.kv); } return j; });
   }
   function attSync() {
     if (!ATT_API) return;
@@ -2493,6 +2493,93 @@
     return h + '</div></section>';
   }
   function lgMd(k) { var p = k.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + "일월화수목금토"[dt.getDay()] + ")"; }
+  /* ---------------- 몸무게 기록 (2026-12-27 트레이너 "다이어트 회원님들 몸무게도 기록할 수 있게")
+     회원 폰·선생님 폰 둘 다 적을 수 있음. 창고 mw:<주소>:wt = { g: 목표kg, d: {"YYYY-MM-DD": kg} } (최근 200개). 재배포 필요 없음.
+     보이는 회원: 목표에 다이어트·감량·체중·체지방·살 이 있거나, data.js weight:true, 식단표가 있는 회원, 이미 기록이 있는 회원 (선생님 폰은 모두) */
+  var WT_LS = "ptnote:" + SLUG + ":wt", WT = { g: null, d: {} }, WT_T = 0;
+  try { WT = JSON.parse(localStorage.getItem(WT_LS) || "null") || WT; } catch (e) {}
+  WT.d = WT.d || {};
+  /* 수업 때 트레이너가 보내 준 몸무게 = data.js weights {"YYYY-MM-DD": kg} (Claude가 넣음) — 폰 기록이 없는 날만 채움 */
+  if (M.weights && typeof M.weights === "object") Object.keys(M.weights).forEach(function (k) { var v = +M.weights[k]; if (WT.d[k] == null && v >= 25 && v <= 250) WT.d[k] = v; });
+  if (M.weight_goal && !WT.g) WT.g = +M.weight_goal || null;
+  function wtOn() { return IB_ON && M.weight !== false && (M.weight === true || /다이어트|감량|체중|체지방|살/.test(M.goal || "") || (M.diet && typeof M.diet === "object") || Object.keys(WT.d).length > 0 || (COACH_MODE && !DEMO)); }
+  function wtKeys() { return Object.keys(WT.d).sort(); }
+  function wtFmt(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ""); }
+  function wtSave() {
+    var ks = wtKeys(); if (ks.length > 200) ks.slice(0, ks.length - 200).forEach(function (k) { delete WT.d[k]; });
+    try { localStorage.setItem(WT_LS, JSON.stringify(WT)); } catch (e) {}
+    clearTimeout(WT_T);
+    WT_T = setTimeout(function () { if (ATT_API && !DEMO) rtPost({ a: "kv_set", k: "mw:" + SLUG + ":wt", v: WT }).catch(function () {}); }, 800);
+  }
+  function wtServer(kv) {
+    var v = kv && kv["mw:" + SLUG + ":wt"]; if (!v || typeof v !== "object" || !v.d) return;
+    var ch = false;
+    Object.keys(v.d).forEach(function (k) { if (WT.d[k] == null) { WT.d[k] = v.d[k]; ch = true; } });
+    if (v.g && !WT.g) { WT.g = v.g; ch = true; }
+    if (ch) { try { localStorage.setItem(WT_LS, JSON.stringify(WT)); } catch (e) {} if (/^#(log|home)?$/.test(location.hash || "#home")) route(); }
+    if (JSON.stringify(v) !== JSON.stringify(WT) && !COACH_MODE) wtSave();
+  }
+  function wtChart() {
+    var ks = wtKeys().slice(-30); if (ks.length < 2) return "";
+    var vs = ks.map(function (k) { return WT.d[k]; }), lo = Math.min.apply(null, vs.concat(WT.g || vs[0])), hi = Math.max.apply(null, vs.concat(WT.g || vs[0]));
+    if (hi - lo < 2) { var m = (hi + lo) / 2; lo = m - 1; hi = m + 1; }
+    var W = 320, H = 130, px = function (i) { return 18 + i * (W - 36) / (ks.length - 1); }, py = function (v) { return 14 + (hi - v) * (H - 34) / (hi - lo); };
+    var pts = ks.map(function (k, i) { return px(i) + "," + py(WT.d[k]); }).join(" ");
+    return '<svg class="wt-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-label="몸무게 그래프">' +
+      (WT.g ? '<line x1="10" x2="' + (W - 10) + '" y1="' + py(WT.g) + '" y2="' + py(WT.g) + '" class="wt-goal"/><text x="' + (W - 12) + '" y="' + (py(WT.g) - 4) + '" text-anchor="end" class="wt-gt">목표 ' + wtFmt(WT.g) + '</text>' : '') +
+      '<polyline points="' + pts + '" class="wt-line"/>' +
+      ks.map(function (k, i) { return '<circle cx="' + px(i) + '" cy="' + py(WT.d[k]) + '" r="' + (i === ks.length - 1 ? 5 : 3) + '" class="wt-pt' + (i === ks.length - 1 ? ' last' : '') + '"/>'; }).join("") +
+      '<text x="18" y="' + (H - 4) + '" class="wt-ax">' + lgMd(ks[0]).split(" (")[0] + '</text><text x="' + (W - 18) + '" y="' + (H - 4) + '" text-anchor="end" class="wt-ax">' + lgMd(ks[ks.length - 1]).split(" (")[0] + '</text></svg>';
+  }
+  function wtPanel() {
+    var ks = wtKeys(), today = ymd(new Date()), tv = WT.d[today], first = ks.length ? WT.d[ks[0]] : null, last = ks.length ? WT.d[ks[ks.length - 1]] : null;
+    var diff = first != null && ks.length > 1 ? last - first : null, left = WT.g && last != null ? last - WT.g : null;
+    var h = '<div class="panel wtp"><div class="wt-in"><label><span>오늘 몸무게</span><input id="wtIn" inputmode="decimal" placeholder="' + (last != null ? wtFmt(last) : '예 62.4') + '" value="' + (tv != null ? wtFmt(tv) : '') + '" autocomplete="off"><em>kg</em></label>' +
+      '<button type="button" class="btn fill" id="wtSave">' + (tv != null ? '고치기' : '기록하기') + '</button></div><p class="wt-msg" id="wtMsg"></p>';
+    if (ks.length) {
+      h += '<div class="wt-stats"><div><small>처음</small><b>' + wtFmt(first) + '</b><i>' + lgMd(ks[0]).split(" (")[0] + '</i></div>' +
+        '<div class="now"><small>지금</small><b>' + wtFmt(last) + '</b><i>' + (diff == null ? '첫 기록' : (diff <= 0 ? '▼ ' : '▲ ') + wtFmt(Math.abs(diff)) + 'kg') + '</i></div>' +
+        '<div class="goal" data-wtgoal><small>목표 ✎</small><b>' + (WT.g ? wtFmt(WT.g) : '–') + '</b><i>' + (left == null ? '눌러서 정하기' : left <= 0 ? '목표 달성! 🎉' : wtFmt(left) + 'kg 남음') + '</i></div></div>';
+      h += wtChart();
+      var rec = ks.slice(-7).reverse().map(function (k, i, a) {
+        var prev = ks[ks.indexOf(k) - 1], dv = prev ? WT.d[k] - WT.d[prev] : null;
+        return '<li><span>' + lgMd(k) + '</span><b>' + wtFmt(WT.d[k]) + 'kg</b><em class="' + (dv == null ? '' : dv < 0 ? 'dn' : dv > 0 ? 'up' : '') + '">' + (dv == null ? '' : dv === 0 ? '±0' : (dv < 0 ? '−' : '+') + wtFmt(Math.abs(dv))) + '</em><button type="button" data-wtdel="' + k + '" aria-label="지우기">✕</button></li>';
+      }).join("");
+      h += '<ul class="wt-list">' + rec + '</ul>';
+    } else h += '<p class="wt-tip">매일 아침 공복, 화장실 다녀온 뒤 같은 체중계로 재면 가장 정확해요.</p>';
+    return h + '</div>';
+  }
+  function wtHome() {
+    if (!wtOn() || COACH_MODE && !Object.keys(WT.d).length && !(M.weight === true || /다이어트|감량|체중|체지방|살/.test(M.goal || ""))) return "";
+    var ks = wtKeys(), tv = WT.d[ymd(new Date())], last = ks.length ? WT.d[ks[ks.length - 1]] : null, first = ks.length ? WT.d[ks[0]] : null;
+    return '<a class="wthome' + (tv != null ? ' done' : '') + '" href="#log-wt"><span class="wh-ic">⚖️</span><span class="wh-tx"><b>' + (tv != null ? '오늘 ' + wtFmt(tv) + 'kg 기록 완료' : '오늘 몸무게 기록하기') + '</b><small>' +
+      (ks.length > 1 ? '처음보다 ' + (last - first <= 0 ? '−' : '+') + wtFmt(Math.abs(last - first)) + 'kg' + (WT.g ? ' · 목표 ' + wtFmt(WT.g) + 'kg' : '') : '아침 공복에 재서 적어요') + '</small></span><span class="wh-go">›</span></a>';
+  }
+  function setupWt() {
+    var b = document.getElementById("wtSave"); if (!b || b._wt) return; b._wt = 1;
+    var inp = document.getElementById("wtIn"), msg = document.getElementById("wtMsg");
+    b.addEventListener("click", function () {
+      var v = parseFloat(String(inp.value).replace(",", "."));
+      if (!(v >= 25 && v <= 250)) { msg.textContent = "몸무게를 확인해 주세요 (예 62.4)"; return; }
+      WT.d[ymd(new Date())] = Math.round(v * 10) / 10; wtSave(); route();
+    });
+    if (view._wtL) return; view._wtL = 1;
+    view.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-wtgoal]");
+      if (g) {
+        var sh = rtSheet("목표 몸무게", '<label class="ibs-f"><span>목표 <em>kg</em></span><input id="wtG" inputmode="decimal" value="' + (WT.g ? wtFmt(WT.g) : '') + '" placeholder="예 58"></label>', function (s) {
+          var v = parseFloat(String(s.querySelector("#wtG").value).replace(",", "."));
+          WT.g = v >= 25 && v <= 250 ? Math.round(v * 10) / 10 : null; wtSave(); s.close(); route(); return true;
+        }, "저장");
+        return;
+      }
+      var d = e.target.closest("[data-wtdel]");
+      if (d) {
+        if (!d.classList.contains("warn")) { d.classList.add("warn"); d.textContent = "지우기"; return; }
+        delete WT.d[d.getAttribute("data-wtdel")]; wtSave(); route();
+      }
+    });
+  }
   function renderLog() {
     var L = (LG && LG.d) || {}, now = new Date(), today = ymd(now), T = L[today] || [], att = attLoad();
     var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7), wn = 0, wk = "";
@@ -2515,6 +2602,7 @@
       var a = L[k], top = a.slice().sort(function (x, y) { return (y[1] || 0) - (x[1] || 0); })[0];
       return '<li><span>' + lgMd(k) + '</span><b>' + a.length + '종목</b><em>' + esc(top[0]) + (top[1] ? ' ' + top[1] + 'kg' : '') + '</em></li>';
     }).join("");
+    if (wtOn()) h += '<section id="log-wt">' + head("⚖", "몸무게 기록", "매일 아침 재서 적어요") + wtPanel() + '</section>';
     h += '<section id="lgtoday">' + head("01", "오늘 한 운동", T.length ? T.length + "종목 완료" : "운동 탭에서 ✓하면 여기 쌓여요") +
       '<div class="panel lglist">' + (T.length ? '<ul class="lg-today">' + rows + '</ul>' :
         '<div class="lg-empty"><p>아직 오늘 ✓한 종목이 없어요</p><a class="btn fill" href="#routine-' + todayKey() + '">오늘 운동하러 가기 →</a></div>') +
@@ -2756,6 +2844,7 @@
     var k = todayKey(), d = dayByKey(k), now = new Date();
     var h = coachTodo() + visBox() + bodyLogCard() + '<div class="hlead hl-bdg">' + bgHomeChip() + '<p>' + esc(M.name) + ' 회원님 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KO[DAY_KEYS[now.getDay()]] + '요일</p><h1>오늘</h1>' + mascot() + '</div>';
     h += attCheckStrip();
+    h += wtHome();
     h += todayHero(k, d);
     h += homeWidgets();
     h += instHomeCard();
@@ -4946,7 +5035,8 @@
     else if (hsh === "notice") { html = renderNotice(); tab = "notice"; }
     else if (hsh === "goal" || hsh === "journey") { html = renderGoal(); tab = "goal"; }
     else if (hsh === "goal-badges" || hsh === "badges") { html = renderGoal(); tab = "goal"; jumpTo = "badges"; }
-    else if (hsh === "log") { html = renderLog(); tab = "log"; }
+    else if (hsh === "log") { html = renderLog(); tab = "log"; after = setupWt; }
+    else if (hsh === "log-wt") { html = renderLog(); tab = "log"; after = function () { setupWt(); var g = document.getElementById("log-wt"); if (g) setTimeout(function () { g.scrollIntoView({ block: "start" }); }, 60); }; }
     else if (hsh === "muscle") { html = renderLog(); tab = "log"; jumpTo = "muscle"; }
     else if (hsh === "growth") { html = renderGrowth(); tab = "log"; after = setupGrowth; }
     else if (hsh === "bodylog" && COACH_MODE && !DEMO) { html = renderBodyLog(); tab = "home"; after = setupBodyLog; }
