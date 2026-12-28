@@ -19,5 +19,6 @@ window.COACH_MEMBERS = [
   "seonyoung-hp3nbz",
   "jaewoo-0ilz7y",
   "minseong-y47m4q",
-  "yehoon-naxeb8"
+  "yehoon-naxeb8",
+  "jeongyeol-hp62ms"
 ];
