@@ -92,6 +92,7 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 | 전민성 | m/minseong-y47m4q/ | M |
 | 김예훈 | m/yehoon-naxeb8/ | M |
 | 임정열 | m/jeongyeol-hp62ms/ | M |
+| 최종국 | m/jongguk-lmkhno/ | M |
 
 ## 새 회원 PT 노트 만들기
 0. **PT 시작일을 꼭 받기** (트레이너이 말해줌, "10월"처럼 달만 주면 그 달 15일로). 안 알려주면 물어볼 것. → data.js journey.start
