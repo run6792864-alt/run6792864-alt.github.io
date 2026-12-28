@@ -10,7 +10,7 @@ window.MEMBER = {
     {
       "date": "2026-12-28",
       "title": "12/28 자세 복습지 4개가 올라왔어요",
-      "body": "랫풀다운 · 로우로우 · 원암 로우 · 케이블 하부 로우. 복습지에서 자세를 다시 확인해 보세요!",
+      "body": "랫풀다운 · 로우로우 · 투암 로우 · 케이블 하부 로우. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
     },
     {
@@ -195,14 +195,14 @@ window.MEMBER = {
       "id": "1228-one-arm-row",
       "dir": "media/form-1228-one-arm-row/",
       "date": "2026.12.28 (월)",
-      "exercise": "원암 로우",
-      "exercise_en": "One Arm Row",
+      "exercise": "투암 로우",
+      "exercise_en": "Two Arm Row",
       "part": "등",
       "targets": [
         "광배근 · 능형근(등)"
       ],
       "benefit": "한쪽씩 당겨서 좌우 등 힘을 고르게 키워줘요.",
-      "key_point": "가슴을 펴고, 팔꿈치를 뒤로 당긴다!",
+      "key_point": "양손을 같이, 가슴을 펴고 팔꿈치를 뒤로 당긴다!",
       "good_points": [
         {
           "title": "2세트 완주!",
