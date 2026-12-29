@@ -10,7 +10,7 @@ window.MEMBER = {
     {
       "date": "2026-12-29",
       "title": "12/29 자세 복습지 3개가 올라왔어요",
-      "body": "투암 로우 · 랫풀다운 · 로우로우. 복습지에서 자세를 다시 확인해 보세요!",
+      "body": "원암 로우 (뉴트럴 그립) · 랫풀다운 · 로우로우. 복습지에서 자세를 다시 확인해 보세요!",
       "link": "#forms"
     },
     {
@@ -85,14 +85,14 @@ window.MEMBER = {
       "id": "1229-two-arm-standing-row",
       "dir": "media/form-1229-two-arm-standing-row/",
       "date": "2026.12.29 (화)",
-      "exercise": "투암 로우",
-      "exercise_en": "Two-Arm Standing Row",
+      "exercise": "원암 로우 (뉴트럴 그립)",
+      "exercise_en": "One-Arm Row (Neutral Grip)",
       "part": "등",
       "targets": [
         "광배근 · 능형근(등)"
       ],
       "benefit": "한쪽씩 당겨서 좌우 등 힘을 고르게 키워줘요.",
-      "key_point": "양손을 같이, 가슴을 펴고 팔꿈치를 뒤로 당긴다!",
+      "key_point": "손바닥이 서로 마주 보는 뉴트럴 그립으로! 가슴을 펴고, 팔꿈치를 뒤로 당긴다!",
       "good_points": [
         {
           "title": "4세트 완주!",
@@ -137,7 +137,7 @@ window.MEMBER = {
       "steps": [
         {
           "title": "준비",
-          "desc": "발판에 올라서서 무릎을 살짝 굽히고, 손잡이를 잡아 팔을 쭉 펴요.",
+          "desc": "가슴을 패드에 대고 한 손으로 손잡이를 잡아요.",
           "chip": "들숨 · 편하게",
           "media": "step1.jpg"
         },
