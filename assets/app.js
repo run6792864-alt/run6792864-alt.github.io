@@ -81,7 +81,7 @@
   nBuild();
   try { var rtc = JSON.parse(localStorage.getItem(RT_LS) || "null"); if (rtc) rtUse(rtc); } catch (e) {}
   /* 종목 이름 → 루틴일지 아이콘 (data.js에서 icon을 따로 주면 그게 우선) */
-  var ICON_BY_NAME = {
+  var ICON_BY_NAME = { "스미스 벤트오버 로우":"smith_row", "원암 랫풀다운":"lat_pulldown",
     "힙 어브덕션": "outer_thigh_pin", "핵 스쿼트": "hack_squat",
     "플랫 덤벨프레스": "db_bench_press", "덤벨 벤치프레스": "db_bench_press", "바벨 벤치프레스": "bench_press", "벤치프레스": "bench_press",
     "인클라인 덤벨 프레스": "incline_db_press", "스미스 인클라인 프레스": "smith_incline_press", "인클라인 프레스 머신": "incline_machine_press", "머신 인클라인 프레스": "incline_machine_press",
