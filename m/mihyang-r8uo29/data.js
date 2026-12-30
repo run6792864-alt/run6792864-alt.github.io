@@ -284,15 +284,15 @@ window.MEMBER = {
       "sets": [
         [
           12,
-          0.0
+          null
         ],
         [
           12,
-          0.0
+          null
         ],
         [
           12,
-          0.0
+          null
         ]
       ],
       "primary_muscles": [
