@@ -3237,7 +3237,8 @@
       '<div class="paused-badge" id="pbadge" hidden></div></div>' +
       '<div class="controls" id="controls" role="group" aria-label="재생 속도"><button class="btn" id="playBtn" type="button">⏸ 멈춤</button>' +
       '<button class="btn" type="button" data-rate="0.5" aria-pressed="false">느리게 0.5배</button>' +
-      '<button class="btn" type="button" data-rate="1" aria-pressed="true">보통 속도</button></div>' +
+      '<button class="btn" type="button" data-rate="1" aria-pressed="true">보통 속도</button>' +
+      (f.sound ? '<button class="btn" id="sndBtn" type="button" onclick="var v=document.getElementById(\'main\');v.muted=!v.muted;if(!v.muted){v.volume=1;v.play();}this.textContent=v.muted?\'🔇 소리 켜기\':\'🔊 소리 끄기\';">🔇 소리 켜기</button>' : '') + '</div>' +
       '<p class="hint" id="hint">영상을 누르면 멈추고, 다시 누르면 재생돼요</p></section>';
 
     h += mediaSection(f);
