@@ -16,5 +16,27 @@ window.MEMBER = {
   "next_class": null,
   "forms": [],
   "routine": null,
-  "diet": null
+  "diet": null,
+  "bl_open": [
+    {
+      "id": "o1231",
+      "d": "2026-12-31",
+      "pain": 0,
+      "parts": [
+        {
+          "p": "팔꿈치",
+          "s": "R"
+        },
+        {
+          "p": "어깨",
+          "s": "R"
+        },
+        {
+          "p": "목",
+          "s": "L"
+        }
+      ],
+      "memo": "테라피 완료 — 오른쪽 이두·전완근·삼두·소흉근, 왼쪽 흉쇄유돌근\n평소 통증 0, 일할 때 뻐근한 느낌"
+    }
+  ]
 };
