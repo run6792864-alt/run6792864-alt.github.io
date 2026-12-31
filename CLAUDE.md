@@ -259,6 +259,9 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 ## 영상 없는 복습지 (2026-11-17 양보윤 회원님 — 종이 복습지 PDF를 옮김)
 - forms 항목에 `"no_video": true` → 01 '오늘 내 자세'가 영상 대신 poster.jpg 사진(app.js renderForm). step2.svg(움직이는 아이콘, loop)·step3.svg(멈춘 아이콘)는 exicons EXI.svg(키,{sex}) 결과를 파일로 저장(xmlns 붙여서). 영상을 받으면 form.mp4 등 만들고 no_video 빼기.
 
+## 복습지 영상 소리 (2026-12-31 트레이너 "주영미만")
+- **주영미님(m/youngmi-9dbnar/) 복습지만** form.mp4에 소리를 넣음: ffmpeg에서 `-an` 대신 `-c:a aac -b:a 96k`, data.js 그 form에 `"sound": true` → 영상 아래 "🔇 소리 켜기" 버튼(app.js renderForm). 처음엔 소리 없이 자동 재생. 다른 회원은 소리 없이 그대로.
+
 ## 자세 복습지 미디어 만들기 (영상 1개 기준)
 - 웹 영상: `ffmpeg -i in.mov -an -vf "scale=540:-2,fps=30" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -movflags +faststart form.mp4`
 - 카톡 대비 움직이는 그림: `-vf "scale=324:-2,fps=10" -c:v libwebp_anim -loop 0 -quality 40 form.webp`
