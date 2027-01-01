@@ -158,7 +158,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "반동으로 팔 휘두르기",
         "상체를 뒤로 젖히기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-arnold-press",
@@ -247,7 +248,8 @@ window.MEMBER = {
         "허리를 등받이에서 떼기",
         "덤벨끼리 부딪치기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-standing-lateral-raise-machine",
@@ -332,7 +334,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 흔들어 반동 쓰기",
         "손목으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-barbell-front-raise",
@@ -417,7 +420,8 @@ window.MEMBER = {
         "상체를 뒤로 젖히기",
         "어깨를 으쓱 올리기",
         "반동으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-cable-external-rotation",
@@ -501,7 +505,8 @@ window.MEMBER = {
         "팔꿈치가 옆구리에서 떨어지기",
         "몸통을 같이 돌리기",
         "반동 쓰기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-hack-squat",
@@ -590,7 +595,8 @@ window.MEMBER = {
         "엉덩이가 패드에서 뜨기",
         "무릎이 안쪽으로 모이기",
         "무릎을 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-leg-press",
@@ -679,7 +685,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "무릎을 끝까지 꽝 펴기",
         "무릎이 안쪽으로 모이기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-leg-extension",
@@ -760,7 +767,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "반동으로 차올리기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-lying-leg-curl",
@@ -841,7 +849,8 @@ window.MEMBER = {
         "엉덩이를 들어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-dumbbell-pullover",
@@ -921,7 +930,8 @@ window.MEMBER = {
         "팔꿈치를 굽혔다 폈다 하기",
         "허리를 크게 띄우기",
         "너무 깊이 내려 어깨 무리하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-barbell-bench-press",
@@ -1010,7 +1020,8 @@ window.MEMBER = {
         "엉덩이를 들기",
         "바를 가슴에 튕기기",
         "손목이 뒤로 꺾이기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-incline-dumbbell-press",
@@ -1094,7 +1105,8 @@ window.MEMBER = {
         "어깨가 들리기",
         "팔꿈치를 옆으로 활짝 벌리기",
         "허리를 크게 띄우기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-cable-front-raise",
@@ -1194,7 +1206,8 @@ window.MEMBER = {
         "상체를 뒤로 젖히기",
         "어깨를 으쓱 올리기",
         "반동으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1217-one-arm-row",
@@ -1362,7 +1375,8 @@ window.MEMBER = {
           12,
           15.0
         ]
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1217-lat-pulldown-machine",
@@ -1447,7 +1461,8 @@ window.MEMBER = {
           12,
           20.0
         ]
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1215-reverse-pec-deck-fly",

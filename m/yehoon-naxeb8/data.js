@@ -198,7 +198,8 @@ window.MEMBER = {
         "엉덩이를 들기",
         "바를 가슴에 튕기기",
         "손목이 뒤로 꺾이기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-incline-press-machine",
@@ -278,7 +279,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "등을 떼고 밀기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-advance-lying-chest-press",
@@ -362,7 +364,8 @@ window.MEMBER = {
         "어깨가 들리기",
         "허리를 띄우기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1219-low-row",

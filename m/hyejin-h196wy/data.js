@@ -134,7 +134,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "바를 목 뒤로 당기기",
         "어깨를 귀 쪽으로 으쓱하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-newtech-seated-row-machine",
@@ -218,7 +219,8 @@ window.MEMBER = {
         "상체를 뒤로 젖히기",
         "손목·팔로만 당기기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-hack-squat",
@@ -303,7 +305,8 @@ window.MEMBER = {
         "무릎이 안쪽으로 모이기",
         "허리가 패드에서 뜨기",
         "발뒤꿈치가 들리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-newtech-shoulder-press-machine",
@@ -388,7 +391,8 @@ window.MEMBER = {
         "허리를 등받이에서 떼기",
         "어깨를 으쓱 올리기",
         "팔꿈치를 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-low-row",
@@ -469,7 +473,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 뒤로 젖히기",
         "팔로만 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1212-low-row-lower-back-focus",

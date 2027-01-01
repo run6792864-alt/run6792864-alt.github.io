@@ -165,7 +165,8 @@ window.MEMBER = {
         "엉덩이가 패드에서 뜨기",
         "무릎이 안쪽으로 모이기",
         "무릎을 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1230-lying-leg-curl",
@@ -246,7 +247,8 @@ window.MEMBER = {
         "엉덩이를 들어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1230-bulgarian-split-lunge",
@@ -326,7 +328,8 @@ window.MEMBER = {
         "뒷발로 밀어 올라오기",
         "앞무릎이 안쪽으로 모이기",
         "골반이 옆으로 돌아가기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1223-close-grip-lat-pulldown",
@@ -411,7 +414,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "바를 목 뒤로 당기기",
         "어깨를 귀 쪽으로 으쓱하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1223-low-row",
@@ -492,7 +496,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "허리를 둥글게 말기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1210-rear-delt-fly",

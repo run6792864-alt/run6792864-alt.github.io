@@ -163,7 +163,8 @@ window.MEMBER = {
         "몸을 비틀며 당기기",
         "어깨를 으쓱 올리기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-lat-pulldown",
@@ -248,7 +249,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "바를 목 뒤로 당기기",
         "어깨를 귀 쪽으로 으쓱하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-low-row",
@@ -337,7 +339,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "허리를 둥글게 말기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-leg-extension",
@@ -434,7 +437,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "반동으로 차올리기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-hack-squat",
@@ -523,7 +527,8 @@ window.MEMBER = {
         "엉덩이가 패드에서 뜨기",
         "무릎이 안쪽으로 모이기",
         "무릎을 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-hip-thrust",
@@ -685,7 +690,8 @@ window.MEMBER = {
         "엉덩이를 들어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-cable-external-rotation",
@@ -769,7 +775,8 @@ window.MEMBER = {
         "팔꿈치가 옆구리에서 떨어지기",
         "몸통을 같이 돌리기",
         "반동 쓰기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-barbell-overhead-press",
@@ -854,7 +861,8 @@ window.MEMBER = {
         "허리를 뒤로 젖히기",
         "무릎 반동으로 밀기",
         "목을 앞으로 내밀기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-standing-lateral-raise-machine",
@@ -939,7 +947,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 흔들어 반동 쓰기",
         "손목으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-cable-front-raise",
@@ -1023,7 +1032,8 @@ window.MEMBER = {
         "상체를 뒤로 젖히기",
         "어깨를 으쓱 올리기",
         "반동으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-pec-deck-fly",
@@ -1108,7 +1118,8 @@ window.MEMBER = {
         "어깨를 앞으로 말기",
         "너무 뒤로 벌려 어깨 무리하기",
         "반동으로 탁 모으기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-incline-press-machine",
@@ -1192,7 +1203,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "등을 떼고 밀기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-newtech-chest-press-machine",
@@ -1277,7 +1289,8 @@ window.MEMBER = {
         "어깨가 들리기",
         "허리를 띄우기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-shoulder-press-machine",
@@ -1358,7 +1371,8 @@ window.MEMBER = {
         "허리를 앞으로 띄우기",
         "목을 앞으로 내밀기",
         "반동으로 툭 밀어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-bench-front-lateral-raise",
@@ -1439,7 +1453,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 앞으로 당겨 반동 쓰기",
         "어깨보다 높이 들기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1218-one-arm-high-row",

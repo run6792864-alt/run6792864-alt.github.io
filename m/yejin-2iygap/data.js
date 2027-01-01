@@ -110,7 +110,8 @@ window.MEMBER = {
         "어깨를 귀 쪽으로 으쓱하기",
         "몸을 뒤로 젖혀 반동 쓰기",
         "아픈 쪽을 참고 무리하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-dumbbell-shoulder-press",
@@ -195,7 +196,8 @@ window.MEMBER = {
         "허리를 뒤로 젖히기",
         "무릎 반동으로 밀기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-standing-lateral-raise-machine",
@@ -280,7 +282,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 흔들어 반동 쓰기",
         "손목으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-newtech-shoulder-press-machine",
@@ -365,7 +368,8 @@ window.MEMBER = {
         "허리를 등받이에서 떼기",
         "어깨를 으쓱 올리기",
         "팔꿈치를 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-lat-pulldown",
@@ -450,7 +454,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "바를 목 뒤로 당기기",
         "어깨를 귀 쪽으로 으쓱하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-low-row",
@@ -611,7 +616,8 @@ window.MEMBER = {
         "몸을 비틀며 당기기",
         "어깨를 으쓱 올리기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1228-seated-cable-row",
@@ -695,7 +701,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "목에 힘주기",
         "몸을 뒤로 젖히기"
-      ]
+      ],
+      "sound": true
     }
   ],
   "routine": null,

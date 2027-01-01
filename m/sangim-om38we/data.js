@@ -164,7 +164,8 @@ window.MEMBER = {
         "어깨를 귀 쪽으로 으쓱하기",
         "몸을 뒤로 젖혀 반동 쓰기",
         "아픈 쪽을 참고 무리하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-dumbbell-shoulder-press",
@@ -249,7 +250,8 @@ window.MEMBER = {
         "허리를 뒤로 젖히기",
         "무릎 반동으로 밀기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-barbell-upright-row",
@@ -334,7 +336,8 @@ window.MEMBER = {
         "어깨 위로 너무 높이 당기기",
         "반동으로 들기",
         "손목을 꺾기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1231-newtech-shoulder-press-machine",
@@ -419,7 +422,8 @@ window.MEMBER = {
         "허리를 등받이에서 떼기",
         "어깨를 으쓱 올리기",
         "팔꿈치를 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-t-bar-row",
@@ -503,7 +507,8 @@ window.MEMBER = {
         "허리를 둥글게 말기",
         "상체를 들어 반동 쓰기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-low-row",
@@ -588,7 +593,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 뒤로 젖히기",
         "팔로만 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-seated-cable-row",
@@ -672,7 +678,8 @@ window.MEMBER = {
         "상체를 뒤로 젖히기",
         "손목·팔로만 당기기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1226-hip-thrust",
@@ -757,7 +764,8 @@ window.MEMBER = {
         "허리를 뒤로 꺾기",
         "무릎이 안쪽으로 모이기",
         "반동으로 튕기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1226-leg-press",
@@ -842,7 +850,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "무릎을 끝까지 꽝 펴기",
         "무릎이 안쪽으로 모이기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1226-hip-abduction",
@@ -927,7 +936,8 @@ window.MEMBER = {
         "상체를 앞뒤로 흔들기",
         "반동으로 벌리기",
         "패드를 툭 놓치기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-pec-deck-fly",
@@ -1012,7 +1022,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "등을 떼고 앞으로 숙이기",
         "너무 뒤로 많이 벌리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-incline-press-machine",
@@ -1088,7 +1099,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "등을 떼고 밀기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-newtech-chest-press-machine",
@@ -1173,7 +1185,8 @@ window.MEMBER = {
         "어깨가 들리기",
         "허리를 띄우기",
         "팔꿈치를 끝까지 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-standing-lateral-raise-machine",
@@ -1258,7 +1271,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 흔들어 반동 쓰기",
         "손목으로 들어 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1217-rear-pec-deck-fly",

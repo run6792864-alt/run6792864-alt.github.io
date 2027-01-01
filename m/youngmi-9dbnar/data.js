@@ -498,7 +498,8 @@ window.MEMBER = {
         "무릎이 안쪽으로 모이기",
         "허리가 패드에서 뜨기",
         "발뒤꿈치가 들리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-leg-extension",
@@ -587,7 +588,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "반동으로 차올리기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-rear-pec-deck-fly",
@@ -672,7 +674,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "등을 떼고 앞으로 숙이기",
         "너무 뒤로 많이 벌리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-close-grip-lat-pulldown",
@@ -757,7 +760,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "바를 목 뒤로 당기기",
         "어깨를 귀 쪽으로 으쓱하기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-lat-pulldown-machine",
@@ -842,7 +846,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "어깨를 으쓱 올리기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-lying-leg-curl",
@@ -927,7 +932,8 @@ window.MEMBER = {
         "허리를 꺾어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1224-standing-glute-kickback-machine",
@@ -1011,7 +1017,8 @@ window.MEMBER = {
         "허리를 젖혀서 밀기",
         "반동으로 차기",
         "디딘 무릎을 펴 버티기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-wall-chest-stretch",
@@ -1078,7 +1085,8 @@ window.MEMBER = {
         "반동으로 세게 돌리기",
         "어깨를 귀 쪽으로 으쓱하기",
         "아픈데 참고 버티기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-lat-pulldown-machine",
@@ -1167,7 +1175,8 @@ window.MEMBER = {
         "몸을 뒤로 크게 젖히기",
         "어깨를 으쓱 올리기",
         "반동으로 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-straight-arm-pulldown",
@@ -1252,7 +1261,8 @@ window.MEMBER = {
         "팔꿈치 굽혀 삼두로 밀기",
         "상체를 들썩이며 반동",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-low-row",
@@ -1337,7 +1347,8 @@ window.MEMBER = {
         "어깨를 으쓱 올리기",
         "몸을 뒤로 젖히기",
         "팔로만 당기기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1221-cable-biceps-curl",
@@ -1414,7 +1425,8 @@ window.MEMBER = {
         "몸을 뒤로 젖히기",
         "반동으로 올리기",
         "손목을 꺾기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1218-hip-abduction",

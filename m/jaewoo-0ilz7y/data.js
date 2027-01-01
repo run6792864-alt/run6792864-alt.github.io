@@ -146,7 +146,8 @@ window.MEMBER = {
         "엉덩이가 패드에서 뜨기",
         "무릎이 안쪽으로 모이기",
         "무릎을 꽝 펴기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1230-lying-leg-curl",
@@ -235,7 +236,8 @@ window.MEMBER = {
         "엉덩이를 들어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1230-leg-extension",
@@ -324,7 +326,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "반동으로 차올리기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1217-one-arm-high-row",

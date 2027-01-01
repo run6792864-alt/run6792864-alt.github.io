@@ -152,7 +152,8 @@ window.MEMBER = {
         "엉덩이가 들리기",
         "무릎을 끝까지 꽝 펴기",
         "무릎이 안쪽으로 모이기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-lying-leg-curl",
@@ -237,7 +238,8 @@ window.MEMBER = {
         "엉덩이를 들어 올리기",
         "반동으로 당기기",
         "한 번에 툭 내리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1229-barbell-squat",
@@ -326,7 +328,8 @@ window.MEMBER = {
         "허리를 둥글게 말기",
         "무릎이 안쪽으로 모이기",
         "발뒤꿈치가 들리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-crunch",
@@ -410,7 +413,8 @@ window.MEMBER = {
         "목을 손으로 당기기",
         "반동으로 튕기기",
         "허리를 바닥에서 띄우기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-ez-bar-lying-triceps-extension",
@@ -486,7 +490,8 @@ window.MEMBER = {
         "팔꿈치가 옆으로 벌어지기",
         "어깨로 같이 밀기",
         "반동 쓰기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-cable-biceps-curl",
@@ -563,7 +568,8 @@ window.MEMBER = {
         "몸을 뒤로 젖히기",
         "반동으로 올리기",
         "손목을 꺾기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1222-cable-rope-pushdown",
@@ -648,7 +654,8 @@ window.MEMBER = {
         "몸을 숙여 체중으로 누르기",
         "팔꿈치가 앞뒤로 움직이기",
         "어깨를 으쓱 올리기"
-      ]
+      ],
+      "sound": true
     },
     {
       "id": "1216-dumbbell-pullover",
